@@ -2,7 +2,7 @@ import java.util.*;
 
 /* 
 Mst toh pta hi h kya hota h -> minimum spanning tree
-Kam cost vala tree -> such that V nodes and v-1 edges
+Kam cost vala tree -> such that V nodes and v-1 edges and all nodes reachable
 Can be solved by Prims algo and kruskals algo:
 */
 
@@ -132,6 +132,8 @@ class GfG {
 }
 
 /*KRUSKALS ALGORITHM
-Bhai ye dusra tarika h to find mst of any graph
+Bhai ye dusra tarika h to find mst of any graph kch ni krna jitne bhi edges h usko weights type me sort krlo
+and then for every 2 nodes of an edge check krow ki bcc same component k h kya (means ultimate parent same h ya ni)
+agar ni h toh cost add krdoww and agar h tohh ht krdowww
  */
 
