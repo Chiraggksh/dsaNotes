@@ -99,37 +99,47 @@ Main function -> UltimateParent and Union (by rank and by size)
 */
 
 //by arrays agar bhai list ayegi toh normal common sense se krlio main concept to yehi rhega na janab
-class GfG {
-    int[] par, rank;
-
-    public GfG(int n) {
-        par = new int[n + 1];
-        rank = new int[n + 1];
-        for (int i = 0; i <= n; i++) {
-            par[i] = i;
-            rank[i] = 0;
+class DisjointSets{
+        ArrayList<Integer> rank;
+        ArrayList<Integer> parent;
+        
+        public DisjointSets(int n){
+            rank=new ArrayList<>();
+            parent=new ArrayList<>();
+            
+            for(int i=0;i<n;i++){
+                rank.add(0);
+                parent.add(i);
+            }
+        }
+        
+        public int findUPar(int node){
+            if(parent.get(node)==node){return node;}
+            int ulp=findUPar(parent.get(node));
+            parent.set(node,ulp);
+            return parent.get(node);
+        }
+        
+        public void Union(int u,int v){
+            int ulp_u=findUPar(u);
+            int ulp_v=findUPar(v);
+            
+            if(ulp_u==ulp_v){return;}
+            
+            if(rank.get(ulp_u)<rank.get(ulp_v)){
+                parent.set(ulp_u,ulp_v);
+            }
+            
+            else if(rank.get(ulp_u)>rank.get(ulp_v)){
+                parent.set(ulp_v,ulp_u);
+            }
+            else{
+                parent.set(ulp_v,ulp_u);
+                int rank1=rank.get(ulp_u);
+                rank.set(ulp_u,rank1+1);
+            }
         }
     }
-
-    int find(int x) {
-        if (par[x] == x) return x;
-        return par[x] = find(par[x]);
-    }
-
-    void unionSet(int x, int z) {
-        int ulp_x = find(x);
-        int ulp_z = find(z);
-
-        if (ulp_x == ulp_z) return;
-
-        if (rank[ulp_x] < rank[ulp_z]) par[ulp_x] = ulp_z;
-        else if (rank[ulp_x] > rank[ulp_z]) par[ulp_z] = ulp_x;
-        else {
-            par[ulp_z] = ulp_x;
-            rank[ulp_x]++;
-        }
-    }
-}
 
 /*KRUSKALS ALGORITHM
 Bhai ye dusra tarika h to find mst of any graph kch ni krna jitne bhi edges h usko weights type me sort krlo
@@ -137,3 +147,268 @@ and then for every 2 nodes of an edge check krow ki bcc same component k h kya (
 agar ni h toh cost add krdoww and agar h tohh ht krdowww
  */
 
+
+//code
+
+    class Kruskals{
+    static class Edge implements Comparable<Edge>{
+        int src;
+        int dest;
+        int weight;
+        
+        public Edge(int src,int dest,int weight){
+            this.src=src;
+            this.dest=dest;
+            this.weight=weight;
+        }
+        
+        @Override
+        public int compareTo(Edge e1){
+            return this.weight-e1.weight;        
+        }
+    }
+   
+    static int kruskalsMST(int V, int[][] edges) {
+        //code here
+        int sum=0;
+        ArrayList<Edge> list=new ArrayList<>();
+        
+        
+        for (int i = 0; i < edges.length; i++) {         //ye toh normal matrix se adjacency list bnane ke lie 
+            int u = edges[i][0];
+            int v = edges[i][1];
+            int wt = edges[i][2];
+
+           list.add(new Edge(u,v,wt));
+        }
+        
+        Collections.sort(list); //agar iski jagah adjacency list bhi hoti naa toh 2 edges add hojati but no issues kyuki disjoint sets automatically discard krdega dusri vali ko
+        
+        DisjointSets ds=new DisjointSets(V);
+        
+        for(int i=0;i<list.size();i++){
+            Edge e=list.get(i);
+            int src=e.src;
+            int dest=e.dest;
+            int weight=e.weight;
+            
+            int par_src=ds.findUPar(src);
+            int par_dest=ds.findUPar(dest);
+            
+            if(par_src!=par_dest){
+                sum+=weight;
+                ds.Union(src,dest);
+            }
+        }
+        
+        return sum;
+        
+        
+    }
+    }
+
+
+/*
+Why we arenot using priority queues and using normal sort?
+Bhai saaf seedhi baat agar dynamically change krne hote ki new new add hote jaarhe h toh vo heap se baar baar minimum nikaal ke dedeta
+but here hmpe to edges phle se hi h naa -> toh itna overhead kyu rkhna simplee si baat normal edges sort kroo and apna add krte rho simple
+
+WHAT IS COMPARATOR?
+Comparator bhai ek aisa interface h in java jo ki logic sort krne me help krta h ki agar me objects ko sort kruga to kse kruga pencho
+saaf seedhi baat -> java int ko sort krr skta h, string ko krr skta h,double ko krr skta h but the moment koi orr class ajati h toh uska sorting rule bhi to
+dena pdega naa hme ishhlie we use comparator thats itt nothing else
+ */
+
+/*
+NUMBER OF PROVINCES NEW CONCEPT
+dekh bhai abtk humne number of provinces (number of connected components) jo dkhre the vo by traversal technique dkhre the ki jse hi dfs brr brr call horha ho check kro
+Now, we will do this by disjoint sets concept (ki pehle to sbko disjoint sets se save krle) and then loop chala from (0 to V) and check krr bosses kitne h (who are parent.get(node)==node) -> count++ krdio simple
+ese hi hum pura traverse krege and miljyegaa simpelll
+ */
+
+//code of graph traversal :-
+class Traversal {
+    
+    public static void dfs(int node, ArrayList<ArrayList<Integer>> adj,int vis[]){
+        vis[node]=1;
+        
+        for(int a:adj.get(node)){
+            if(vis[a]!=1){
+                dfs(a,adj,vis);
+            }
+        }
+    }
+    static int numProvinces(ArrayList<ArrayList<Integer>> adj, int V) {
+        
+        ArrayList<ArrayList<Integer>> list=new ArrayList<>();   //conversion of matrix to list
+        for(int i=0;i<=V;i++){
+            list.add(new ArrayList<>());
+            
+        }
+        
+        for(int i=0;i<adj.size();i++){
+            for(int j=0;j<adj.get(i).size();j++){
+                if(adj.get(i).get(j)==1 && i!=j){
+                list.get(i+1).add(j+1);
+                list.get(j+1).add(i+1);
+            }}
+        }
+        // code here
+        int count=0;                        //real code toh ye h janaab
+        int vis[]=new int[V+1];
+        
+        for(int i=1;i<=V;i++){
+            if(vis[i]!=1){
+                count++;
+                dfs(i,list,vis);
+            }
+        }
+        
+        return count;
+    }
+};
+
+//disjoint sets concept
+
+class DSMethod {
+    
+    //disjoint sets ki class add krdow
+    
+    static int numProvinces(ArrayList<ArrayList<Integer>> adj, int V) {
+        // code here
+        
+        DisjointSets ds=new DisjointSets(V);
+        for(int i=0;i<V;i++){             //adjacency list me convert krne ki koi zrurt ni h bhaii simple jb matrix se horha h kaam to load kyu le -> traverse thodi na krna h
+            for(int j=0;j<V;j++){
+                if(adj.get(i).get(j)==1 && i!=j){
+                    ds.Union(i, j);
+                }
+            }
+        }
+
+        int count=0;
+        for(int i=0;i<V;i++){        //0 to v-1 hi chlega kyuki class me parent list bhi esehi defined h 
+            if(ds.parent.get(i)==i){
+                count++;
+            }
+        }
+        
+        return count;
+    }}
+
+
+/*
+MINIMUM no of operations to make graph connected
+bhai isme ye h ki different number of components die hue h hme we need to interchange edges such that ye sb ek component bnjae 
+
+EXPLANATION: 
+saaf seedhi baat h minimum number of edges jo hme chahie hongi to connect vo toh number of components-1 hi hongi hena (V-1) 
+toh ans would be (NC-1) but wait hme bola h ki bhai edges shift krne h mtlb possibuble hoskta h ki extra edges bchi hi na ho jo ki connect naa krr pae (so count extra edges as well)
+if extra edges >= nc-1 then we can say ki yess bhai possible h nd ye h anss
+
+NOw how to perform this?
+we can do this by disjoint sets (jo jo same component ka h to extra edge++ krdo and no of components same last vale se ki jo jo khudka head h vo count)
+and then rest is pretty simple
+
+ */
+
+ class Network {
+    //static class DisjointSets
+    public int makeConnected(int n, int[][] connections) {
+        DisjointSets ds=new DisjointSets(n);
+        int extraEdges=0;
+
+        for(int i=0;i<connections.length;i++){
+            int ulp_u=ds.findUPar(connections[i][0]);
+            int ulp_v=ds.findUPar(connections[i][1]);
+
+            if(ulp_u!=ulp_v){
+                ds.Union(connections[i][0],connections[i][1]);
+            }else{
+                extraEdges++;
+            }
+        }
+        
+        int nc=0;
+        for(int i=0;i<n;i++){
+            if(ds.parent.get(i)==i){
+                nc++;
+            }
+        }
+
+        if(extraEdges>=nc-1){ //compare with nc-1 kyuki vahi to edges h needed (ans) not with nc
+            return nc-1;
+        }
+        return -1;
+        
+    }
+}
+
+
+/*
+ACCOUNTS MERGE
+bhai saaf seedhi baat h merge krna h un accounts ko jo ki same id ke h jse alg alg indexes die hue h hme ek hi bnde ke sare mails usko nikaalke dene h
+ki chirag ki total yeh mails h and if alg chirag h jiski mail id different h toh we have to treat that as different
+ek bhi mail common hogyi mtlb saaf seedhi baat h kaam bngyaa h
+
+APPROACH?
+bhai yehi approach ki sari ids pr traverse kro or usko hashmap me save krlo ki is mail ka index ye h
+if vo mail ki value hashmap mein phle se exist krti h mtlb ki kisi orr bnde ki h toh union krdo indexes ka (mainly hm indexes se khel rhe h usi me ds union lga rhe h)
+
+then hashmap pee iterate krow and hrr value ke ultimate parent ke node pr ans chipkado and then ans ko sort krke phle names add krdo simpelll
+ */
+
+//code
+class AccountsMerge {
+    //disjoint sets class
+
+    public List<List<String>> accountsMerge(List<List<String>> accounts) {
+        HashMap<String,Integer> map=new HashMap<>();
+        int n=accounts.size();
+        DisjointSets ds=new DisjointSets(n);
+
+        for(int i=0;i<accounts.size();i++){    //ye code hrr mail pr jayega or usko hashmap pr store krega -> if value alr exist krti h uski toh us index ko purane se union krdega
+            for(int j=1;j<accounts.get(i).size();j++){
+                String mail=accounts.get(i).get(j);
+                if(map.containsKey(mail)==false){
+                    map.put(mail,i);
+                }else{
+                    ds.Union(map.get(mail),i);
+                }
+
+            }
+        }
+        @SuppressWarnings("unchecked")
+        ArrayList<String> mailArr[]=new ArrayList[n];  
+        for(int i=0;i<n;i++){
+            mailArr[i]=new ArrayList<String>();
+        }
+        for(Map.Entry<String,Integer> it: map.entrySet()){    // ab ye hrr hashmap entry prr iterate krega and usme se value ke ultimate parent prr jayega orr uss array me add krdega 
+            String mail=it.getKey();   
+            int node=ds.findUPar(it.getValue());
+            mailArr[node].add(mail);
+        }
+
+        List<List<String>> ans=new ArrayList<>();
+
+        for(int i=0;i<n;i++){   //ye bss ek anss array bnayega ki starting me name add krdega baaki sbb same hi h ki value agar exist krti h to sort krdo and uske aage name add krdo bss huihuihui
+            if(mailArr[i].size()==0){continue;}
+            Collections.sort(mailArr[i]);
+            ArrayList<String> temp=new ArrayList<>();
+            temp.add(accounts.get(i).get(0));
+            for(String it:mailArr[i]){
+                temp.add(it);
+            }
+            ans.add(temp);
+
+        }
+
+        return ans;
+
+
+    }
+}
+
+
+
+    
