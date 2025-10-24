@@ -227,6 +227,8 @@ ese hi hum pura traverse krege and miljyegaa simpelll
  */
 
 //code of graph traversal :-
+//input of the form : [[1, 0, 1],[0, 1, 0],[1, 0, 1]]
+
 class Traversal {
     
     public static void dfs(int node, ArrayList<ArrayList<Integer>> adj,int vis[]){
