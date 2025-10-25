@@ -28,11 +28,11 @@ class Solution {
     
     public int spanningTree(int V, int[][] edges) {
         // code here
-        ArrayList<ArrayList<ArrayList<Integer>>> list=new ArrayList<>();
+        ArrayList<ArrayList<ArrayList<Integer>>> list=new ArrayList<>();    //ye toh normal matrix se adjacency list bnane ke lie 
         for(int i=0;i<V;i++){
             list.add(new ArrayList<>());
         }
-        for (int i = 0; i < edges.length; i++) {         //ye toh normal matrix se adjacency list bnane ke lie 
+        for (int i = 0; i < edges.length; i++) {         
             int u = edges[i][0];
             int v = edges[i][1];
             int wt = edges[i][2];
@@ -102,6 +102,7 @@ Main function -> UltimateParent and Union (by rank and by size)
 class DisjointSets{
         ArrayList<Integer> rank;
         ArrayList<Integer> parent;
+        // ArrayList<Integer> size;
         
         public DisjointSets(int n){
             rank=new ArrayList<>();
@@ -110,6 +111,7 @@ class DisjointSets{
             for(int i=0;i<n;i++){
                 rank.add(0);
                 parent.add(i);
+                // size.add(1);
             }
         }
         
@@ -139,6 +141,24 @@ class DisjointSets{
                 rank.set(ulp_u,rank1+1);
             }
         }
+
+        // public void UnionBySize(int u,int v){
+        //     int ulp_u=findUPar(u);
+        //     int ulp_v=findUPar(v);
+            
+        //     if(ulp_u==ulp_v){return;}
+
+        //     if(size.get(ulp_u)<size.get(ulp_v)){
+        //         parent.set(ulp_u,ulp_v);
+        //         size.set(ulp_v,size.get(ulp_u)+size.get(ulp_v));
+        //     }
+        //     else{
+        //         parent.set(ulp_v,ulp_u);
+        //         size.set(ulp_v,size.get(ulp_u)+size.get(ulp_v));
+                
+        //     }
+
+        // }
     }
 
 /*KRUSKALS ALGORITHM
@@ -240,6 +260,7 @@ class Traversal {
             }
         }
     }
+    
     static int numProvinces(ArrayList<ArrayList<Integer>> adj, int V) {
         
         ArrayList<ArrayList<Integer>> list=new ArrayList<>();   //conversion of matrix to list
@@ -302,6 +323,12 @@ class DSMethod {
 /*
 MINIMUM no of operations to make graph connected
 bhai isme ye h ki different number of components die hue h hme we need to interchange edges such that ye sb ek component bnjae 
+eg :Input: n = 4, connections = [[0,1],[0,2],[1,2]] -> iska mtlb total 4 components h (0,1,2,3) and unke connections die hue h terko
+Output: 1
+eg: Input: n = 6, connections = [[0,1],[0,2],[0,3],[1,2],[1,3]]
+Output: 2
+eg: Input: n = 6, connections = [[0,1],[0,2],[0,3],[1,2]]
+Output: -1
 
 EXPLANATION: 
 saaf seedhi baat h minimum number of edges jo hme chahie hongi to connect vo toh number of components-1 hi hongi hena (V-1) 
@@ -320,7 +347,7 @@ and then rest is pretty simple
         DisjointSets ds=new DisjointSets(n);
         int extraEdges=0;
 
-        for(int i=0;i<connections.length;i++){
+        for(int i=0;i<connections.length;i++){          //function to calculate extra edges
             int ulp_u=ds.findUPar(connections[i][0]);
             int ulp_v=ds.findUPar(connections[i][1]);
 
@@ -380,7 +407,8 @@ class AccountsMerge {
 
             }
         }
-        @SuppressWarnings("unchecked")
+        
+        @SuppressWarnings("unchecked")   //as ese arrays bnane mein thodi dikkt hojati h 
         ArrayList<String> mailArr[]=new ArrayList[n];  
         for(int i=0;i<n;i++){
             mailArr[i]=new ArrayList<String>();
@@ -411,6 +439,205 @@ class AccountsMerge {
     }
 }
 
+/*
+NUMBER OF ISLANDS 2 - ONLINE QUERIES
+
+kch ni yrr simple h terko inputs die gye h (row,column ki form mein) unko 1-1 mark krta ja and btaa ki pure graph me total kitne components h
+Always remember, jahaa kahi bhi dynamic graphs ajae and kuch union ya jodne ki baat hori ho to dhyaan rkhna ki disjoint sets hi use hoga
+
+HOW?
+sabhi elements (m*n) khudko point krege pehele right? also if 11th node how we can show in row, col? -> m=4, n=5 -> 5*2(row) + 1(col) 
+ese hi agar manlo 19 hoga toh -> 5*3 + 4 therefore: 3,4 simple
+
+bhai simplee h dekhh kchni krna operations die hue h right?, sbhi operations prr ja ek visited array maintained rkh (that will help you ki kon konse marked h elements and kin kinko join kr skta hu)
+for every operation if that is not marked -> first mark it, increase count and traverse in all 4 directions, if u find something marked then union krdo un 2 elements ka if their parents are not same taki same componenet ke hojae
+and whenever you do union, always remember to decrease the count number thats it
+
+ */
+
+//code
+
+class Islands2 {
+    //disjoint sets ki class add
+    public List<Integer> numOfIslands(int rows, int cols, int[][] operators) {
+        // Your code here
+        int vis[][]= new int [rows][cols];
+        List<Integer> ans=new ArrayList<>();
+        DisjointSets ds=new DisjointSets(rows*cols);
+        int count=0;
+        
+        int dx[]={-1,0,1,0};
+        int dy[]={0,1,0,-1};
+        
+        for(int i=0;i<operators.length;i++){
+            int row=operators[i][0];
+            int col=operators[i][1];
+            
+            if(vis[row][col]==1){
+                ans.add(count);
+                continue;
+            }
+            
+            vis[row][col]=1;
+            count++;
+            
+            for(int j=0;j<dx.length;j++){
+                int nrow=row+dx[j];
+                int ncol=col+dy[j];
+                
+                if((nrow>=0 && nrow<rows && ncol>=0 && ncol<cols) && vis[nrow][ncol]==1){
+                    int u= cols*row + col;
+                    int v= cols*nrow + ncol;
+                    
+                    if(ds.findUPar(u)!=ds.findUPar(v)){
+                        ds.Union(u,v);
+                        count--;
+                    }
+                    
+                }
+            }
+            
+            ans.add(count);
+        }
+        
+        return ans;
+    }
+}
 
 
-    
+/*
+MAKING A LARGE ISLAND?
+bhaii you are given a graph and uske andrr 1-0 binary graph -> you can just change one cell and ek aisa cell change krna h so that you can get the maximum number of size of cell
+
+APPROACH?
+kchni pehle to jitne bhi components h un sbka union by size krdo and unko ek sath jodee rkho fir brute force krte krte jaha jaha 0 h udhr 1 krke dkho ki kon konse connection hoorhe h unko set me dalte jao
+set me islie kyuki possible hoskta h ki same hi component (same parent) hmne brr brr daldie ho usse na size me bht issue ayega so better h pehle parents ko set me daldo and then check ki kahaa better size ara h
+ */
+
+
+
+//code pura
+
+class LARGEISLAND {
+    class DisjointSets{
+        ArrayList<Integer> rank;
+        ArrayList<Integer> parent;
+        ArrayList<Integer> size;
+        
+        public DisjointSets(int n){
+            rank=new ArrayList<>();
+            parent=new ArrayList<>();
+            size=new ArrayList<>();
+            
+            for(int i=0;i<n;i++){
+                rank.add(0);
+                parent.add(i);
+                size.add(1);
+            }
+        }
+        
+        public int findUPar(int node){
+            if(parent.get(node)==node){return node;}
+            int ulp=findUPar(parent.get(node));
+            parent.set(node,ulp);
+            return parent.get(node);
+        }
+        
+        public void Union(int u,int v){
+            int ulp_u=findUPar(u);
+            int ulp_v=findUPar(v);
+            
+            if(ulp_u==ulp_v){return;}
+            
+            if(rank.get(ulp_u)<rank.get(ulp_v)){
+                parent.set(ulp_u,ulp_v);
+            }
+            
+            else if(rank.get(ulp_u)>rank.get(ulp_v)){
+                parent.set(ulp_v,ulp_u);
+            }
+            else{
+                parent.set(ulp_v,ulp_u);
+                int rank1=rank.get(ulp_u);
+                rank.set(ulp_u,rank1+1);
+            }
+        }
+
+        public void UnionBySize(int u,int v){
+            int ulp_u=findUPar(u);
+            int ulp_v=findUPar(v);
+            
+            if(ulp_u==ulp_v){return;}
+
+            if(size.get(ulp_u)<size.get(ulp_v)){
+                parent.set(ulp_u,ulp_v);
+                size.set(ulp_v,size.get(ulp_u)+size.get(ulp_v));
+            }
+            else{
+                parent.set(ulp_v,ulp_u);
+                size.set(ulp_u,size.get(ulp_u)+size.get(ulp_v));
+                
+            }
+
+        }
+    }
+
+    public int largestIsland(int[][] grid) {
+        int n=grid.length;
+        DisjointSets ds=new DisjointSets(n*n);
+
+        int dx[]={-1,0,1,0};
+        int dy[]={0,1,0,-1};
+
+        //sabse pehle hum sbhi existing components ka union krege -> union by size
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                if(grid[i][j]==0){continue;}
+                for(int k=0;k<dx.length;k++){
+                    int ni=i+dx[k];
+                    int nj=j+dy[k];
+                    if((ni>=0 && ni<n && nj>=0 && nj<n) && grid[ni][nj]==1){
+                        int u=n*i+j;
+                        int v=n*ni+nj;
+                        ds.UnionBySize(u,v);
+                    }
+                }
+            }
+        }
+
+        //now we will check at every point jaha value 0 h and mex nikaalenge
+        int max=0;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                if(grid[i][j]==1){continue;}
+                int size=0;
+                HashSet<Integer> set=new HashSet<>();
+                for(int k=0;k<dx.length;k++){
+                    int ni=i+dx[k];
+                    int nj=j+dy[k];
+                    if((ni>=0 && ni<n && nj>=0 && nj<n) && grid[ni][nj]==1){
+                       set.add(ds.findUPar(n*ni+nj));
+                    }
+
+                }
+                for(Integer a: set){
+                    size+=ds.size.get(a);
+                }
+                max=Math.max(max,size+1);
+
+
+            }
+
+        }
+
+        for(int i=0;i<n*n;i++){
+            max=Math.max(max,ds.size.get(ds.findUPar(i)));
+        }
+
+        return max;
+
+        
+    }
+}
+
+
