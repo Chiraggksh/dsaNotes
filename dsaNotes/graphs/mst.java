@@ -629,7 +629,8 @@ class LARGEISLAND {
             }
 
         }
-
+        
+        //what if all are 1 fir to max nikal hi ni payega naa iska value 0 rhega thats why we are doing like this 
         for(int i=0;i<n*n;i++){
             max=Math.max(max,ds.size.get(ds.findUPar(i)));
         }
@@ -641,3 +642,10 @@ class LARGEISLAND {
 }
 
 
+/*
+MAXIMUM STONES REMOVAL:
+vo stones remove krne h jo ki same row ya same column me koi orr unremoved stone rkhte h
+ab how can we best thing is we can make and treat them as component or uss component size me 1 stone toh rhega hi -> if 3 components so we have deduced ans would be n (no of stones) - c (no of components)
+Now how to find number of components ? -> simplee h either by traversal and also by disjoint sets but mjhe union bhi krna h to i will use disjoint sets!
+
+ */
