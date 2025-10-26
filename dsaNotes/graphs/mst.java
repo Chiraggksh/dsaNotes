@@ -102,11 +102,12 @@ Main function -> UltimateParent and Union (by rank and by size)
 class DisjointSets{
         ArrayList<Integer> rank;
         ArrayList<Integer> parent;
-        // ArrayList<Integer> size;
+        ArrayList<Integer> size;
         
         public DisjointSets(int n){
             rank=new ArrayList<>();
             parent=new ArrayList<>();
+            // size=new ArrayList<>();
             
             for(int i=0;i<n;i++){
                 rank.add(0);
@@ -142,23 +143,23 @@ class DisjointSets{
             }
         }
 
-        // public void UnionBySize(int u,int v){
-        //     int ulp_u=findUPar(u);
-        //     int ulp_v=findUPar(v);
+        public void UnionBySize(int u,int v){
+            int ulp_u=findUPar(u);
+            int ulp_v=findUPar(v);
             
-        //     if(ulp_u==ulp_v){return;}
+            if(ulp_u==ulp_v){return;}
 
-        //     if(size.get(ulp_u)<size.get(ulp_v)){
-        //         parent.set(ulp_u,ulp_v);
-        //         size.set(ulp_v,size.get(ulp_u)+size.get(ulp_v));
-        //     }
-        //     else{
-        //         parent.set(ulp_v,ulp_u);
-        //         size.set(ulp_v,size.get(ulp_u)+size.get(ulp_v));
+            if(size.get(ulp_u)<size.get(ulp_v)){
+                parent.set(ulp_u,ulp_v);
+                size.set(ulp_v,size.get(ulp_u)+size.get(ulp_v));
+            }
+            else{
+                parent.set(ulp_v,ulp_u);
+                size.set(ulp_v,size.get(ulp_u)+size.get(ulp_v));
                 
-        //     }
+            }
 
-        // }
+        }
     }
 
 /*KRUSKALS ALGORITHM
@@ -170,7 +171,7 @@ agar ni h toh cost add krdoww and agar h tohh ht krdowww
 
 //code
 
-    class Kruskals{
+  class Kruskals{
     static class Edge implements Comparable<Edge>{
         int src;
         int dest;
@@ -413,6 +414,7 @@ class AccountsMerge {
         for(int i=0;i<n;i++){
             mailArr[i]=new ArrayList<String>();
         }
+        
         for(Map.Entry<String,Integer> it: map.entrySet()){    // ab ye hrr hashmap entry prr iterate krega and usme se value ke ultimate parent prr jayega orr uss array me add krdega 
             String mail=it.getKey();   
             int node=ds.findUPar(it.getValue());
@@ -442,8 +444,21 @@ class AccountsMerge {
 /*
 NUMBER OF ISLANDS 2 - ONLINE QUERIES
 
-kch ni yrr simple h terko inputs die gye h (row,column ki form mein) unko 1-1 mark krta ja and btaa ki pure graph me total kitne components h
+kch ni yrr simple h terko inputs die gye h (row,column ki form mein) unko 1-1 mark krta ja and btaa ki pure graph me total kitne components h (ye dynamically milre h points terko)
 Always remember, jahaa kahi bhi dynamic graphs ajae and kuch union ya jodne ki baat hori ho to dhyaan rkhna ki disjoint sets hi use hoga
+eg: Input: n = 4
+m = 5
+k = 4
+A = {{1,1},{0,1},{3,3},{3,4}}
+
+Output: 1 1 2 2
+
+Input: n = 4
+m = 5
+k = 4
+A = {{0,0},{1,1},{2,2},{3,3}}
+
+Output: 1 2 3 4
 
 HOW?
 sabhi elements (m*n) khudko point krege pehele right? also if 11th node how we can show in row, col? -> m=4, n=5 -> 5*2(row) + 1(col) 
@@ -620,6 +635,7 @@ class LARGEISLAND {
                     }
 
                 }
+                
                 for(Integer a: set){
                     size+=ds.size.get(a);
                 }
@@ -649,3 +665,51 @@ ab how can we best thing is we can make and treat them as component or uss compo
 Now how to find number of components ? -> simplee h either by traversal and also by disjoint sets but mjhe union bhi krna h to i will use disjoint sets!
 
  */
+
+ class Stonesremoved {
+    //disjoint sets class
+
+    public int removeStones(int[][] stones) {
+        int maxRow=0;
+        int n=stones.length;
+        int maxCol=0;
+        
+        //ye to sirf disjoint sets k lie h ki kitne elements h total vo pta krdega
+        for(int i=0;i<n;i++){
+            maxRow=Math.max(maxRow,stones[i][0]);
+            maxCol=Math.max(maxCol,stones[i][1]);
+        }
+        int size=maxRow+maxCol+2;
+        DisjointSets ds=new DisjointSets(size);
+        
+        // ye jo jo stones exist kr rhe h unka union krkee rkhrha h ki bcc ye iske components h
+        for(int i=0;i<stones.length;i++){
+            int row=stones[i][0];
+            int col=stones[i][1] + maxRow +1;   
+            
+            
+            ds.UnionBySize(row,col);
+
+        }
+        
+        //now checking total kitne components h -> vo vo lelo jo ultimate parent bhi h orr uske under koi na koi component h means vo part h simpell
+        int cnt=0;
+        for(int i=0;i<size;i++){
+           if(ds.findUPar(i)==i && ds.size.get(i)>1){
+            cnt++;
+           }
+        }
+        return n-cnt;
+
+        /*ye jo tune tarika lgaya bht bdhia tha but you could have used one other tarika as well
+        you can store all those rows and columns in hasmap with their freq as 1 and hashmap prr ki if par(node)==node hojae to count++ krdooo baaki sb same rhegaa
+        usme bss ye rhega size check krne ki zrurt hi ni seedha map me dalo ki hn in inka union hua h baaki dkhlege simpelll
+        */
+        
+
+
+
+        
+    }
+}
+
