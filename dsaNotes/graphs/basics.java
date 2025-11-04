@@ -395,3 +395,127 @@ class DistinctIslands {
     }
 }
 
+/*
+BIPARTITE GRAPHS? -> bhai isme agar tu sochra h ki normal parent vala cycle detection kaam krega to janaab ni tu vertices thodi check krra h tu toh color check krra h naa vo kse rkhega
+therefore, we need a color array smjha? ab sbb link horha h? ab sbbb clear horha h? heinaa ki kse kse kya tha 
+bs thats ittt hence we will use color array -> ab chahe tu yee bipartite bfs se krr ya dfs se krr ki farq penda
+ */
+
+ class Bipartite {
+    
+    public boolean bfs(int node,int color[], ArrayList<ArrayList<Integer>> list){
+        Queue<Integer> q=new LinkedList<>();
+        q.add(node);
+        color[node]=0;
+        
+        while(!q.isEmpty()){
+            int n=q.remove();
+            
+            for(Integer a: list.get(n)){
+                if(color[a]==-1){
+                    color[a]=1-color[n];
+                    q.add(a);
+                }
+                else{
+                    if(color[a]==color[n]){
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+    
+    public boolean isBipartite(int V, int[][] edges) {
+    
+        //normal list bnane ke liee from edges
+        ArrayList<ArrayList<Integer>> list=new ArrayList<>();
+        
+        for(int i=0;i<V;i++){
+            list.add(new ArrayList<>());
+        }
+        
+        for(int i=0;i<edges.length;i++){
+            int u=edges[i][0];
+            int v=edges[i][1];
+            
+            list.get(u).add(v);
+            list.get(v).add(u);
+        }
+        
+        int color[]=new int[V];
+        
+        for(int i=0;i<V;i++){
+            color[i]=-1;
+        }
+        
+        for(int i=0;i<V;i++){
+            if(color[i]==-1){
+                if(bfs(i,color,list)==false){
+                    return false;
+                }
+            }
+        }
+        
+        return true;
+    }
+}
+
+
+/*
+DETECT CYCLE IN DIRECTED GRAPH?
+bhai saaf seedhi baat h m purana vala kyu ni lgaa skta? kyuki purane concept me sbb undirected tha tohh hrr jagah ja skta tha but isme to aisa bhi possible hoskta h ki vo element visited ho
+and still cycle na ho firr kya kroge? mtlb directed mein tmhari algo chudegiii ishliee think logically and have path knowledge 
+how?
+ki jo jo path ara h usko mark krta ja and if vo path ka hissa hota h toh cycle h vrna ni and obvv isme tu dfs hi lgaa skta h bss visited array rkh and path array rkh 
+ */
+
+ class DirectedCycle {
+    
+    public boolean dfs(int node, int vis[],  ArrayList<ArrayList<Integer>> list, int path[]){
+        vis[node]=1;
+        path[node]=1;
+        
+        for(Integer a:list.get(node)){
+            if(vis[a]==0){
+                if(dfs(a,vis,list,path)){return true;}
+            }
+            else if(path[a]==1){
+                return true;
+            }
+        }
+        
+        path[node]=0;
+        return false;
+    }
+    public boolean isCyclic(int V, int[][] edges) {
+        // code here
+        //normal list bnane ke liee from edges
+        ArrayList<ArrayList<Integer>> list=new ArrayList<>();
+        
+        for(int i=0;i<V;i++){
+            list.add(new ArrayList<>());
+        }
+        
+        for(int i=0;i<edges.length;i++){
+            int u=edges[i][0];
+            int v=edges[i][1];
+            
+            list.get(u).add(v);
+        }
+        
+        int vis[]=new int[V];
+        int path[]=new int[V];
+        
+        for(int i=0;i<V;i++){
+            if(vis[i]==0){
+                if(dfs(i,vis,list,path)){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+}
+
+
