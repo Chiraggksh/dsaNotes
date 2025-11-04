@@ -110,5 +110,288 @@ import java.util.*;
         
 //     }
 
+//TIME COMPLEXITY FOR THIS -> O(n) for loop and O(V+2e) for traversal
 
 //DISTANCE OF NEAREST CELL HAVING 1/0
+
+class NearestCell {
+
+    class Pair {
+        int row;
+        int col;
+        int dist;
+
+        public Pair(int row, int col, int dist) {
+            this.row = row;
+            this.col = col;
+            this.dist = dist;
+        }
+    }
+
+    public ArrayList<ArrayList<Integer>> nearest(int[][] grid) {
+        int n = grid.length;
+        int m = grid[0].length;
+
+        int[][] ans = new int[n][m];
+        int[][] vis = new int[n][m];
+        Queue<Pair> q = new LinkedList<>();
+
+        // Initialize queue with all 1's (sources)
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (grid[i][j] == 1) {
+                    q.add(new Pair(i, j, 0));
+                    vis[i][j] = 1; // Mark as visited immediately
+                }
+            }
+        }
+
+        int[] dx = {-1, 0, 1, 0};
+        int[] dy = {0, 1, 0, -1};
+
+        while (!q.isEmpty()) {
+            Pair p = q.poll();
+            int row = p.row;
+            int col = p.col;
+            int dist = p.dist;
+
+            ans[row][col] = dist;
+
+            for (int i = 0; i < 4; i++) {
+                int nrow = row + dx[i];
+                int ncol = col + dy[i];
+
+                if (nrow >= 0 && nrow < n && ncol >= 0 && ncol < m &&
+                    vis[nrow][ncol] == 0 && grid[nrow][ncol] == 0) {
+
+                    vis[nrow][ncol] = 1;
+                    q.add(new Pair(nrow, ncol, dist + 1));
+                }
+            }
+        }
+
+        // Convert 2D int array to ArrayList<ArrayList<Integer>>
+        ArrayList<ArrayList<Integer>> res = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            ArrayList<Integer> temp = new ArrayList<>();
+            for (int j = 0; j < m; j++) {
+                temp.add(ans[i][j]);
+            }
+            res.add(temp);
+        }
+
+        return res;
+    }
+}
+
+// **replace 0 with X
+/*
+Bhai ye tarikaa bht genwinn lgaa bc smjh hi ni aaya ki boundary h to kse kr skta hu dimaag bolrha flag lgalee and then traverse but agar dkhe to itni load lene ki zrurt kya hi h
+simple observation ki boundary se related jo bhi honge vo sbhi nhi honge right?-> to sirf boundary pr traversal lgaloo simpell no?
+usse bakarchodi ni rhegi and jo jo bcha jo visited ni h mtlb vo X me replace hojyegaa bss 
+ */
+
+class Replace{
+    public void dfs(int i, int j, int n, int m, char[][] grid, int[][] vis, int[] dx, int[] dy) {
+        vis[i][j] = 1;
+
+        for (int k = 0; k < 4; k++) {
+            int nrow = i + dx[k];
+            int ncol = j + dy[k];
+
+            if (nrow >= 0 && nrow < n && ncol >= 0 && ncol < m &&
+                grid[nrow][ncol] == 'O' && vis[nrow][ncol] == 0) {
+                dfs(nrow, ncol, n, m, grid, vis, dx, dy);
+            }
+        }
+    }
+
+    public void fill(char[][] grid) {
+        int n = grid.length;
+        int m = grid[0].length;
+
+        int[][] vis = new int[n][m];
+        int[] dx = {-1, 0, 1, 0};
+        int[] dy = {0, 1, 0, -1};
+
+        // Step 1: Traverse boundary and mark all 'O's connected to boundary
+        for (int j = 0; j < m; j++) {
+            if (grid[0][j] == 'O' && vis[0][j] == 0)
+                dfs(0, j, n, m, grid, vis, dx, dy);
+            if (grid[n - 1][j] == 'O' && vis[n - 1][j] == 0)
+                dfs(n - 1, j, n, m, grid, vis, dx, dy);
+        }
+
+        for (int i = 0; i < n; i++) {
+            if (grid[i][0] == 'O' && vis[i][0] == 0)
+                dfs(i, 0, n, m, grid, vis, dx, dy);
+            if (grid[i][m - 1] == 'O' && vis[i][m - 1] == 0)
+                dfs(i, m - 1, n, m, grid, vis, dx, dy);
+        }
+
+        // Step 2: Replace unvisited 'O' with 'X'
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (grid[i][j] == 'O' && vis[i][j] == 0)
+                    grid[i][j] = 'X';
+            }
+        }
+    }
+}
+
+
+ /*
+NUMBER OF ENCLAVES
+dekh bhai yee dono problem naa ek jaisi hi h ki boundary ko check krna hi pdega ki agar boundary me ek opening thread h toh usse linked sare elements bhi ni honge count
+esee hi vo tha puranee vala toh isme 3 tareekee hoskte h 
+lets revise all these 3 ways :
+
+bfs, dfs and toggle one 
+  */
+
+  class Enclaves{
+    // User function Template for Java
+
+
+    
+    public void dfs(int i,int j,int vis[][],int grid[][],int dx[],int dy[],int m,int n){
+        vis[i][j]=1;
+        
+        for(int k=0;k<dx.length;k++){
+            int nrow = i + dx[k];
+            int ncol = j + dy[k];
+
+            if (nrow >= 0 && nrow < n && ncol >= 0 && ncol < m &&
+                grid[nrow][ncol] == 1 && vis[nrow][ncol] == 0) {
+                      dfs(nrow,ncol,vis,grid,dx,dy,m,n);
+                }
+        }
+    }
+
+    int numberOfEnclaves(int[][] grid) {
+
+        // Your code here
+        int n=grid.length;
+        int m=grid[0].length;
+        int dx[]={-1,0,1,0};
+        int dy[]={0,1,0,-1};
+        
+        int vis[][]=new int[n][m];
+        
+        for(int j=0;j<m;j++){
+            if(grid[0][j]==1 && vis[0][j]==0){
+                dfs(0,j,vis,grid,dx,dy,m,n);
+            }
+            if(grid[n-1][j]==1 && vis[n-1][j]==0){
+                dfs(n-1,j,vis,grid,dx,dy,m,n);
+            }
+        }
+        
+        for(int i=0;i<n;i++){
+            if(grid[i][0]==1 && vis[i][0]==0){
+                dfs(i,0,vis,grid,dx,dy,m,n);
+            }
+            
+            if(grid[i][m-1]==1 && vis[i][m-1]==0){
+                dfs(i,m-1,vis,grid,dx,dy,m,n);
+            }
+        }
+        
+        int count=0;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(grid[i][j]==1 && vis[i][j]==0){
+                    count++;
+                }
+            }
+        }
+        
+        return count;
+    }
+
+  }
+
+/*
+ye toh h dfs vala portion ki bc traverse krte jao, bfs mein b sb same rehna h bss jo bhi boundaries condition h unko ek hi bari me queue mein add krdo, alg alg bhi krr skte ho but pure potential ke sath use kro na queue ka
+so aaram se hum queue me dalte h boundary elements and then we see ki bkcc hmm ye sare visited h simple sober
+now comes flag valaa part ki ksee krr skte h -> woww bhai ye bhi ek pyara concept h flag vala toh ki simple dfs lgao and if koi bhi element boundary condition me aajta h mtlb siyappa h
+ */
+
+//sample code:
+
+/*
+dfs(i,j,vis,grid,dx,dy){
+vis[i][j]=1;
+boolean enclosed=true;
+if(i==0 || i==n-1 || j==0 || j==m-1){
+    enclosed=false; // ye islie kiaa kyuki agar abhi hi return -1 krdega naa to boundary elements ko traverse ni krr paega tohh sirf value ko false krr jisko dkhkee hm check krege
+}
+
+for(boundary (bvc)&& grid(i,j)=1 && vis(i,j)=0){
+
+      if(dfs==-1){enclosed=false;}
+      else{
+      count+=res;
+      }
+
+}
+
+if(!enclosed){return -1;}
+else{return count;}
+}
+ */
+
+/*
+DISTINCT ISLANDS -> ye b accha qosan h easy h bss shape ko sets ki form me save krloo thats it and return krdo size set ka
+ */
+
+ //code
+ // User function Template for Java
+
+class DistinctIslands {
+    //ye vaala function normal hmne bnaya h taki hm string me change krr ske
+    private String toString(int u,int v){
+        return Integer.toString(u)+" "+Integer.toString(v);
+    }
+    
+    public void dfs(int i,int j,int vis[][] ,int [][] grid,ArrayList<String> vec,int i0,int j0,int 
+    dx[] ,int []dy,int n,int m){
+        vis[i][j]=1;
+        vec.add(toString(i-i0,j-j0));
+        
+        for(int k=0;k<dx.length;k++){
+            int nrow = i + dx[k];
+            int ncol = j + dy[k];
+
+            if (nrow >= 0 && nrow < n && ncol >= 0 && ncol < m &&
+                grid[nrow][ncol] == 1 && vis[nrow][ncol] == 0) {
+                      dfs(nrow,ncol,vis,grid,vec,i0,j0,dx,dy,n,m);
+                }
+        }
+        
+        
+    }
+
+    int countDistinctIslands(int[][] grid) {
+        // Your Code here
+        HashSet<ArrayList<String>> set=new HashSet<>();
+        int n=grid.length;
+        int m=grid[0].length;
+        
+        int vis[][]=new int[n][m];
+        int[] dx = {-1,0,1,0}; int[] dy = {0,1,0,-1};
+        
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(grid[i][j]==1 && vis[i][j]==0){
+                    ArrayList<String> vec=new ArrayList<>();
+                    dfs(i,j,vis,grid,vec,i,j,dx,dy,n,m);
+                    set.add(vec);
+                }
+            }
+        }
+        
+        return set.size();
+    }
+}
+
