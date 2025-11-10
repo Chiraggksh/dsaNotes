@@ -519,3 +519,8 @@ ki jo jo path ara h usko mark krta ja and if vo path ka hissa hota h toh cycle h
 }
 
 
+/*
+WORD LADDER:
+are bcc saaf seedhi baat h word dia hua h usi me transformation lgani h and if vo transformation wordlist me match krni chahie toh ye btao total kitni transformation lgegi simplee
+toh tu kya krrskta h simple si baat h 
+ */
