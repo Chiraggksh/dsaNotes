@@ -171,3 +171,94 @@ class RotateOptimal {
     }
 }
 
+//MOVE ZEROES TO THE END
+/*
+
+arr=[1,0,2,3,2,0,0,4,5,1] -> [1,2,3,2,4,5,1,0,0,0] me change krna h
+
+Brute:-> bhai saaf seedhi baat h pure array p traverse krr and non zero numbers ko temp array me store krle 0(n) and then array start me vo dalde and baaki bchi jagah 0 put krde bs
+         hence tc: 0(n)(for finding non zero and adding) +0(x) (for adding non zero to start) + 0(n-x) (for adding left as zero) -> so we can say overall tc= 0(2n)
+         sc : 0(n) hoskta h koi zero ho hi naa hence this
+
+Optimal :-> use 2 pointer approach without storing in a new array and bss work sorted
+
+ */
+
+ //code for 2 ptr with tc: 0(n)
+
+ //dekh iscode ki complexity zyada h 
+ class ZeroesPass1 {
+    public void moveZeroes(int[] arr) {
+        int j=0;
+        int n=arr.length;
+        for(int i=0;i<arr.length;i++){
+            if(arr[i]!=0){
+                arr[j++]=arr[i];
+            }
+
+        }
+        for(int i=j;i<n;i++){
+            arr[i]=0;
+        }
+        
+    }
+}
+
+//to minimise tc more we can do one thing ki jaha bhi zero aae usko aage vale i jaha number aae usse swap krdo that will be much better
+class ZeroesPass2 {
+
+    public void swap(int arr[],int i,int j){
+        int temp=arr[i];
+        arr[i]=arr[j];
+        arr[j]=temp;
+    }
+    
+    public void moveZeroes(int[] arr) {
+
+        int j=-1;
+        
+        for(int i=0;i<arr.length;i++){
+         if(arr[i]==0){
+            j=i;
+            break;
+         }
+                   
+     }
+       if(j==-1){break;}
+        for(int i=j+1;i<arr.length;i++){
+            if(arr[i]!=0){
+                swap(arr,i,j);
+                j++;
+            }
+            
+        }
+            
+        }
+    }
+
+
+//code for rotated and sorted check : https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/
+class SortedCheck {
+   
+    public boolean check(int[] nums) {
+        boolean breakPoint=false;
+        int n=nums.length; 
+        
+        for(int i=0;i<nums.length;i++){   //best question h bhaiii isme last vaala bhi to check krega janaab first vaale see hence think logically 
+            if(nums[i]>nums[(i+1)%n]){
+                if(breakPoint){return false;}
+                else{
+                    breakPoint=true;
+                    continue;
+                }
+            }
+
+
+
+        }
+        return true;
+        
+        
+    }
+}
+
