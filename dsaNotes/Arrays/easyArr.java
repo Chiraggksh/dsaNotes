@@ -224,7 +224,7 @@ class ZeroesPass2 {
          }
                    
      }
-       if(j==-1){break;}
+       if(j==-1){return;}
         for(int i=j+1;i<arr.length;i++){
             if(arr[i]!=0){
                 swap(arr,i,j);
