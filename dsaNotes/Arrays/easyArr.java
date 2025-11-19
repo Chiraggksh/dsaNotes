@@ -1,0 +1,173 @@
+package dsaNotes.Arrays;
+
+//ARRAYS
+// vahi yrr arrays mtlb contiguous memory allocation and bcz we are dealing with arrays so dhyaan rkh isme same datatype hi hoga -> ya to sare integers ya fir sare chars, ya string
+//if main me array define krte ho to garbage value vrna globally toh 0 value
+// globally i can make 10^7 and main me 10^6 ki size meinn
+
+//Largest element in the array:
+/*
+Dekh saaf seedhi baat brute force agar dkhe toh hmari array me integers h simple si baat h sort krdo and sort krne ke baad last element nikaal lo -> this will take around 0(nlogn)
+If i want to optimise this i can use -> take arr[0] is maximum then loop through array and if max<arr[i] then max=arr[i] then return max simpleee -> 0(n)
+ */
+
+
+//Second largest element in array without sorting
+ /*
+BRUTE (sorting)-> kch ni array jo dee rkhi h usko sort kro (nlogn) and then second last element prr check kro agar uske aage vala samee h toh ni vrna thats the ans
+
+so can say after sorting toh mtlb isme bhi worst case me (agar largest ke same hoga) hm pura traverse krege hence 0(n) -> total is : 0(nlogn) + 0(n)
+
+
+BETTER (using 2 pass)-> isme ek kaam kro jse hmne phle vaaale me kia tha usi code se largest nikaal lo and then again vahi loop chlao with condition if max<arr[i] && max!=firstLargest -> then only change
+isse terko pura traverse krke second largest element miljaega 0(2n)
+
+OPTIMISED (using 1 pass)-> vahi bcc pure loop me check kro and largest ko maanlo arr[0] and smallest for the time be -1 jse hi largest change hoga means vo number ab second largest hojayga and if vo largest se chota h toh check again kahi second largest se toh bdaa ni h naa bss -> 0(n)
+ */
+
+//code
+class SecondLargest {
+    public int getSecondLargest(int[] arr) {
+        // code here
+        int firstLargest=arr[0];  //first largest
+        int secondLargest=-1;    //second largest
+        
+        for(int i=1;i<arr.length;i++){
+            if(arr[i]>firstLargest){
+                secondLargest=firstLargest;
+                firstLargest=arr[i];
+            }
+            else{
+                if(arr[i]>secondLargest && arr[i]!=firstLargest){  //ye important h as this is our edge case man and ye bhi check krr ki aage jake agar fl ke equal koi aajata h toh vo sl change na krle kyuki vo same hi hojae bss equality me edge case check krna hotaa h
+                    
+                    secondLargest=arr[i];
+                }
+            }
+        }
+        
+        return secondLargest;
+    }
+}
+//second smallest bhi same hi rhga bss usko initialise -1 se naa krio dimaag lga max se initialise krle kyuki converge hme minimum p krna h so sorted sbb
+
+
+//CHECK IF THE ARRAY IS SORTED
+/*
+vahi loop through the array agar arr[i+1] < arr[i] -> then kehdio false;
+ */
+
+//Remove duplicates in place of sorted array
+/*
+
+First Appraoch :- Bhai duplicates ki jaha bhi baat ajae simple si baat h set use krege toh u can use that 
+for(i=0 to n){set.add(arr[i])} (nlogn)->>> and then after traverse on all set elements and arr[i++]=set(a) therefore- total time complexity: 0(nlogn) + 0(n)
+
+Optimised Approach :- 
+2 ptr approach lga skte h
+ki bhai i and j jaata reh agar arr[i]!=arr[j] toh m keh skta hu alg hi number h so i can add it by j pointer and i hmara iterate krta rhega
+ 
+ */
+
+ class RemoveDuplicates {
+    public int removeDuplicates(int[] nums) {
+        int j=0;
+        int count=1;  //purane vala element bhi count kroww ki ek element toh already in the array h naa brother
+        for(int i=1;i<nums.length;i++){
+            if(nums[i]!=nums[j]){
+                nums[++j]=nums[i];
+                count++;
+            }
+        }
+        return count;
+        
+    }
+}
+
+
+//Rotate array by K places
+/*
+LEFT ROTATE BY 1 place -
+bhai saaf seedhi baat h rotate left krna mtlb first element last jayga to loop chala from (1 to i<n) : where arr[i-1]=arr[i] and after loop arr[n-1]=arr[0] simple sorteddd therefore 0(n) time complexity
+and 0(n) space complexity as array has been used in the process
+
+LEFT ROTATE BY k place-
+vahi same uper vala logic ki i=k se start krr and i chlega n-1 tk and arr[i-k]=arr[i] isse rotate ke first elements aajayegee hhmaree pss
+
+for eg: [1,2,3,4,5,6,7] -> rotate by 3 -> [4,5,6,7,1,2,3]
+        so after this logic we can say it will be i-k so [4,5,6,7] ab aage kse kre so we can store those first elements in a temporary array or list
+        and iterate krke we can add that like for(i=n-k;i<n;i++) //kyuki ab jb sare elements agyee h toh isi index se toh shuru hoga we can say
+        arr[i]= temp[i-(n-k)] thats a w approach 
+
+        therefore, total time complexity: 0(d) for pushing into temporary array
+                                          0(n-d) for starting ans
+                                          0(d) for last ans array hence total we can say 0(n+d)
+        extra space-> 0(d)
+
+What if interviewer puche ki how can you do in 0(1) extra space tb kse kroge?
+OPTIMAL TAREEKA?
+bhai gaand faad tarikaa h yee toh beshhetsttt dkhhh sbse phle reverse krr array from 1 to k-1 -> 3,2,1
+                                         now reverse the second part which is from k to n-1 -> 7,6,5,4
+                                         now jse hi reverse hojae we can reverse the whole ans now and get the actual ans
+                                         [3,2,1,7,6,5,4] -> [4,5,6,7,1,2,3] this is the answer we are waiting for huihuihui
+HERE time complexity will become 0(2n)
+ */
+
+//code
+//rotate left smjhgyaa naa ab rotate right ka code lele or enzoi krr
+//agar rotate right krna h toh (n-rotate left) se bhi ho skta h
+
+//reverse vala code dono me chlegaa
+//ab baat ati h ki extra space vali approach right me lgg skti h?
+
+//code for rotate right by extra space appraoch:
+
+class RotateBetter {
+    public void rotate(int[] arr, int k) {
+        
+        int n=arr.length;
+        k=n-(k%n); //this is must bhaii ye edge case bhulgya tha tuuu here big numbers agar ajae ya same rotate horha ho toh kse check krega hence this
+        int temp[]=new int[k];
+
+        //this loop is for adding shuru ke elements in temporary
+        for(int i=0;i<k;i++){  
+            temp[i]=arr[i];
+        }
+        
+        //ye mere after rotation jo starting elements honge na unko le ayegaa fas fas tarike se
+        for(int i=k;i<n;i++){  
+            arr[i-k]=arr[i];
+        }
+
+        //ye un starting elements jo store kie the hmne vo laake dedega
+        for(int i=0;i<k;i++){ 
+            arr[i+(n-k)]=temp[i];
+        }
+    }
+}
+
+class RotateOptimal {
+
+    public void reverse(int arr[],int start, int end){
+        while(start<=end){ //yehi tarikaa best h bcc vo vala logic mt lgadio ki end se traverse krke start me add krne vala gnda chudega as value keep on changing
+            int temp=arr[start];
+            arr[start]=arr[end];
+            arr[end]=temp;
+
+            start++; //ye naa bhuljanaa 
+            end--;
+        }
+    }
+    
+    public void rotate(int[] arr, int k) {
+        
+        int n=arr.length;
+        k=n-(k%n); //ya toh m left me convert krke kr skta hu or either i can use other approach : first reverse the arr and then reverse 0 to k-1 and then k to n usse b same jwab aegaa ;-)
+        reverse(arr,0,k-1);
+        reverse(arr,k,n-1);
+        reverse(arr,0,n-1);
+
+
+        
+    }
+}
+
