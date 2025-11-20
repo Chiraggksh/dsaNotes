@@ -1,4 +1,5 @@
 package dsaNotes.Arrays;
+import java.util.*;
 
 //ARRAYS
 // vahi yrr arrays mtlb contiguous memory allocation and bcz we are dealing with arrays so dhyaan rkh isme same datatype hi hoga -> ya to sare integers ya fir sare chars, ya string
@@ -68,6 +69,8 @@ ki bhai i and j jaata reh agar arr[i]!=arr[j] toh m keh skta hu alg hi number h 
  
  */
 
+
+//isme unique numbers ka count bhi generate krke dena h
  class RemoveDuplicates {
     public int removeDuplicates(int[] nums) {
         int j=0;
@@ -259,6 +262,106 @@ class SortedCheck {
         return true;
         
         
+    }
+}
+
+//Linear search to terko pta hi h -> normal loop and keep on searching target equals
+//first occurence (start from first occurence), last occurence (start from last) and all occurence (store all in array)
+
+//Union of 2 sorted arrays
+/*
+Bhai question h ki 2 arrays h 1->[1,1,2,3,4,5]
+                              2->[2,3,4,4,5,6]
+                              If i want its union toh ans would be :- [1,2,3,4,5,6] this will be ans full of all unique elements
+Brute force approach :
+Yehi bhai unique chahie first array me jake set me daal (nlogn) then dusre array me same kaam kr (nlogn) and then set p traverse krke dede value ->(n1+n2)
+space complexity: 0(n1+n2) : for our set and 0(n1+n2) for array to store new
+
+Optimal: 2 ptr approach : jb bhi sorted naam ajae naa then think ki 2 ptr approach ksee lga skta h 
+isme vahi merge sort me merge function jo lgate h na vmro vahi logic lgega bss thats it -> tc: 0(n1+n2) and sc:0(n1+n2)
+ */
+
+class Union {
+    public static ArrayList<Integer> findUnion(int a[], int b[]) {
+        // code here
+        int n1=a.length;
+        int n2=b.length;
+        
+        ArrayList<Integer> list=new ArrayList<>();
+        
+        int i=0;
+        int j=0;
+        
+        while(i<n1 && j<n2){
+            if(a[i]<=b[j]){
+                if(list.size()==0 || list.get(list.size()-1)!=a[i]){
+                    list.add(a[i]);
+                }
+                i++;
+            }else{
+                if(list.size()==0 || list.get(list.size()-1)!=b[j]){
+                    list.add(b[j]);
+                }
+                j++;
+                
+            }
+        }
+        
+        while(i<n1){
+            if(list.size()==0 || list.get(list.size()-1)!=a[i]){
+                    list.add(a[i]);
+                }
+                i++;
+            
+        }
+        while(j<n2){
+            if(list.size()==0 || list.get(list.size()-1)!=b[j]){
+                    list.add(b[j]);
+                }
+                j++;
+            
+        }
+        return list;
+    }
+}
+
+//Intersection of 2 sorted arrays:
+/*
+Problem ye kehri h janaab ki corresponding match hona chahie pairs ka even same hoskti h: 
+eg: arr1=[1,2,2,3,3,4,5,6] and arr2=[2,3,3,5,6,6,7] -> inka ans intersection se aana chahie : [2,3,3,5,6]
+
+BRUTE : brute way would be ek ek element uthao from array 1 and usko check kro in array 2 -> if exists toh visited mark krdo (taaki bdd me naa include krdo) and list me add krdo 
+tc: 0(n1*n2) and sc:0(n2)
+
+optimal: means vahi 2 ptr as sorted h tohh dimaag lga: tc:0(chotu array) haan worst case me 0(n1+n2) hoskti h ki phle i bdhrha h kbhi j bdh rha h ek ek alternatively thats it
+ */
+
+class Intersection {
+    public ArrayList<Integer> intersection(int arr1[], int arr2[]) {
+        // code here
+        int n1=arr1.length;
+        int n2=arr2.length;
+        
+        int i=0;
+        int j=0;
+        
+        ArrayList<Integer> list=new ArrayList<>();
+        
+        while(i<n1 && j<n2){
+            if(arr1[i]==arr2[j]){
+                list.add(arr1[i]);
+                i++;
+                j++;
+                
+            }else{
+                if(arr1[i]<arr2[j]){i++;}
+                else{
+                    j++;
+                }
+            }
+        }
+        
+        return list;
     }
 }
 
