@@ -365,3 +365,128 @@ class Intersection {
     }
 }
 
+//FIND MISSING NUMBER
+/*
+terko n dia jaega and an array from 1 to n-1 sizee ka means uss me ek element missing h terko vahi dhundna h for eg n=4 and arr=[1,2,4] so missing element is 3
+
+BRUTE : vahi ki check from 0 to n-1 if linear search krke element ni milta means vahi missing tha and return kradoo
+         tc: 0(n^2) sc: 0(1)
+        
+         for(int i=0;i<n;i++){
+         boolean flag=false;
+         
+         for(int j=0;j<n-1;j++){
+              if(arr[j]==i){
+              flag=true;
+              break;
+              }
+         }
+              if(flag==0){
+              return i;
+              
+              }
+              }
+
+
+BETTER : hash array ka use krr skte h ki bhai dkhh -> array declare krle [n+1] size ki then iterate from 0 to n-1 and hash[arr[i]]=1;
+         means we have marked all those indexes jo jo array me ae h then again loop and jonsa 0 h means vo element ni tha so return that index
+         now tc: 0(2n) and sc: 0(n)
+
+how we can reduce space complexity?
+OPTIMAL: now here is this beautiful concept dhyaan se smjhio we can use 2 things :- sum and xor
+    
+1) sum : saaf seedhi btt h n(n+1)/2 krke sum nikaalde jo natural numbers ka hota h and then iterate over the array and find sum of those elements
+         at the end do sumNatural-sumArray -> isse terko tera missing element miljaegaa
+         tc: 0(n) but isme ye h agar manle n=10^5 hojae to bcc natural number ka sum nikaalne me hi overflow hojaegaaa therefore we use XOR operation
+
+2) xor: concept ye kehta h ki xor with the same number gives always 0 and xor of number with 0 gives numberitself
+        means 1 xor 1 = 0
+              3 xor 3= 0
+              4 xor 0 = 4
+        toh hum yee krskte h 1 to n ka xor nikaalo and then array vale elements ka xor nikaalo and then in dono ka xor krdo baaki elements jitne bhi honge xor hooke kat jaegee and then we will be getting rest element only
+        isse overflow ni hoga 10^5 hi rhegaaa
+
+Input: nums = [3,0,1]
+
+Output: 2
+
+ */
+
+class MissingNumber {
+    public int missingNumber(int[] nums) {
+        int xor1=0;
+        int xor2=0;
+        int n=nums.length;
+
+        for(int i=0;i<n;i++){
+            xor2=xor2^nums[i];
+            xor1=xor1^i;
+        }
+        xor1=xor1^n;
+        return xor1^xor2;
+        
+    }
+}
+
+//Maximum consequtive ones
+/*
+nothing much array me 1s kittni brr aare h simple approach
+ */
+
+class MaxOnes {
+    public int findMaxConsecutiveOnes(int[] nums) {
+        int max=0;
+        int count=0;
+
+        for(int i=0;i<nums.length;i++){
+            if(nums[i]==1){
+                count++;
+                max=Math.max(max,count);
+            }else{
+                count=0;
+            }
+        }
+
+        return max;
+        
+    }
+}
+
+//Find element that appears once?
+/*
+dekh mere bhai ek element btana h to optimal tarika yehi h xor operation se sbka xor krdee mkcc sb 0 hojaegaa fir jo aakhiri bchaa vahi tera anss huihuihui
+
+but interviewer ko acche se btane ke liee aise krr skta h
+
+Brute : ek ek element pkdenge and uska linear search krke counter rkhege if(count==1) means vo ek hi brr h so vahi number return krdo
+        tc: 0(n^2) and sc:0(1)
+
+Better: better vahi bhai hash array ka concept lga skta hu ki bcc sbse pehle loop me max element find kro (0(n)) then hash array bnake usme hash[max+1] krke element ko add kro
+        0(n) iska bhi and then again loop krow and check jiska bhi count =1 ajae vahi return krdo 0(n) -> total tc: 0(3n) and sc: 0(max) depends on input kya di h hme
+
+        now question: can hash array be used in this? what if lmbe integers hoteee long 10^7,10^9 me tb kyaa krta so you can use hashmap<long,int>
+
+ */
+
+class OnesHashmap {
+    public int singleNumber(int[] nums) {
+        HashMap<Integer, Integer> map = new HashMap<>();
+
+        // Count frequency
+        for (int num : nums) {
+            map.put(num, map.getOrDefault(num, 0) + 1);
+        }
+
+        // Find the number that appears once
+        for (int num : map.keySet()) {
+            if (map.get(num) == 1) {
+                return num;
+            }
+        }
+
+        return -1; // Should not happen for valid input
+    }
+}
+
+//tc: 0(n/2+1) -> for looping in hashmap and 0(nlogm) for putting into hashmap and traversing in array
+//sc: 0(n/2+1)
