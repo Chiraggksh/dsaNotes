@@ -783,3 +783,17 @@ class SortColors {
         
     }
 }
+
+
+//Majority Element
+/*
+arr di gyi h terko more than n/2 times jo element aaya h vo nikaalke denaa h : arr=[2,2,3,3,1,2,2] -> ans is 2
+
+Brute -> arr[i] ka linear search krow and count++ and if(count>n/2) then return arr[i]
+         tc: 0(n^2) kahi na kahi isse better sochna h heinaa?
+
+
+         //learn about hashing,time complexity, space complexity every concept around this:
+         
+
+ */
