@@ -505,11 +505,216 @@ class OnesXor {
     }
 }
 
-//Longest subarray with sum k
+//Longest subarray with sum k [positives]
 
 /*
 subarray mtlb hota h contiguous part of an array -> jse [2,3,4] in [1,2,3,4,5] as thy are continuous 
 baaki alg alg hon to subsequence bhi boldete h unhee
 
+array=[1,2,3,1,1,1,1,4,2,3] if sum =3 find the longest subarray
 
+Brute force: vahi bkcc sare subarrays ka sum calculate krr and then keep on checking can go from 0(n^3) -> if u keep on k loop and calculate sum again
+             or just can focus on 0(n^2)
+
+            //function for this brute force
+            int longestSubarray(int[] arr, int k) {
+            int n = arr.length;
+            int maxLen = 0;
+
+            for (int i = 0; i < n; i++) {
+                int sum = 0;
+                for (int j = i; j < n; j++) {
+                    sum += arr[j];
+                    if (sum == k) {
+                        maxLen = Math.max(maxLen, j - i + 1);
+                    }
+                }
+            }
+            return maxLen;
+        }
+
+Better : Hashing ka concept -> prefix sum krr skte h bhaii jse array ke 0 to sum btara ho kitna hua so if beech me koi subarray chahie ho toh there must be prefixSum-k=diff (agar diff kahi aaya h means beech me subarray exists and thus we can find the index)
+         thats itt bss yehi concept h iskaa
+
+         //function for hashing
+         import java.util.*;
+
+class Solution {
+    public int longestSubarray(int[] nums, int k) {
+        Map<Integer, Integer> map = new HashMap<>();
+        int prefixSum = 0;
+        int maxLen = 0;
+
+        // Store prefix sum = 0 at index -1
+        map.put(0, -1);
+
+        for (int i = 0; i < nums.length; i++) {
+            prefixSum += nums[i];
+
+            // Check if prefixSum - k existed before
+            if (map.containsKey(prefixSum - k)) {
+                int len = i - map.get(prefixSum - k);
+                maxLen = Math.max(maxLen, len);
+            }
+
+            // Store prefixSum only if it doesn't exist (to keep earliest index)
+            if (!map.containsKey(prefixSum)) { -> ye best edge case h jb0 elements bhi honge so yess cutee edge case
+                map.put(prefixSum, i);
+            }
+        }
+
+        return maxLen;
+    }
+}
+
+but ye naa unhi elements prr chlega jisme positives honge -> what if manle kch elements 0 ho toh kya chlega? yes this given code will work
+amd tbh yee positives+negatives elements me tohh orr mst chlegaa -> usme toh optimal h janaab huihuihui lets dryrun from our end
+tc: 0(n*logn) sc:0(n)
+
+Optimal: but if arrays me positives and zeroes hi h bss not negatives so we can use 2 ptrs approach what exactly is that?
+         simple si btt h keep on moving forward (see register for dryrun) and after moving forward jb tk sum kmm h to aage hi bdho - if it gets equal note down krow and agar sum bdh rha h
+         toh piche se kaat te chalo ki dkh yee vali subarray me hona ni h sum aage (as bdhega hi ya constant reh skta h) so we can do one thing ki ab dusri sub array me check kre agar sum zyada h
+         toh keep until sum is less or equal and then note again thats the main concept so pretty approachh
+
+         eg: [1,2,3,1,1,1,1,3,3] k=6
+         ab dkh first -> [1,2,3] -> k=6 ayaa so maxlen update hojaegi to 3
+         then            [1,2,3,1] -> sum bdha so new subarray check by trimming : [2,3,1] again sum 6 then notes
+         ese 2 ptr rhege see the diagram on registerr
+
+         public int longestSubarraySlidingWindow(int[] nums, int k) {
+                int left = 0, sum = 0, maxLen = 0;
+
+                for (int right = 0; right < nums.length; right++) {
+                    sum += nums[right];
+
+                    // shrink window if sum exceeds k
+                    while (left <= right && sum > k) {
+                        sum -= nums[left];
+                        left++;
+                    }
+
+                    // check when sum = k
+                    if (sum == k) {
+                        maxLen = Math.max(maxLen, right - left + 1);
+                    }
+                }
+
+                return maxLen;
+            }
+
+tc: o(n^2) lgri hogi ki 2 while loop h but actually nott -> isme 0(2n) kyuki pehli bttt inner while loop hrr element ke lie ni chlrha and the step it is taking is actually so low
+    so overall keh skte h ki iski complexity o(n) hogi therefore, 0(2n)
+sc: 0(1)
+
+
+ */
+
+//2 SUM PROBLEM:
+/*
+
+arr=[2,6,5,8,11] and target=14
+
+bhai dkh isme problems ki mainly 2 variety hoti h -> first one is ye btado bss ki 2 numbers possible h ya ni (yes/no)
+                                                     second ki index dedo....numbers toh surely exist krte hi h
+
+Brute: vahi sbhi elements lelo ek ek krke and then check kiska sum target k brabr h -> 0(n^2)
+       i=0 to n and j=0 to n bhi krr skta h but ek btt bta agar shuru me hi phle ke elements check hgye h then why to check again previous
+       so we can do j=i+1 to n this would reduce to some complexity
+
+
+Better: bhaiii tarika to dkh accha h hashing me 0(n) complexity soch ki ksee krr skta h -> array leliaa agar and agar koi element h toh m hashmap me store krr skta hu and thus can check ki bcc target-element kya exist krta h?
+        if krta h means yess possible h hi
+
+        tc: 0(n*logn) -> depends on which map u using
+        sc: 0(n)
+
+
+        import java.util.*;
+
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        Map<Integer, Integer> map = new HashMap<>();
+
+        for (int i = 0; i < nums.length; i++) {
+            int needed = target - nums[i];
+
+            // Check if needed partner exists
+            if (map.containsKey(needed)) {
+                return new int[] { map.get(needed), i };
+            }
+
+            // Store current value with index
+            map.put(nums[i], i);
+        }
+
+        return new int[] {};  // no solution case (though LC guarantees one)
+    }
+}
+
+
+OPtimal: this can be solved more better by using 2 ptr approach but vahi vaali btt isme ki sorted honi chahiee vo
+         and agar sort krdiaa to indexes saare kho jayegee hm so whats the best approach?
+         yehi sort krlo and indexes ka pair daldo and then sort kro but not optimal for other variety as spacee bdhega hiii
+
+         public int[] twoSumSorted(int[] nums, int target) {
+            int left = 0, right = nums.length - 1;
+
+            while (left <= right) {
+                int sum = nums[left] + nums[right];
+
+                if (sum == target) {
+                    return new int[]{nums[left], nums[right]};
+                } 
+                else if (sum < target) {
+                    left++;
+                } 
+                else {
+                    right--;
+                }
+            }
+
+            return new int[]{};  // no pair found
+        }
+
+
+        if array sorted na ho toh:
+
+
+    public int[] twoSumTwoPointer(int[] nums, int target) {
+        int n = nums.length;
+
+        // Pair = value + original index
+        int[][] arr = new int[n][2];
+        for (int i = 0; i < n; i++) {
+            arr[i][0] = nums[i];
+            arr[i][1] = i;
+        }
+
+        // Sort pairs by value
+        Arrays.sort(arr, (a, b) -> a[0] - b[0]);
+
+        int left = 0, right = n - 1;
+
+        while (left < right) {
+            int sum = arr[left][0] + arr[right][0];
+
+            if (sum == target) {
+                return new int[]{arr[left][1], arr[right][1]};   // return original indices
+            } 
+            else if (sum < target) {
+                left++;
+            } 
+            else {
+                right--;
+            }
+        }
+
+        return new int[]{};
+    }
+
+
+    tc: 0(n) + 0(nlogn)
+    sc:0(1) /0(n)
+
+ 
  */
