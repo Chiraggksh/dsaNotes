@@ -420,7 +420,7 @@ class MissingNumber {
 
         for(int i=0;i<n;i++){
             xor2=xor2^nums[i];
-            xor1=xor1^i;
+            xor1=xor1^i; //as starting from 0
         }
         xor1=xor1^n;
         return xor1^xor2;
@@ -431,6 +431,7 @@ class MissingNumber {
 //Maximum consequtive ones
 /*
 nothing much array me 1s kittni brr aare h simple approach
+[1,1,0,1,1,1,0,1,1]
  */
 
 class MaxOnes {
@@ -454,6 +455,7 @@ class MaxOnes {
 
 //Find element that appears once?
 /*
+[1,1,2,3,3,8,8] -> ans is 2
 dekh mere bhai ek element btana h to optimal tarika yehi h xor operation se sbka xor krdee mkcc sb 0 hojaegaa fir jo aakhiri bchaa vahi tera anss huihuihui
 
 but interviewer ko acche se btane ke liee aise krr skta h
@@ -466,6 +468,7 @@ Better: better vahi bhai hash array ka concept lga skta hu ki bcc sbse pehle loo
 
         now question: can hash array be used in this? what if lmbe integers hoteee long 10^7,10^9 me tb kyaa krta so you can use hashmap<long,int>
 
+Optimal: simple si baat h xor operator krdo and jo bcha vahi mera number hoga -> 0(n)
  */
 
 class OnesHashmap {
@@ -490,3 +493,23 @@ class OnesHashmap {
 
 //tc: 0(n/2+1) -> for looping in hashmap and 0(nlogm) for putting into hashmap and traversing in array
 //sc: 0(n/2+1)
+
+class OnesXor {
+    public int singleNumber(int[] nums) {
+        int xor=0;
+        for(int i=0;i<nums.length;i++){
+            xor=xor^nums[i];
+        }
+        
+        return xor;
+    }
+}
+
+//Longest subarray with sum k
+
+/*
+subarray mtlb hota h contiguous part of an array -> jse [2,3,4] in [1,2,3,4,5] as thy are continuous 
+baaki alg alg hon to subsequence bhi boldete h unhee
+
+
+ */
