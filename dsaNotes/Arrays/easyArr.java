@@ -747,7 +747,7 @@ will blow your mind: Dutch national flag algorithm (see diagram on register for 
            (arr[mid]==1) ---------> then no change already sorted h bss mid++;
            (arr[mid]==2) ---------> then swap arr[mid],arr[high] and then high--; wowww kyaaa mstt baatcheet hojaegiii dheere dheere sbb sort hota jaara h
 
-
+    tc: 0(n) kyuki in any case araam se hrrr element hoga hi at the end 
 
            
 */
