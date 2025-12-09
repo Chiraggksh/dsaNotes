@@ -718,3 +718,68 @@ OPtimal: this can be solved more better by using 2 ptr approach but vahi vaali b
 
  
  */
+
+
+//Sort an array of 0,1,2
+/*
+arr=[0,1,2,0,1,2,1,2,0,0,0,1]
+inko sort krna h
+
+brute: koi bhi sorting algo lgalo jse merge sort, quick sort ya something like that but usse complexity: 0(nlogn) and sc:0(n)
+better: for(i=0 to n) we can have count0,count1 and count2 yaa fir hashmap mee store----> 0(n)
+        and then loop from 0 to count0 ; i=count0 to count0+count1; i=count0+count1 to n ---------> 0(n)
+        so overall it will be 0(2n) complexity
+
+optimal: in 0(n) complexity?
+will blow your mind: Dutch national flag algorithm (see diagram on register for rules) -> it revolves on 3 rules
+                     [0 to low-1] -> 0
+                     [low to mid-1] -> 1
+                     [high+1 to n-1] -> 2 
+
+    Bhai mzaa agyaa yrr yee approach seekhkee tooo bkcc wowww likee wowww : 
+    dekh bhaiii saaf seedhi bttt laws ydd rkh bss 0 to low -1 hmesha 0 rhege
+    low se mid -1 hmesha 1 rhege
+    mid se high hmesha random rhegee (original array)
+    and high+1 se n-1 tkkk 2 rhegee
+
+    ab we start with array hmari jahaa mid=0 and high=n-1 right? isi prr low bhi 0 h and baaki sb sorted
+    now if (arr[mid]==0) ---------> toh me swap krduga arr[mid],arr[low] {see register} and then low++ and mid++
+           (arr[mid]==1) ---------> then no change already sorted h bss mid++;
+           (arr[mid]==2) ---------> then swap arr[mid],arr[high] and then high--; wowww kyaaa mstt baatcheet hojaegiii dheere dheere sbb sort hota jaara h
+
+
+
+           
+*/
+
+class SortColors {
+
+    public void swap(int arr[],int i,int j){
+        int temp=arr[i];
+        arr[i]=arr[j];
+        arr[j]=temp;
+
+    }
+
+    public void sortColors(int[] nums) {
+        int mid=0;
+        int high=nums.length-1;
+        int low=mid;
+
+        while(mid<=high){
+            if(nums[mid]==0){
+                swap(nums,mid,low);
+                mid++;
+                low++;
+            }
+            else if(nums[mid]==1){
+                mid++;
+            }
+            else{
+                swap(nums,mid,high);
+                high--;
+            }
+        }
+        
+    }
+}
