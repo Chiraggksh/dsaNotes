@@ -21,7 +21,7 @@ SOLUTION: saaf seedhi btt pencho iska mtlb arr[0] se koi bhi chota ya uske braab
            so very ezzz concept 
  */
 
-           class Complexity {
+class Complexity {
     public int countPermutations(int[] complexity) {
         long result =1;
         long mod=1_000_000_007L;
