@@ -113,16 +113,12 @@ bhai gaand faad tarikaa h yee toh beshhetsttt dkhhh sbse phle reverse krr array 
                                          now jse hi reverse hojae we can reverse the whole ans now and get the actual ans
                                          [3,2,1,7,6,5,4] -> [4,5,6,7,1,2,3] this is the answer we are waiting for huihuihui
 HERE time complexity will become 0(2n)
+
+//rotate left smjhgyaa naa ab rotate right ka code lele or enzoi krr
+
  */
 
-//code
-//rotate left smjhgyaa naa ab rotate right ka code lele or enzoi krr
-//agar rotate right krna h toh (n-rotate left) se bhi ho skta h
 
-//reverse vala code dono me chlegaa
-//ab baat ati h ki extra space vali approach right me lgg skti h?
-
-//code for rotate right by extra space appraoch:
 
 class RotateBetter {
     public void rotate(int[] arr, int k) {
@@ -215,7 +211,7 @@ class ZeroesPass2 {
         arr[i]=arr[j];
         arr[j]=temp;
     }
-    
+
     public void moveZeroes(int[] arr) {
 
         int j=-1;
@@ -430,7 +426,7 @@ class MissingNumber {
 
 //Maximum consequtive ones
 /*
-nothing much array me 1s kittni brr aare h simple approach
+nothing much array me 1s kittni brr aare h consequtively bss ye dkhna h simple approach
 [1,1,0,1,1,1,0,1,1]
  */
 
@@ -528,6 +524,7 @@ Brute force: vahi bkcc sare subarrays ka sum calculate krr and then keep on chec
                     if (sum == k) {
                         maxLen = Math.max(maxLen, j - i + 1);
                     }
+                        //sum>k ka logic naa hi lgao to behtrr h kyuki possibility is ki aage jake negative numbers aane ke baad sum deduce hojae huihuihui
                 }
             }
             return maxLen;
