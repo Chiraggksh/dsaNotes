@@ -355,6 +355,37 @@ Optimal: how you can minimise the additional space complexity?
 
  */
 
+class MooresVoting {
+    public int majorityElement(int[] nums) {
+        int element=0;
+        int count=0;
+        int n=nums.length;
+
+        for(int i=0;i<n;i++){
+            if(count==0){
+                element=nums[i];
+            }
+            if(nums[i]==element){
+                count++;
+            }else{
+                count--;
+            }
+        }
+
+        int count1=0;
+
+        for(int i=0;i<n;i++){
+            if(nums[i]==element){count1++;}
+
+        }   
+
+        if(count1>n/2){
+            return element;
+        }
+
+        return -1;
+    }
+}
  //Maximum subarray sum
  /*
  bhai simple h ek array di hui h we need to find subarray jiska sum maximum hoeee -> [-2,-3,4,-1,-2,1,5,-3];
@@ -470,3 +501,14 @@ class Stocks {
        return profit;
     }
 }
+
+//Next Permutation
+/*
+bhai terko array di gyi h u just need to find its next permutation in dictionary order
+arr=[3,1,2] -> ka next hoga 3,2,1
+if end one then fall back to first
+
+Brute: bhai saaf seedhi btt ki generate kralo sare permutations, and then linear search ki kaha h vo element and then u can return the next index
+       how to generate all permutations? watch the lecture 12-13
+       tc: 0(n!*n)
+ */
