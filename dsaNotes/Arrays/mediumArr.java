@@ -308,11 +308,165 @@ now optimal approach: how we can reduce this 0(2n) to 0(n)?? this is one pass ap
 /*
 arr di gyi h terko more than n/2 times jo element aaya h vo nikaalke denaa h : arr=[2,2,3,3,1,2,2] -> ans is 2
 
-Brute -> arr[i] ka linear search krow and count++ and if(count>n/2) then return arr[i]
+Brute -> for(i=0 to n) arr[i] ka linear search krow and count++ and if(count>n/2) then return arr[i]
          tc: 0(n^2) kahi na kahi isse better sochna h heinaa?
 
 
          //learn about hashing,time complexity, space complexity every concept around this:
          
+Better -> vahi hashmap me frequence store krlo and then iterate over that hashmap to return the element jiska count zyada h good approach
+
+        class Solution {
+    public int majorityElement(int[] nums) {
+        HashMap<Integer,Integer> map=new HashMap<>();
+        int n=nums.length;
+
+        for(int i=0;i<n;i++){
+            map.put(nums[i],map.getOrDefault(nums[i],0)+1);
+        }
+
+        for(Integer a: map.keySet()){
+            if(map.get(a)>n/2){
+                return a;
+            }
+        }
+        return -1;
+        
+    }
+}
+    iski time complexity : 0(nlogn) //based on which map u using + 0(n)
+    and sc: 0(n) for worst case
+
+Optimal: how you can minimise the additional space complexity?
+        Theres this beautiful algorithm bhaii to count the number of occurences ki maximum chahie?
+        MOORES VOTING ALGORITHM!
+
+        ye krti kyaa h ye simple 2 cheeze leti h element and its count, agar vo count dominate krr rha h to well and good lkin agar vo count dusre elements se dominate ni krr para means count kmm hoe jara h 
+        so hm dusra element check krte h and find krte h end tk konsa element ni chuda means konsa element end tkk barkaraar rha
+        and jb hme miljata h then we verify ki vo element schmee n/2 greater h naa
+
+        verify kyu??
+        consider this array: [7,7,5,7,5,1,5,7,5,5,7,7,5,5,5,5];
+        consider first element 7 and now count ++ kro jb 7 mile and -- jb koi orr element ae
+        agar manle end me [1,1,1,1] hota jo ki cut ni hota hm usko maanlete ki yehi maximum h but actually noiii vo sirf end me hi aaya h not in full array hence we need to verify
+
+
+        tc: 0(n) if statting ki always majority element then no need to verify okay? agar might h to verify krloww
 
  */
+
+ //Maximum subarray sum
+ /*
+ bhai simple h ek array di hui h we need to find subarray jiska sum maximum hoeee -> [-2,-3,4,-1,-2,1,5,-3];
+
+ Brute: vahi purana brute force ka tarika -> 0(n^3) lgegi and maxSum initialise krna blkl loww se Integer.MIN_VALUE:
+ Better: vahi ki k loop na use krke hum isko 0(n^2) tk lejaa skte h thats itt
+ Optimal : kadanes algorithm bhaiiii 
+           iska main funda dkh yee h ki maximum ko update krte jao and if sum gets <0 then discard that sum kyuki negative aage subarray me degrade hi krega it wont add any value to my maximum sum
+           hence better yehi rhega ki phle hi discard krdow useyy
+
+           hence tc: 0(n) and sc: 0(1) 
+                class Solution {
+                    public int maxSubArray(int[] arr) {
+                        int sum=0;
+                        int max=Integer.MIN_VALUE;
+
+                        for(int i=0;i<arr.length;i++){
+                            if(sum==0){start=i;} //for printing subarrays
+                            sum+=arr[i];
+                            if(sum>max){
+                            max=sum;
+                            ansStart=start; //for printing subarrays
+                            ansEnd=i;
+                            }
+                            if(sum<0){sum=0;}
+                        }
+                        return max;
+
+                        
+
+                    }
+                    
+                }   
+                    
+                }
+
+
+  */ 
+ 
+//Rearrange array elements by sign
+/*
+array di hui h mix and equal number (n/2) of + and - elements you task ki alternatively bethana h positive and negative elements ko
+arr=[3,1,-2,-5,2,-4] ye h array terii
+
+Brute -> bhai saaf seedhi btt ki 2 array bnale 0(n/2) sc each and traverse krr whole array and positives jayege pos array me and negative jayege neg array me thats it
+         then traverse krr whole array i=0 to n -----> arr[i*2]=pos[i]  
+                                                       arr[2i+1]=neg[i]
+         simple so overall tc: 0(n+n/2) and sc: 0(n)
+
+Q-> can we remove extra space? no bcz chahie hi hoga space to store
+how about we reduce it to 0(n)??
+
+Optimal -> vahi bkc teri vali approach pos 0 se start and count+2 krna and negative b 1 se count+2 krna thats itt and apne ptr change krte rhoww
+
+ */
+
+class Arrange {
+    public int[] rearrangeArray(int[] nums) {
+        int n=nums.length;
+        int arr[]=new int[n];
+
+        int pos=0;
+        int neg=1;
+
+        for(int i=0;i<n;i++){
+            if(nums[i]>0){
+                arr[pos]=nums[i];
+                pos+=2;
+
+            }else{
+                arr[neg]=nums[i];
+                neg+=2;
+
+            }
+        }
+
+        return arr;
+        
+    }
+}
+
+//Alternate followup for above
+/*
+What if number of positives and negatives are not equal then how will u take care?
+arr=[-1,2,3,4,-3,1]; ye h hmarii array and hme arrange krna h so the best we can do is fall back to brute force and then follow the pattern jitna jara h
+for eg 2 arrays pos and neg hmne bnai and daali values-> jo small array h utna iterate krow for eg negative small thats itt
+for(i=0 to neg.size)-> arr[2*i]=pos[i]
+                       arr[2*i+1]=neg[i]
+idx=2*neg.size;
+then for left positive items u do for (int i=neg.size to pos.size)-> arr[idx]=pos[i]; idx++;
+
+tc: 0(n) {for putting pos and neg array} + 0(n) for worst case agar sare hi positive ya sare hi negative hoe toh //leftovers me count honge kyuki
+                                          else 0(n/2) if all equal
+ */
+
+//Buy and sell Stocks
+/*
+arr is given: [7,1,5,3,6,4] give the best time to buy and sell stocks in other words -> give me the maximum profit you can have in this 
+soln: saaf seedhi baat bhai jb b selling day hoga tu uske previous day me minimum dkhega na ki left me minimum kitna h so simplee bsss minimum phle arr[0] ko maan and then 1 to n traverse krr and try ki minimum h konsaa
+ */
+
+class Stocks {
+    public int maxProfit(int[] arr) {
+       int min=arr[0];
+       int profit=0;
+       for(int i=1;i<arr.length;i++){
+        int cost=arr[i]-min;
+        profit=Math.max(profit,cost);
+        min=Math.min(min,arr[i]);
+       }
+
+
+       return profit;
+    }
+}
