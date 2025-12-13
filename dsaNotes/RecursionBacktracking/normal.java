@@ -1,4 +1,5 @@
 package dsaNotes.RecursionBacktracking;
+import java.util.*;
 
 //Leetcode 3577 -> 
 /*
@@ -40,3 +41,55 @@ class Complexity {
 
 
 //All concepts related to permutation: 
+
+/*
+See i was given an array =[1,2,3] mera main kaam bss ye tha ki normally iske jitne bhi permutations hoskte h i given them to you so how can i
+[1,2,3][1,3,2][2,1,3][2,3,1][3,1,2][3,2,1] -> n! cases bnege
+
+we can generate a recursion tree for this as well ki pehle ek element lo then aage function call kro -> 
+First approach is ki ek boolean array bnalo jo ki visited ko naape rkhega and check krega so best we will do is agar element visited ni h toh hm visit krege and list me add krege
+and then again function call krege thats itt-> and then vahi normal base case and backtrack ka logic ki list se remove and visited unmarked kyuki aage ke cases bhi check krne hmkoo
+
+isse iski tc: 0(n!*n) and sc:0(n)
+ */
+
+class Permutation1 {
+
+    public void helper(List<List<Integer>> ans, boolean used[],List<Integer> temp,int nums[]){
+
+        if(temp.size()==nums.length){
+            ans.add(new ArrayList<>(temp)); //new arraylist islie as temp is just a reference
+            return;
+        }
+
+        for(int i=0;i<nums.length;i++){
+            if(!used[i]){
+                used[i]=true;
+                temp.add(nums[i]);
+
+                helper(ans,used,temp,nums);
+
+                temp.remove(temp.size()-1); //backtracking logic ye vala h
+                used[i]=false;
+            }
+        }
+
+
+    }
+
+    public List<List<Integer>> permute(int[] nums) {
+        List<List<Integer>> ans=new ArrayList<>();
+        boolean used[]=new boolean[nums.length];
+        helper(ans,used,new ArrayList<>(),nums);
+        return ans;
+        
+    }
+}
+
+//alternate approach
+/*
+Alternate approach for this can be ki extra space na lge so we can use the concept of swapping elements and jse jse element swap hote rhe hmara idx++ hote rhe (see register for more clarity)
+
+ */
+
+
