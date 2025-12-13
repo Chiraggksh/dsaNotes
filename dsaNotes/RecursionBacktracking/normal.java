@@ -92,4 +92,41 @@ Alternate approach for this can be ki extra space na lge so we can use the conce
 
  */
 
+class Permutations2 {
+
+    public void swap(int arr[],int i,int j){
+        int temp=arr[i];
+        arr[i]=arr[j];
+        arr[j]=temp;
+    }
+
+    public void helper(List<List<Integer>> ans, int idx ,int nums[]){
+
+        if(idx==nums.length){
+            List<Integer> temp=new ArrayList<>();
+            for(int i=0;i<nums.length;i++){
+                temp.add(nums[i]);
+            }
+            ans.add(temp);
+            return;
+            
+        }
+
+       for(int i=idx;i<nums.length;i++){
+        swap(nums,i,idx);
+        helper(ans,idx+1,nums);
+        swap(nums,i,idx);
+       }
+
+
+    }
+
+    public List<List<Integer>> permute(int[] nums) {
+        List<List<Integer>> ans=new ArrayList<>();
+        helper(ans,0,nums);
+        return ans;
+        
+    }
+}
+
 
