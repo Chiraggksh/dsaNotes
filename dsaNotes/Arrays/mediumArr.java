@@ -511,4 +511,62 @@ if end one then fall back to first
 Brute: bhai saaf seedhi btt ki generate kralo sare permutations, and then linear search ki kaha h vo element and then u can return the next index
        how to generate all permutations? watch the lecture 12-13
        tc: 0(n!*n)
+
+Optimal: areee bhaii mza agyaa wowww jisne bhi socha ye tarikaa genwinn wayy
+         aaja btata hu terko just learn about this:
+         1) jb bhi permutation we try to have longest match possible jse 1,2,3 kaa next hogaa 1,3,2 -> means we are trying ki jitni lmbi sequence bnpae utni rkho
+            how we can find it? ki kaha se check krna h ye? -> just find the breakpoint means koi aisa element jisme arr[i]<arr[i+1] iska mtlb ye hoga ki last se chale and minimum possible length ye hoskti h
+            as aage toh sare sorted hi h, means chote hi honge even if i arrange them i need something jo ki bdi value ho
+            so better find the breakpoint
+        2) after you find the breakpoint, tu koshish krega ki aage vale elements me se jo sbse chota h and us element se bda h vo ajae taki u get just the next element not the element jo just next na ho right?
+           so iterate form last and find number greater than element ---> last se islie kyuki chote se bde me sorted hoga vo already
+        3) then after that u swap the elements then next elements shd be sorted from small to big right? -> so last se traverse krke element daldo and hence u can get the next permutation vala element wowwww
+
+tc: 0(3n) thats itt 3 loop
  */
+
+class NextPermutation {
+     public void swap(int arr[],int i,int j){
+        int temp=arr[i];
+        arr[i]=arr[j];
+        arr[j]=temp;
+    }
+
+    public void reverse(int arr[],int i,int j){
+        while(i<=j){
+            swap(arr,i,j);
+            i++;
+            j--;
+        }
+
+
+    }
+
+    public void nextPermutation(int[] nums) {
+        int n=nums.length;
+        int idx=-1;
+        for(int i=n-2;i>=0;i--){
+            if(nums[i]<nums[i+1]){
+                idx=i;
+                break;
+            }
+        }
+        if(idx==-1){
+            reverse(nums,0,n-1);
+            return;
+            }
+
+        for(int i=n-1;i>idx;i--){
+            if(nums[i]>nums[idx]){
+                swap(nums,i,idx);
+                break;
+            }
+        }
+
+        reverse(nums,idx+1,n-1);
+
+
+        
+    }
+}
+    
