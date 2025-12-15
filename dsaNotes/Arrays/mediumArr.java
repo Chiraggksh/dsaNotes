@@ -570,3 +570,40 @@ class NextPermutation {
     }
 }
     
+//number of smooth decent period of stock -> leetcode 2110
+/*
+You are given an integer array prices representing the daily price history of a stock, where prices[i] is the stock price on the ith day.
+
+A smooth descent period of a stock consists of one or more contiguous days such that the price on each day is lower than the price on the preceding day by exactly 1. The first day of the period is exempted from this rule.
+
+Return the number of smooth descent periods.
+
+ 
+
+Example 1:
+
+Input: prices = [3,2,1,4]
+Output: 7
+Explanation: There are 7 smooth descent periods:
+[3], [2], [1], [4], [3,2], [2,1], and [3,2,1]
+Note that a period with one day is a smooth descent period by the definition.
+ */
+
+class SmoothDescent {
+    public long getDescentPeriods(int[] prices) {
+        int count=1;
+        long result=1;
+        for(int j=1;j<prices.length;j++){
+            if(prices[j-1]-prices[j]==1){
+                count++;
+            }
+            else{
+                count=1;
+            }
+            result+=count;
+            
+        }
+        return result;
+        
+    }
+}
