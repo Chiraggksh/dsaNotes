@@ -1,4 +1,5 @@
 package dsaNotes.Arrays;
+import java.util.*;
 
 //2 SUM PROBLEM:
 /*
@@ -611,4 +612,120 @@ class SmoothDescent {
 
 //Leaders in an array
 /*
+arr given: [10,22,12,3,0,6] i have to find elements jinke right me usse bda element na ajae
+for eg: 22,12,6 
+
+Brute force: vahi 0(n^2) for(i=0 to n) mein j=i+1 to n tk jauga and check kruga if arr[j]>arr[i] then return leader=false;
+             if(leader after loop)=true means no bigger so add that in list thats it
+Optimal : bhai best tarikaa terko right me check krna h naa to loop kyu lgara h just have maximum stored somewhere and if maximum se bda h element means leader h saaf seedhi btt sorted
+
+          int max=Integer.MIN_VALUE;
+          for(i=n-1 to 1){
+          if(arr[i]>max){
+          ans.add(i);}
+          max=Math.max(max,arr[i])
+          }
  */
+
+//Longest consequtive sequence
+/*
+arr[]={102,4,100,1,101,3,2,1,1};
+find the longest sequence for eg: 1,2,3,4 exists 
+and also 100,101,102 also exists so longest is 1,2,3,4 thats the ans
+
+Brute: bhai vahi saf seedhi btt ek ek element lo and check kro while(linear search true hota jara h )-> count++ krte jao and longest me save krlo thats itt
+      
+        class Solution {
+    public int longestConsecutive(int[] nums) {
+        int n = nums.length;
+        if (n == 0) return 0;
+
+        int longest = 1;
+
+        for (int i = 0; i < n; i++) {
+            int current = nums[i];
+            int count = 1;
+
+            // Check for next consecutive numbers
+            while (contains(nums, current + 1)) {
+                current++;
+                count++;
+            }
+
+            longest = Math.max(longest, count);
+        }
+
+        return longest;
+    }
+
+    // Linear search function
+    private boolean contains(int[] nums, int target) {
+        for (int num : nums) {
+            if (num == target)
+                return true;
+        }
+        return false;
+    }
+}
+
+
+tc: 0(n^2) hogi time complexity iski
+
+BEtter way: bhai ye bhi tarika acha h sort krlow array ko for eg: arr=[100,102,100,101,1014,3,2,3,2,1,1,1,2]
+            sortedd: [1,1,1,2,2,2,3,3,4,100,100,101,101,102] this is sortedd 
+            then we have 3 things : count, longest and lastMinimum so that can check if minimum utna h ya ni
+            class Solution {
+    public int longestConsecutive(int[] nums) {
+        Arrays.sort(nums);
+        int longest=1;
+        int count=1;
+        int lastMin=Integer.MIN_VALUE;
+
+        for(int i=0;i<nums.length;i++){
+            if(nums[i]-1==lastMin){
+                count++;
+                lastMin=nums[i];
+            }
+            else if(lastMin!=nums[i]){
+                count=1;
+                lastMin=nums[i];
+            }
+            longest=Math.max(longest,count);
+        }
+
+        return longest;
+        
+    }
+} tc:0(nlogn) + 0(n) 
+
+
+Optimal: bhaiii ye bhi tarikaa accha h ki set me daldo phle elements for(i=0 to n check kro) if arr[i]-1 exists means optimal phle milega so leaveee and jse hi ni hota then aage check krte jao and count++ krte jao and then longest me add thats itt
+         tc:  0(n) for checking in set + 0(longest only in minimum) == 0(2n) and 0(n) for adding in set
+
+ */
+class LCS {
+    public int longestConsecutive(int[] nums) {
+        HashSet<Integer> set=new HashSet<>();
+
+        for(int i=0;i<nums.length;i++){
+            set.add(nums[i]);
+        }
+        
+        int longest=1;
+
+
+        for(Integer a: set){
+            if(!set.contains(a-1)){
+                int count=1;
+                while(set.contains(a+1)){
+                    count++;
+                    a++;
+                }
+
+                longest=Math.max(longest,count);
+            }
+        }
+
+        return longest;
+    }
+}
