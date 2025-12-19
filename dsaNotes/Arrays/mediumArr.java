@@ -729,3 +729,106 @@ class LCS {
         return longest;
     }
 }
+
+
+//set matrix zero
+/*
+m*n matrix di hui h ek element se sari rows and cols zero krdo uske jaha jaha zero h dhyaan rhe orr kch change ni hona chahiee
+
+Brute force: dekh saaf seedhi btt puri array me traverse kro if arr[i][j]==0 then uske rows and cols p agar 1 h toh usko -1 krdo 2 function bnao mark row(i) and mark col(j) thats itt(0 islie ni kr rhe kyuki fir aage future me confuse krdega vo ki ye question ka dia hua zero h)
+so we will treat it as -1 and vahi jaha jaha zero h usko krdo change and then again traverse and change all -1 to 0  saaro ko simplee
+tc: 0(n*m)* n+m (kyuki row and col mark) + 0(n*m) ==== somewhere to power cube
+
+better: better dkh n^3 se n^2 tk leekee aana h right? so better we can do iss traverse and mark where where 0 aarha h -> row[] and col[] 2 array bnao and mark krdo unko whenever 0 comes
+        then traverse again and check if row || col pe marked ho toh vo 0 bnega hi simpleee 
+        tc: 0(n*m*2) and sc:0(n)+0(m) ye hogi teri space
+
+tc ko zyada km ni kr paegaa can u reduce the space complexity?
+
+class Solution {
+    public void setZeroes(int[][] matrix) {
+        int n=matrix.length;
+        int m=matrix[0].length;
+
+        int row[]=new int[n];
+        int col[]=new int[m];
+
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(matrix[i][j]==0){
+                    row[i]=1;
+                    col[j]=1;
+                }
+            }
+        }
+
+        
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(row[i]==1||col[j]==1){
+                    matrix[i][j]=0;
+
+                }
+            }
+        }
+
+        
+        
+    }
+}
+
+optimal solution: aree bkcc mzaa agya wowww tjhe extra space ni chahiee naa what if we take row0 and col0 as marker of your 0s and it wont change your matrix -> and row0 ka [0] element ka variable bnalo taki clashes na hoee elements mein
+                  jahaa bhi zero h traverse krte vakt un values ko zero krdoo and when u iterate again dont start from those numbers only kyuki bdl jaege first start from endd 3*3 bchi hui ko mark kro and then start with row0 end se and then can traverse col0 
+                  this would complete and this would be our thought process
+
+
+
+ */
+
+                  class SetMatrixZero {
+    public void setZeroes(int[][] matrix) {
+        int n=matrix.length;
+        int m=matrix[0].length;
+
+        int col0=1;
+
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(matrix[i][j]==0){
+                    matrix[i][0]=0;
+                    if(j!=0){
+                    matrix[0][j]=0;}
+                    else{
+                        col0=0;
+                    }
+                }
+            }
+        }
+
+        
+        for(int i=1;i<n;i++){
+            for(int j=1;j<m;j++){
+                if(matrix[0][j]==0 || matrix[i][0]==0){
+                    matrix[i][j]=0;
+                }
+                
+                
+            }
+        }
+
+        if(matrix[0][0]==0){
+            for(int j=0;j<m;j++){
+                matrix[0][j]=0;
+            }
+        }
+        if(col0==0){
+            for(int j=0;j<n;j++){
+                matrix[j][0]=0;
+            }
+
+        }
+
+        
+        
+    }
+}
