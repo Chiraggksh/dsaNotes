@@ -795,7 +795,7 @@ optimal solution: aree bkcc mzaa agya wowww tjhe extra space ni chahiee naa what
 
  */
 
-                  class SetMatrixZero {
+    class SetMatrixZero {
     public void setZeroes(int[][] matrix) {
         int n=matrix.length;
         int m=matrix[0].length;
