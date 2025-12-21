@@ -842,3 +842,56 @@ optimal solution: aree bkcc mzaa agya wowww tjhe extra space ni chahiee naa what
         
     }
 }
+
+//Rotate a matrix
+/*
+rotate krni h matrix given to right
+Input: matrix = [[0,1,2,0],[3,4,5,2],[1,3,1,5]]
+Output: [[0,0,0,0],[0,4,5,0],[0,3,1,0]]
+
+Input: matrix = [[5,1,9,11],[2,4,8,10],[13,3,6,7],[15,14,12,16]]
+Output: [[15,13,2,5],[14,3,4,1],[12,6,8,9],[16,7,10,11]]
+
+brute force: hrr ek row ke elements lo and new matrix bnake usme uski positioning k sath daldo
+             for(i=0 to n){
+             for(j=0 to n){
+             ans[j][(n-1)-i]=matrix[i][j];
+             this will be our answer
+             }}
+
+tc: 0(n^2) and sc: 0(n^2) how can we minimise the space complexity?
+
+optimal tarika: matrix di h na uska transpose krde and then transpose krke rows ko reverse krdee sort hojaegaa
+               now how to trnspose? -> diagonal same rhege to right half ko swap krdo bss thats itt and then reverse
+
+ */
+class Rotate {
+    
+    public void rotate(int[][] matrix) {
+        int n=matrix.length;
+        int m=matrix[0].length;
+
+        for(int i=0;i<n-1;i++){
+            for(int j=i+1;j<m;j++){
+                int temp=matrix[i][j];
+                matrix[i][j]=matrix[j][i];
+                matrix[j][i]=temp;
+            }
+        }
+
+        for(int i=0;i<n;i++){
+            int start=0;
+            int end=matrix[i].length-1;
+
+            while(start<end){
+                int temp=matrix[i][start];
+                matrix[i][start]=matrix[i][end];
+                matrix[i][end]=temp;
+
+                start++;
+                end--;
+            }
+        }
+        
+    }
+}
