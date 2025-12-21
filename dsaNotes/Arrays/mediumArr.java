@@ -700,7 +700,7 @@ BEtter way: bhai ye bhi tarika acha h sort krlow array ko for eg: arr=[100,102,1
 
 
 Optimal: bhaiii ye bhi tarikaa accha h ki set me daldo phle elements for(i=0 to n check kro) if arr[i]-1 exists means optimal phle milega so leaveee and jse hi ni hota then aage check krte jao and count++ krte jao and then longest me add thats itt
-         tc:  0(n) for checking in set + 0(longest only in minimum) == 0(2n) and 0(n) for adding in set
+         tc:  0(n) for checking in set + 0(longest only in minimum) == 0(2n) and 0(n) for adding in set ==0(3n)
 
  */
 class LCS {
@@ -734,6 +734,16 @@ class LCS {
 //set matrix zero
 /*
 m*n matrix di hui h ek element se sari rows and cols zero krdo uske jaha jaha zero h dhyaan rhe orr kch change ni hona chahiee
+Input: matrix = [[1,1,1],[1,0,1],[1,1,1]]
+Output: [[1,0,1],[0,0,0],[1,0,1]]
+
+Input: matrix = [[0,1,2,0],[3,4,5,2],[1,3,1,5]]
+Output: [[0,0,0,0],[0,4,5,0],[0,3,1,0]]
+
+Striver matrix: 1,1,1,1
+                1,0,1,1
+                1,1,0,1
+                0,1,1,1
 
 Brute force: dekh saaf seedhi btt puri array me traverse kro if arr[i][j]==0 then uske rows and cols p agar 1 h toh usko -1 krdo 2 function bnao mark row(i) and mark col(j) thats itt(0 islie ni kr rhe kyuki fir aage future me confuse krdega vo ki ye question ka dia hua zero h)
 so we will treat it as -1 and vahi jaha jaha zero h usko krdo change and then again traverse and change all -1 to 0  saaro ko simplee
