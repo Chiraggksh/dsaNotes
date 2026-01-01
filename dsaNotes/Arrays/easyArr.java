@@ -606,3 +606,27 @@ sc: 0(1)
 
  */
 
+//plusone-lc66
+/*array me +1 krke dena h keep in mind corner cases jb 9 hojaega yaa jb 99 hojaega then how do u solve those cases */
+
+class plusOne {
+    public int[] plusOne(int[] digits) {
+        int i=digits.length-1;
+        int len=digits.length;
+
+        while(i>=0){
+            if(digits[i]!=9){
+                digits[i]+=1;
+                return digits;
+            }
+
+            digits[i]=0;
+            i--;
+        }
+
+        int arr[]=new int[len+1];
+        arr[0]=1;
+        return arr;
+        
+    }
+}
