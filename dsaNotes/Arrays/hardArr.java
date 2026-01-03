@@ -77,3 +77,79 @@ class Pascals {
         
     }
 }
+
+
+//majority element >n/3
+/*
+arr di hogi: [1,1,1,3,3,2,2,2] vo vo element dede jo n/3 se zyada are h here [1,2] ans
+
+solun: at max ans will have 2 answers
+
+so brute force: vahi bkc simple hrr ek element prr jao and check kroww kitni freq h
+            new list array [2] size ki
+            for (i=0 to n):
+               if(list.size==0 || list[0]!=arr[i]):
+                  count=0;
+                  for(j=0 to n):
+                     if(arr[j]==arr[i]){count++;}
+                  if(count>n/3)--> list.add(arr[i])
+                  if list.size==2--> break
+            return list;
+
+    so isme tc: 0(n^2) and sc:0(1)
+    
+better: vahi hashing ka tarika but a good variation isme bjae pehele traverse krke hashmap me store krow and then tum hashmap p traverse kroww keep a check
+        if freq uski >n/3 hojati h means ans me add hoga hi so simple add krdoww
+        tc:0(n) and sc:0(n) for hashmap so better kse krr sktee ho?
+
+optimal: vahi h yrr moores voting algo but just with little checks so that dikkt na rhee
+         hmne vahi logic liya h cancellation vala and if number element 1 ya element 2 ke braabrr h toh add hoga and if ni h toh dono me se -- hoga means different element cuts their domination
+         and thats how we do and just check if aage tum new element1 ya element 2 lete ho toh check krlena ki vo element alternate element me na hoee
+
+         and at the end just do a manual check ki vo element h bhi ya niii
+
+         tc:0(2n) lgegi isme 0(n) for checking as well islie
+*/
+
+class MooresOptimised {
+    public List<Integer> majorityElement(int[] nums) {
+        int el1=0,el2=0;
+        int cnt1=0,cnt2=0;
+        int n=nums.length;
+
+        for(int i=0;i<n;i++){
+            if(cnt1==0 && nums[i]!=el2){
+                el1=nums[i];
+                cnt1=1;
+            }
+            else if(cnt2==0 && nums[i]!=el1){
+                el2=nums[i];
+                cnt2=1;
+            }
+            else if(nums[i]==el1){cnt1++;}
+            else if(nums[i]==el2){cnt2++;}
+            else{
+                cnt1--;
+                cnt2--;
+            }
+        }
+
+        List<Integer> ans=new ArrayList<>();
+        cnt1=0;
+        cnt2=0;
+
+        for(int i=0;i<n;i++){
+            if(nums[i]==el1){cnt1++;}
+            else if(nums[i]==el2){cnt2++;}
+        }
+        
+        int mm=(n/3)+1;
+        if(cnt1>=mm){ans.add(el1);}
+        if(cnt2>=mm){ans.add(el2);}
+
+        return ans;
+
+
+        
+    }
+}
