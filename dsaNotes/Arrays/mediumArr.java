@@ -895,3 +895,40 @@ class Rotate {
         
     }
 }
+
+//4 divisors: lc 1390
+class FourDivisors {
+
+    public int helper(int a){
+    int divisor=0;
+    int sum=0;
+
+    for(int i=1;i*i<=a;i++){
+        if(a%i==0){
+          int div=a/i;
+          if(div==i){
+            divisor++;  //to check if divisor same hi hogye honn
+            sum+=i;
+          }else{
+            divisor+=2;
+            sum+=div+i;
+          }
+          
+        }
+        if(divisor>4){return 0;}
+        
+    }
+    return (divisor==4) ? sum:0;
+
+    }
+
+
+    public int sumFourDivisors(int[] nums) {
+        int result=0;
+        for(Integer a:nums){
+            result+=helper(a);
+        }
+        return result;
+        
+    }
+}
