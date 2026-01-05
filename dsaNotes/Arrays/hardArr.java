@@ -153,3 +153,134 @@ class MooresOptimised {
         
     }
 }
+
+//3 sum
+/*
+bhai array di gyi hui h = [-1,0,1,2,-1,-4] inme se unique triplets nikaalke do such that sum is 0 and i!=j!=k aisa hona chahiee wokyy?
+
+Brute force: triplets nikaal le all possible and then vo return krde jiska sum 0 aarha ho
+question iss how to get the triplets? thought process ---> [a,b,c,d] then form all the pairs first with a,b,c -> a,b,d -> a,c,d ye 3 bnege ese ek ek element p jake triplets bna
+
+bhaiii vhi logiccc for(i=0 to n) : 
+                     for(j=i+1 to n):
+                       for(k=j+1 to n):
+                          if(arr[i]+arr[j]+arr[k]==0){list me add}
+and for unique u can sort them and then can store in sets isse pta krna bht aasan hoga
+
+public static List<List<Integer>> threeSum(int[] nums) {
+        Set<List<Integer>> uniqueTriplets = new HashSet<>();
+        int n = nums.length;
+
+        // Ensure all indices are different: i < j < k
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                for (int k = j + 1; k < n; k++) {
+
+                    if (nums[i] + nums[j] + nums[k] == 0) {
+
+                        // Create triplet
+                        List<Integer> triplet = Arrays.asList(
+                                nums[i], nums[j], nums[k]
+                        );
+
+                        // Sort to maintain order & uniqueness
+                        Collections.sort(triplet);
+
+                        // Set ensures no duplicate triplets
+                        uniqueTriplets.add(triplet);
+                    }
+                }
+            }
+        }
+
+        return new ArrayList<>(uniqueTriplets);
+    }
+iski time complexity time limit exceed: 0(n^3 * log n for set) and sorting is just for 3 elements so add good as constant
+sc: (2*no of triplets)
+
+better: bhaiii n^3 se kamm me ana h na n^2 krna h so k loop htade how can we? saaf seedhi btt third element hoga -(arr[i]+arr[j]) ye dhundna h right?
+        this we can store in hashmap and check krr skte h ki vo element exist krta h ya ni if krta h to triplet me add krdw
+
+        public static List<List<Integer>> threeSum(int[] nums) {
+        Set<List<Integer>> result = new HashSet<>();
+        int n = nums.length;
+
+        for (int i = 0; i < n; i++) {
+
+            // HashSet for the current i
+            HashSet<Integer> seen = new HashSet<>();
+
+            for (int j = i + 1; j < n; j++) {
+
+                int third = -(nums[i] + nums[j]);
+
+                // Check if third element exists
+                if (seen.contains(third)) {
+
+                    List<Integer> triplet = Arrays.asList(
+                            nums[i], nums[j], third
+                    );
+
+                    // Sort to avoid duplicates
+                    Collections.sort(triplet);
+
+                    result.add(triplet);
+                }
+
+                // Add current element to set
+                seen.add(nums[j]);
+            }
+        }
+
+        return new ArrayList<>(result);
+    }
+tc:0(n^2) * O(logn)
+sc: 0(n) for hashset seen + 0(2* no of triplets) : array and set apna
+
+
+optimal: set zyada space lera tha so simple h sorted krleee array ko now here is 3 pointer approach!
+        listen clearly --> hm shanti se sort krte h array ko  -1,0,1,2,1,-4 --> -4,-1,0,1,1,2 ye h new array 
+        now i is fixed at 0 and j =i+1 and k=arr[n-1] and then we calculate if i+j+k=0 then add it in result, j us element se ni bnega so even if same element ho change and find new element.....until j<k
+        and similarly same process applied for i=0 to n 
+
+        (full diagram in register for array : [-2,-2,-2,-1,-1,-1,0,0,0,2,2,2,2]) see that
+
+        there fore tc: nlogn + n*n (dono loop mngaake)
+        sc:0(no of triplets)
+
+
+ */
+
+        class ThreeSum {
+    public List<List<Integer>> threeSum(int[] nums) {
+        List<List<Integer>> ans=new ArrayList<>();
+        Arrays.sort(nums);
+        int n=nums.length;
+
+        for(int i=0;i<n;i++){
+            if(i>0 && nums[i]==nums[i-1]){continue;}
+            int j=i+1;
+            int k=n-1;
+
+            while(j<k){
+                int sum=nums[i]+nums[j]+nums[k];
+                if(sum<0){j++;}
+                else if(sum>0){k--;}
+                else{
+                    List<Integer> temp=Arrays.asList(nums[i],nums[j],nums[k]);
+                    ans.add(temp);
+                    j++;
+                    k--;
+                    while(j<k && nums[j]==nums[j-1]){j++;}
+                    while(j<k && nums[k]==nums[k+1]){k--;}
+                }
+
+            }
+        }
+
+        return ans;
+        
+        
+    }
+}
+
