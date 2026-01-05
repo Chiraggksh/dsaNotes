@@ -284,3 +284,65 @@ optimal: set zyada space lera tha so simple h sorted krleee array ko now here is
     }
 }
 
+//4 sum same problem
+/*
+[1,0,-1,0,-2,2] can have ans: [-2,-1,1,2]....[-2,0,0,2]....[-1,0,0,1] h hmaara ans bs index alg alg hone chaahie
+
+brute vahi same: as before i,j,k,l loop so tc:0(n^4) and sc:0(nof quads)*2
+
+better: hashset vala logic lgao: array me kyu ni dkhre seedha hashset me kyu dkhre h bcz taaki duplicates naa aajae hmare ans mee ans soch if array me search krega and k p vo value h to index kse dkhega ki alg alg h vo taken element
+        hence take only that element that is already visited means that is not part of other 3 elements i,j,k
+
+        tc:0(n^3) * 0(log(no of elements))
+        sc: 0(n) + 0(no of quads *2)
+
+optimised: same approach ab i,j ko fix krle and k and l 2 ptr ki trhh kaam krege simpelll
+
+note: koshish rkho ki sum me long long rkhoww 
+
+tc: 0(n^3) sc:0(no of quads) but using just to use it
+
+
+*/
+
+class FourSum {
+    public List<List<Integer>> fourSum(int[] nums, int target) {
+        List<List<Integer>> ans=new ArrayList<>();
+        Arrays.sort(nums);
+        int n=nums.length;
+
+        for(int i=0;i<n;i++){
+            if(i>0 && nums[i]==nums[i-1]){continue;}
+            for(int j=i+1;j<n;j++){
+                if(j>i+1 && nums[j]==nums[j-1]){continue;}
+
+                int k=j+1;
+                int l=n-1;
+
+                while(k<l){
+                    long sum=nums[i]+nums[j];
+                    sum+=nums[k];
+                    sum+=nums[l];
+
+                    if(sum<target){
+                        k++;
+
+                    }
+                    else if (sum>target){l--;}
+                    else{
+                        List<Integer> temp=Arrays.asList(nums[i],nums[j],nums[k],nums[l]);
+                        ans.add(temp);
+                        k++;
+                        l--;
+
+                        while(k<l && nums[k]==nums[k-1]){k++;}
+                        while(k<l && nums[l]==nums[l+1]){l--;}
+                    }
+                }
+            }
+        }
+
+        return ans;
+        
+    }
+}
