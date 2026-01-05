@@ -896,7 +896,7 @@ class Rotate {
     }
 }
 
-//4 divisors: lc 1390
+//4 divisors: lc 1390 --> main to learn how to find divisors by sqrt method looping tc:0(n*root n)
 class FourDivisors {
 
     public int helper(int a){
