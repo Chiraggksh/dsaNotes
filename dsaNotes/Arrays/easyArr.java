@@ -568,7 +568,8 @@ but ye naa unhi elements prr chlega jisme positives honge -> what if manle kch e
 amd tbh yee positives+negatives elements me tohh orr mst chlegaa -> usme toh optimal h janaab huihuihui lets dryrun from our end
 tc: 0(n*logn) sc:0(n)
 
-Optimal: but if arrays me positives and zeroes hi h bss not negatives so we can use 2 ptrs approach what exactly is that?
+Optimal: used when asked to enhance space complexity acche vali from 0(n) to 0(1)
+         but if arrays me positives and zeroes hi h bss not negatives so we can use 2 ptrs approach what exactly is that?
          simple si btt h keep on moving forward (see register for dryrun) and after moving forward jb tk sum kmm h to aage hi bdho - if it gets equal note down krow and agar sum bdh rha h
          toh piche se kaat te chalo ki dkh yee vali subarray me hona ni h sum aage (as bdhega hi ya constant reh skta h) so we can do one thing ki ab dusri sub array me check kre agar sum zyada h
          toh keep until sum is less or equal and then note again thats the main concept so pretty approachh
@@ -624,7 +625,7 @@ class PlusOne {
             i--;
         }
 
-        int arr[]=new int[len+1];
+        int arr[]=new int[len+1]; //yee acha tarikaa h bhaii yee terko looping ke fundamentals strong kra rha h good approach
         arr[0]=1;
         return arr;
         
@@ -639,6 +640,6 @@ class Nrepeated {
                 return nums[i];
             }
         }
-        return nums[0];
+        return nums[0]; //good edge case to check
     }
 }
