@@ -1,12 +1,12 @@
 package dsaNotes.Trees;
 import java.util.*;
-public class TreeNode {
+public class practice {
      int val;
-     TreeNode left;
-     TreeNode right;
-     TreeNode() {}
-      TreeNode(int val) { this.val = val; }
-      TreeNode(int val, TreeNode left, TreeNode right) {
+     practice left;
+     practice right;
+     practice() {}
+      practice(int val) { this.val = val; }
+      practice(int val, practice left, practice right) {
           this.val = val;
           this.left = left;
           this.right = right;
@@ -24,20 +24,20 @@ class LCAwithDepth {
     HashMap<Integer, Integer> map=new HashMap<>();
     int max=0;
      
-    public TreeNode lca(TreeNode root){
+    public practice lca(practice root){
         if(root==null || map.get(root.val)==max){
             return root;
         }
 
-        TreeNode left=lca(root.left);
-        TreeNode right=lca(root.right);
+        practice left=lca(root.left);
+        practice right=lca(root.right);
 
         if(left!=null && right!=null){return root;}
 
         return left==null?right:left;
     }
 
-    public void depth(TreeNode root,int depth){
+    public void depth(practice root,int depth){
         if(root==null){return;}
 
         map.put(root.val,depth);
@@ -47,7 +47,7 @@ class LCAwithDepth {
         depth(root.right,depth+1);
 
     }
-    public TreeNode subtreeWithAllDeepest(TreeNode root) {
+    public practice subtreeWithAllDeepest(practice root) {
         depth(root,0);
         return lca(root);
         
