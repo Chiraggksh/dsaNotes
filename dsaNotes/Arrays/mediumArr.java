@@ -976,3 +976,38 @@ class Spiral {
         
     }
 }
+
+
+/* find number of subarrays with sum k?
+brute force: vahi n^2 loop like in max subarray thing: bss max mt lena bss count++ krlenaa thatss it tc:0n^2 and sc:0(1) 
+
+better/optimal: ek bht sahi approach seekhi ki bhaii abhi tk m schrha tha ki prefix sum same concept and apna add krte jao counter but the thing is ki mkcc agar prefixsum-k jitne ho utne 2 subarrays ho to? means hme required 2 add hojaegee na
+        jo meri approach h usme sare subarrays ni dega bss ad krdega thats itt so we need to think of some good approach jse eg deta hu
+
+        consider array: [1,2,3,-1,1,1,1,4,2,-3] ab dkh agrr tu schrha ki prefix sum add hote rhega to soch agar same key ajati h map ki agar sum 3 already h to merko usme max length chahie thi islie ni cheda
+        but isme to sari chahiee na hence we can take count of sums not their indexes as hme indexes ki zrurt hi ni
+        so thats itt yehi approach h bhai mere
+ */
+
+class SubarrayCount {
+    public int subarraySum(int[] nums, int k) {
+        HashMap<Integer,Integer> countMap=new HashMap<>();
+        countMap.put(0,1); //index store ni hoga so dont put -1 rather 1
+        int sum=0;
+        int count=0;
+
+        for(int i=0;i<nums.length;i++){
+            sum+=nums[i];
+            int needed=sum-k;
+            if(countMap.containsKey(needed)){
+                count+=countMap.get(needed);
+
+            }
+            countMap.put(sum,countMap.getOrDefault(sum,0)+1);
+        }
+
+        return count;
+        
+    }
+}
+

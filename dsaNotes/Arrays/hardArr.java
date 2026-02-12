@@ -347,31 +347,21 @@ class FourSum {
     }
 }
 
-//visualisation : lc 3047
+/* largest subarray with 0 sum
+largest btana h bhai assume array: [1,-1,3,2,-2,-8,1,7,10,23] ye h so we need to find max sum 0
+either fall to brute approach: 0(n^2) or 0(n^3) aisa kch
+or use hashing concept: same vahi approach or if any other variation dikhau to ye h
 
-class Solution {
-    public long largestSquareArea(int[][] bottomLeft, int[][] topRight) {
-        int n = bottomLeft.length;
-        int maxSide = 0;
-
-        for (int i = 0; i < n; i++) {
-            for (int j = i + 1; j < n; j++) {
-
-                // Width
-                int topRightX   = Math.min(topRight[i][0], topRight[j][0]);
-                int bottomLeftX = Math.max(bottomLeft[i][0], bottomLeft[j][0]);
-                int width = topRightX - bottomLeftX;
-
-                // Height
-                int topRightY   = Math.min(topRight[i][1], topRight[j][1]);
-                int bottomLeftY = Math.max(bottomLeft[i][1], bottomLeft[j][1]);
-                int height = topRightY - bottomLeftY;
-
-                int side = Math.min(width, height);
-                maxSide = Math.max(maxSide, side);
-            }
-        }
-
-        return 1L * maxSide * maxSide;
+map bnaya, sum=0, maxi=0
+for(i=0 to n){
+sum+=arr[i];
+if(sum==0){maxi=i+1};
+else{
+    if(map.get(sum)!=null){then max add krdoww: i-get}
+    else{map.put(sum,i)}
     }
 }
+thats it essentially same approach
+
+
+ */
