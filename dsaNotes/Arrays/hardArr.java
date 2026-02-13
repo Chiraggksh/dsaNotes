@@ -403,6 +403,45 @@ class XORsubCount {
     }
 }
 
+/* overlapping subintervals
+bhai subintervals die honge unko overlap me krke total intervals btane h
+for eg (1,3) (2,6) (8,9) (9,11) (8,10) (2,4) (15,18) (16,17) yee to h hmaree subintervals noww:
+
+inka anss hoga (1,6) (8,11) (15,18)
+
+dkh brute force ka way: just sort the arrays and if arr[i][0] equal hojate h then sort by [i][1] jse hi sorted ajate h to kaam sorted
+ek current array le int curr[]=interval[0] and then from i=1 to n: 
+
+class Solution {
+    public int[][] merge(int[][] intervals) {
+        Arrays.sort(intervals,(a,b)->
+        (a[0]==b[0])?(a[1]-b[1]):(a[0]-b[0])
+        );
+
+        List<int[]> list=new ArrayList<>();
+        int current[]=intervals[0];
+
+        for(int i=1;i<intervals.length;i++){
+            if(intervals[i][0]<=current[1]){ //<= hoga not just <
+                current[1]=Math.max(current[1],intervals[i][1]);
+            }else{
+                list.add(current);
+                current=intervals[i];
+            }
+            
+
+        }
+        list.add(current);
+
+        return list.toArray(new int [list.size()][]);
+        
+    }
+}
+
+aisa kch sochskte h tc:0(nlogn) + 0(n) kehskte h
+
+striver vala tha approach ki 0(2n) lera tha ki every element prr jao and start,end update krow: after updating u can and then check if(list.size!=0 && end<=backarr[1])
 
 
+ */
 
