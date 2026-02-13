@@ -365,3 +365,44 @@ thats it essentially same approach
 
 
  */
+
+/* count subarrays with xor as k
+bhai subarrays btani h with xor k aae for eg: arr=[4,2,2,6,4] ab isme total 4 subarrays: [4,2] [6] [2,2,6] [4,2,2,6,4] yee hoga 
+4,2 kse? because 100^010 = 110 gives 6 
+
+brute: vahi same approach 0N^2 and n^3 tk bhi jaa skta h 
+better b yehi tha now what will be optimal?
+
+optimal best way h vahi hashing ka tarika lgaoo bhai: jse usme prefix sum rkhrhe the isme tjhe prefix xor rkhna h and now think for eg 0 to n tk xor h xr and hme dkhna h ki konsa subarray ka xor k h
+so we can do xr^k and if koi milta h means vo subarray possible h
+
+why xr^k because we know x(subarray start) ^k (if exists)=xr so XOR k both sides ---> x^k^k=xr^k -----> x=xr^k thats whyy
+
+tc:0(nlogn ) depend on map and sc:0(n) thats itt
+ */
+
+class XORsubCount {
+    public int subarraySum(int[] nums, int k) {
+        HashMap<Integer,Integer> map=new HashMap<>();
+        map.put(0,1); //index store ni hoga so dont put -1 rather 1
+        int xor=0;
+        int count=0;
+
+        for(int i=0;i<nums.length;i++){
+            xor=xor^nums[i];
+        
+            if(map.containsKey(xor^k)){
+                count+=map.get(xor^k);
+
+            }
+            map.put(xor,map.getOrDefault(xor,0)+1);
+        }
+
+        return count;
+        
+    }
+}
+
+
+
+
