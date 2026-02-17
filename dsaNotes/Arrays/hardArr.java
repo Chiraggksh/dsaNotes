@@ -441,6 +441,128 @@ class Solution {
 aisa kch sochskte h tc:0(nlogn) + 0(n) kehskte h
 
 striver vala tha approach ki 0(2n) lera tha ki every element prr jao and start,end update krow: after updating u can and then check if(list.size!=0 && end<=backarr[1])
+ */
+
+/* merge 2 sorted arrays without using extra space:
+arr1=[1,3,5,7] and arr2=[0,2,6,8,9]
+
+ans kya hoga iska? 0,1,2,3,5,6,7,8,9 ye hoga right so shuffle them in such a way ki sorted way me arr1 and arr2 ajaeee
+
+first approach : use extra space: same as merge function and then again traverse the array and store in arr1 and arr2 thats it
+
+public static int[] merge(int[] a, int[] b) {
+        int n = a.length;
+        int m = b.length;
+
+        int result[] = new int[n + m];
+
+        int i = 0, j = 0, k = 0;
+
+        // Merge while both arrays have elements
+        while (i < n && j < m) {
+            if (a[i] <= b[j]) {
+                result[k++] = a[i++];
+            } else {
+                result[k++] = b[j++];
+            }
+        }
+
+        // Copy remaining elements of a
+        while (i < n) {
+            result[k++] = a[i++];
+        }
+
+        // Copy remaining elements of b
+        while (j < m) {
+            result[k++] = b[j++];
+        }
+
+        //to put in the given arrays:
+        for(i=0 to m+n){
+        if(i<n){arr1[i]=temp[i]}
+        else{
+            arr2[i-n]=temp[i];
+            }
+        }
+    }
+} 
+
+this will be brute force with tc: 0((2)n+m) and sc will be 0(n+m)
+
+optimal: to get rid of the extra space
+
+way1: bhai ye vala b best h dkhhh 2 arrays h naa first array pr ek pointer rkhde to the last and ek pointer rkhde to the first of second array and then compare: if left<=right then toh sahi h mtlb positioning if ni h toh swap krdooo and apna left-- hoga and right++ hoga
+      and agar positioning ek ki bhi sahi ati h means ab aage no need as left side sare chote honge and right side sare bde hi honge as already sorted
+      so ab tk hmne kya kia sare elements jo jo hone chahie the particular arrays me vo leliaa: and now rest work is sort both of the arrays mstt baatcheet doneee :))
+
+      so left=n-1 and right=0
+      while(left>=0 && right<m){
+      if(arr1[left]>arr2[right]){
+      swap both; left--; right++;}
+      else{
+        break;
+        }
+      }
+
+      sort arr1
+      sort arr2 
+
+      tc: while loop chlega min(n,m) as jitna min hoga utna hi to compare hoga so nlogn + m logm
+      sc:0(1)
+
+
+way2: shell sort ka method h gap method vo lenge hm bhaii isme kchni krna bht pyara concept h sbse pehle n+m lo and then n+m divided by 2 ka ceil version leloo: vo tumhara gap hoga
+      then start left with 0 and right with left+gap and compare kro jse krre the agar ni h toh swap krdo bss jse hi one of the pointers (for sure right) out of the bounds chle jaata h then stop and start again
+      then again gap nikalo byy gap/2 krke and ceil version lo and then left right jb tkkk tmhraraaa gap ek brr 1 naa ajaeee thats itt:
+      fir sbb correct version milegaaa u can check it yourself: [1,3,5,7] and [0,2,6,8,9] ye check krnaa
+
+      now code it up: //modulo vala jo tune socha h naa usko code krke dkhio and check krio if u are thinking in right direction or where u are lacking okay?
+
+      code krdooo
+
+      function swapIfGreater(arr1,arr2,n,m){
+      if(arr1[n]>arr2[m]){swap both}
+      }
+
+      f(arr1,arr2,n,m){
+      int len=n+m;
+      int gap=(len/2)+(len%2);
+
+      while(gap>0){
+      int left=0;
+      int right=left+gap;
+
+      while(right<len){
+      //arr1 and arr2
+      if(left<n && right>=n){
+      swapIfGreater(arr1,arr2,left,right-n)
+      }
+
+      //arr2 and arr2
+      elseif(left>=n){
+      swapIfGreater(arr2,arr2,left-n,right-n);
+      }
+      
+
+      //arr1 and arr1
+      else{
+        swapIfGreater(arr1,arr1,left,right)
+        }
+
+
+      left++;
+      right++;
+
+      }
+
+      if(gap==1){break;}
+      gap=gap/2 + gap%2;
+
+      }
+      }
+
+
+      tc: gap=len/2 then /2 etc etc so log2(len) * O(n+m)
 
 
  */
