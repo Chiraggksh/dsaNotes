@@ -567,3 +567,151 @@ way2: shell sort ka method h gap method vo lenge hm bhaii isme kchni krna bht py
 
  */
 
+/* find the missing and repeating number
+
+arr di hui h for eg: [4,3,6,2,1,1] so missing number: 5 and repeating is 1
+
+extreme brute force kya hoskta h ? bhai vhi ki 1 to n tkk check kro agar number hota h to count ++ krdo ---- and if count==2 so repeating and if count 0 so missing thatsitt
+
+for(i=1 to n){
+count=0;
+for(j=0 to n-1){
+if(arr[j]==i){
+count++;
+}
+}
+
+if(count==0){missing number=i;}
+elseif(count==2){repeating number=i;}
+}
+
+
+if(repeating && missing !=-1){break;}
+
+
+tc: 0(n^2) and sc=0(1)
+
+
+better one to reduce tc?
+by using the concept of hash array : 
+
+int arr[]=new int[n+1];
+for(i=o to n){arr[a[i]]++;}
+
+for(i=0 to arr){
+if(arr[i]==0){missing=i;}
+elseif(arr[i]==2){repeating=i;}
+
+if both!=-1:::: break...
+}
+
+return {repeating,missing};
+
+
+
+tc:0(2n) and sc:0(n) ye hoga
+
+
+2 optimal solution:
+mathematical solution and XOR methoddd....
+
+1) sum vala tarikaa: bhai best h ye bhi usi problem ki variation hi manle kykii: dkhh sbse pehle jo arr h uske elements ka sum lele and subtract krde from n(n+1)/2 se koi negative me number aega righttt
+                     so we can say ki if we consider x as repeating and y as missing so it would be x-y= that number??
+                      
+                     ab bss hme ek equation orr chahiee so aisa krleee elements ka square or lele ....so x^2-y^2= number which iss
+                     x+y equation bnke aegi which will be number/x-y.....jo hme pta hi h
+
+                     so we have 2 equations : x+y and x-y so we find the element value x and y so simple sum itt up and 2x aegi so divide by 2...
+                     now you have got the x value and u can get the y value as well so sorted baatcheet
+
+                     code krke dikhauga but first tc:0(n) and sc hogi 0(1)
+
+
+    codE: 
+    class Solution {
+    public int[] findTwoElement(int arr[], int n) {
+        
+        long S = (long)n * (n + 1) / 2;
+        long P = (long)n * (n + 1) * (2 * n + 1) / 6;
+        
+        long sum = 0;
+        long sqSum = 0;
+        
+        for(int num : arr){
+            sum += num;
+            sqSum += (long)num * num;
+        }
+        
+        long diff = S - sum;           // M - R
+        long sqDiff = P - sqSum;       // M² - R²
+        
+        long sumMR = sqDiff / diff;    // M + R
+        
+        long missing = (diff + sumMR) / 2;
+        long repeating = missing - diff;
+        
+        return new int[]{(int)repeating, (int)missing};
+    }
+}
+
+now 2nd optimal solution:
+
+2) XOR method: [4,3,6,2,1,1] n=6
+dkh mere bhai sare elements lee arr ke and uske elements ke xor ^ total xor from 1 to n:::: isse ek number aega jo ki hoga xor of repeating^missing right?
+in this case it will be 1^5 which will be 4 ......now what u do is find the least bit (will be different at 1 bit minimum if 2 different number ) that has changed from right...jo ki hogi hi hogii as numbers are different....as this is 100 (4) so bit is 2.....how to find? first one from right bss hrr ek bit ka and krde 1 ke sath jse hi 1 aaya means that is 1 vrna ni 0 h voo simpell
+
+ab iska logic ye h bhaiii ki agar m xor operator kr rha hu, 1^5 ka and changed bit 2 se h so this means changed bit pe ek 1 hoga and ek 0 hoga ye toh sure hi h
+so what we do hum dkhte h from all those arr elements and elements from 1 to 6 kon konse elements kis category ko belong krte h isse ye hoga ki hmare repeating and missing one will be differentiated and hm aram se number nikaal skte h ki konsa h missing and repeating h 
+jse hi hmpe 0 and 1 ki category agyi so we know ki baaki elements toh even times aegeee bss missing or repeating hi hoga jo 1 nd 3 brr aare h means odd times: so what we can do ki dono categories (0 and 1 bit) ka xor lelo and then u can check ki kon konse number h
+
+abhi hme bss number mile h ye ni pta chla ki konsa missing h and konsa repeating h so now: 1 agya jse to apni array me verify krlo ki 1 twice aara h naa so sortedd bss ye repating h or dusra missing
+
+code:
+
+f(int nums[]){
+int xor=0;
+
+for(int i=0;i<n;i++){
+    xor=xor^arr[i];
+    xor=xor^(i+1);
+}
+
+int bitNo=0;
+while(1){
+   if((xor & 1<<bitNo !=0){break;}
+   else{bitNo++;}
+
+}
+
+int zero=0;
+int one=0;
+for(int i=0 to n){
+    
+    //part of 1 club
+    if((arr[i]& 1<<bitNo)!=0){
+        one=one^arr[i];
+      
+    }else{
+        zero=zero^arr[i];
+        }
+   
+}
+
+for(i = 1 to n){
+same logic lgaoo upar valaa
+}
+
+then count=0;
+for(int i=0 to n){
+if(arr[i]==zero){count++;}
+}
+
+if(count==2){return {zero,one}};
+else{return {one,zero}}
+}
+
+
+thats itt: u can change number= xor & ~(xor-1) : this generated a number wuth 1 at differentiating bit
+tc:  0(4n) and sc:0(1)
+
+ */
