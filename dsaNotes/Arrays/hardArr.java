@@ -239,8 +239,10 @@ sc: 0(n) for hashset seen + 0(2* no of triplets) : array and set apna
 
 
 optimal: set zyada space lera tha so simple h sorted krleee array ko now here is 3 pointer approach!
-        listen clearly --> hm shanti se sort krte h array ko  -1,0,1,2,1,-4 --> -4,-1,0,1,1,2 ye h new array 
+        listen clearly --> hm shanti se sort krte h array ko  -1,0,1,2,1,-4 --> -4,-1,0,1,1,2 ye h new array kyuki isse hmare unique triplets nikl aaege...abhi tk set use krr rhe thee na janaab ab set ki zroort ni pdegii huihui
         now i is fixed at 0 and j =i+1 and k=arr[n-1] and then we calculate if i+j+k=0 then add it in result, j us element se ni bnega so even if same element ho change and find new element.....until j<k
+        why are we moving i, j and k vala intuition?: as dkh agar -2 se sare triplets mil chuke h toh dobara -2 p jake same triplets hi niklege right? u need somewhat different from first position hence we did continue
+        and in left and right vala while loop islie kyuki agar left agya h to i need somewhat different than left and right ki alg hii aaeee....hence dono ko move kiaa hmne
         and similarly same process applied for i=0 to n 
 
         (full diagram in register for array : [-2,-2,-2,-1,-1,-1,0,0,0,2,2,2,2]) see that
@@ -251,7 +253,7 @@ optimal: set zyada space lera tha so simple h sorted krleee array ko now here is
 
  */
 
-        class ThreeSum {
+ class ThreeSum {
     public List<List<Integer>> threeSum(int[] nums) {
         List<List<Integer>> ans=new ArrayList<>();
         Arrays.sort(nums);
@@ -714,4 +716,7 @@ else{return {one,zero}}
 thats itt: u can change number= xor & ~(xor-1) : this generated a number wuth 1 at differentiating bit
 tc:  0(4n) and sc:0(1)
 
+ */
+
+/* count inversions in an array: 
  */
