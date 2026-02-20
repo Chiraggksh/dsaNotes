@@ -719,4 +719,35 @@ tc:  0(4n) and sc:0(1)
  */
 
 /* count inversions in an array: 
+
+arr=[5,3,2,4,1] terko pairs dene h unka count bss jo ki such thatarr[i]> arr[j] aisa hona chahiee where i<j
+isme total 8 honge: 53, 52, 54, 51, 32, 31, 21, 41
+
+brute: normal n^2 vala loop i =0 to n and j=i+1 to n and then arr[i]>arr[j] then count++
+tc:0(n^2) AND SC:0(1)
+
+if another concept
+ek scenario lio to understand this optimal solution:
+
+suppose if 2 sorted arrays h terpe --> [2,3,5,6] and [2,2,4,4,8] so how can we find pairs in this?? 
+ek to normal brute force lga skte h ki ek ek array 1 p jake pure array 2 p traverse krr rhe h and pairs check krr rhe h or either use sorted array ka faydaa
+
+left ptr and right ptr and arr1 and arr2 and then check arr[left]>arr[right] agar h toh bht bdhiaa vo bda h to arr 1 k aage sare bhi bde hi honge soo jitne aage elements h utna count++ krdeee
+and apna right aage bdhaade.....agar chota h toh left aage bdhadeee bss ese sare count aajaegeee
+
+dry run for this: 2 se chala left check kiaa koi bda ni h so left++
+                  3 check kia as 3 big so count+=3 (3,5,6)
+                  now right++ hua and 2 aya dobara so again count+=3 (3,5,6) then right++ and huaa 4 as 3<4 so 3 aage bdhaa and 5 agya
+                  as 5 big so count+=2 (5,6) and then again rightt++ -> count+=2 --> 5<8, 6<8 so exhaustedd
+                  hence we got count full
+                  
+now how can we use this in finding pairs for this concept?
+so we can do merge sort and apply this same algorithm there:
+
+for eg: [5,3,2,4,1]
+
+
+
+
+
  */
