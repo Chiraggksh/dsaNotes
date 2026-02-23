@@ -744,10 +744,142 @@ dry run for this: 2 se chala left check kiaa koi bda ni h so left++
 now how can we use this in finding pairs for this concept?
 so we can do merge sort and apply this same algorithm there:
 
-for eg: [5,3,2,4,1]
-
-
-
-
+for eg: [5,3,2,4,1]: baat ta jaega ek ek element na hojae jb tk and then count bhi krega plus merge bhi kregaa tmharaa code--- so for eg arr1 and arr2 sorted hongi means unke beech me jitne bhi pairs possible the vo mil chuke h hmee in lower merge tree thats it
+tc: 0(nlogn) whatever merge sort takes and sc:0(n) thats ittt
 
  */
+
+class CountInversion{
+    public int merge(int arr[], int low,int mid,int high){
+        int left=low;
+        int right=mid+1;
+        int temp[]=new int[(high-low)+1];
+        int k=0;
+        int count=0;
+
+        while(left<=mid && right<=high){
+            if(arr[left]<=arr[right]){
+                temp[k++]=arr[left++];
+            }else{
+                //means right is smaller
+                count+=(mid-left)+1;
+                temp[k++]=arr[right++];
+            }
+
+
+        }
+
+        while(left<=mid){
+            temp[k++]=arr[left++];
+        }
+        while(right<=high){
+            temp[k++]=arr[right++];
+        }
+
+        for(int i=0;i<temp.length;i++){
+            arr[i+low]=temp[i];
+        }
+
+        return count;
+    }
+
+    public int mergeSort(int arr[],int low,int high){
+        if(low>=high){return 0 ;}
+        int count=0;
+        int mid = low + (high - low) / 2;
+        count+= mergeSort(arr, low, mid);
+        count+= mergeSort(arr,mid+1,high);
+        count+= merge(arr,low,mid,high);
+
+        return count;
+    }
+}
+
+/* Reverse pairs:
+bhai kchni h arr di gyi h terko : [40,25,19,12,9,6,2] ab terkoo ismee pair bnanee h and such that arr[i]>2*arr[j] ye hona chahieee.....
+total aegee 15 vahi same like brute force 0(n^2) and sc0(1)
+
+now think from the perspective of countINversion
+sorted arrr di gyi h [6,13,21,25] and [1,2,3,4,4,5,9,11,13] thatsss ittt now how will youuu
+
+tu *2 vlaa logic sochra h thats good do it in your wayy test case mee but the thing is it will disturb the logic of merge sort which is greater than 1 thing hence wont work
+
+milgya test case first consider [2,3,4] and [1,5] agar tu merge vale function s jaega to dhyaan rkh bhaii terko sort bhi krne h elements vo kse krega? 
+2 and 1 me compare huaa to 1 chlagya temp me and right++ hgya but think ki 1 could have actually formed pairs with 4 and 3 as well lkin ni bnaa paaya hence as striver said with this logic u will miss out on a lot of things
+so how can we make it work??
+
+normal logic iss ki 2 ptr approach ko variation me dalde 
+consider=[ 6,13,21,25] and [1,2,3,4,4,5,9,11,13] abb 6 ke elements dkh ki right me kon konse element bnaskta h : 1,2 bnskta h then traverse to right from that point only kyuki aage vale elements vse bhi bnaegeee....so aage check krr
+         and 0 se add krdio simple as that......
+
+         dry run: dekh bhaiii sbse phle 1 check kiaa as 1*2<6 so right++ hua and same 2 me bhi right ++ huaa and 3 prr ake rukgyaa hence count+=2
+         then left hua ++ and 6 changed to 13.....now 3 se check (not from 1 kyuki vo toh vse bhi pair me aegaa hi naa)....so hmne check kiaa and 3,4,4,5 tkk chla hence count+=(2 purane vala + 4 new vla)
+         then 13 se agya left 21 p and then again from right 9 then again count+=puri length which is 7 so(7+6=13) then 25 and again 11 hua to +8 which is 23 sortedd maamla and jse hi hmara left ya right out of bound gya to loop ended
+
+         so merge sort and merge jse kaam krr rha h use vse hi krne do and rest ek logic orr lgadee jo ki teraaa ye compute krdega ki count kitna arah h
+         ek edge case [6,9] and [2] hota to merge vaala kse krta normal merge to chlega but function me 2 forms pair with 6 and then hme dono ka check krna hoga even if right pointer is away from 2 dhyaan rkhio ye btt
+         like for eveery element of left hme pairs bnanee h dhyaan rkhio
+
+tc:0(logn * n(merge vala) but this function mee same merge thing krre h and as optimise 0(n1+n2) this is the complexity) -> 0(2nlogn)
+ */
+
+class ReversePairs {
+
+    public void merge(int arr[], int low,int mid,int high){
+        int left=low;
+        int right=mid+1;
+        int temp[]=new int[(high-low)+1];
+        int k=0;
+
+        while(left<=mid && right<=high){
+            if(arr[left]<=arr[right]){
+                temp[k++]=arr[left++];
+            }else{
+                temp[k++]=arr[right++];
+            }
+
+
+        }
+
+        while(left<=mid){
+            temp[k++]=arr[left++];
+        }
+        while(right<=high){
+            temp[k++]=arr[right++];
+        }
+
+        for(int i=0;i<temp.length;i++){
+            arr[i+low]=temp[i];
+        }
+    }
+
+    public int countPairs(int arr[],int low,int mid,int high){
+        int right=mid+1;
+        int count=0;
+        for(int left=low;left<=mid;left++){
+            while(right<=high && arr[left]>arr[right]*2){
+                right++;
+            }
+            count+=right-(mid+1);
+        }
+        return count;
+    }
+
+    public int mergeSort(int arr[],int low,int high){
+        if(low>=high){return 0 ;}
+        int count=0;
+        int mid = low + (high - low) / 2;
+        count+= mergeSort(arr, low, mid);
+        count+= mergeSort(arr,mid+1,high);
+        count+= countPairs(arr,low,mid,high);
+        merge(arr,low,mid,high);
+
+        return count;
+    }
+
+    public int reversePairs(int[] nums) {
+        return mergeSort(nums,0,nums.length-1);
+        
+        
+    }
+}
