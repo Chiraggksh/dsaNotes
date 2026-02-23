@@ -883,3 +883,22 @@ class ReversePairs {
         
     }
 }
+
+
+/* maximum product subarray
+arr di gyi h usme subarray ka maximum product jo hoskta h vo dena h bss for eg: [2,3,-2,4] ye array h isme max product will be 6
+
+brute: normal i,j,k loop lgaloo and apna product leloo bss and max me daal lo thats it tc:0(n^3) and also n^2 tk lejaa skte h hum
+
+optimal: bhai 2 approach h ek intuitive observation based and ek h kadanes algo so go for intuitive onee
+
+observation kya kehti h bhai agarrr sare positives h tohh sortedd maamla h sabhi elements ka product dedo and if even negatives h toh bhi mstt chl jaegaa kaam
+dikkt tb ati h jb odd number of negatives ho - tab kya kroge: tb bhaii mjhe max laane k liee ek negative ko htana h rightt ab swal ata h konsa htauu and konsa dkhu
+ek htauga to ek side bnegi prefix and ek side bnegi suffix 
+
+ek edge case orr bhulgya what if 0 vale elements hote to? toh bhaii 0 ko htake jitne bhi subarrays hore h unka maxx legaa tu
+
+so overall approach yee h bhaii once u go from front and once you go from end: dono mee se calculate kroww ajaegaa jwbb and edge case if zero aata h to product 1 krdo simpleee
+
+ndd ye sb ek hi loop me chl skte h bhaiji
+ */
