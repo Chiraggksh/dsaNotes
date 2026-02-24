@@ -1,5 +1,20 @@
 package dsaNotes.LinkedList;
 
+
+/*What is linked list?
+
+bhai arrays are fixed size: contiguous location p hota h in computer memory -- ek ke baad ek hota h
+linked list can increse/ decrease the size but they are not in contiguous location: data can be anywhere : not ki ek ke baad ek
+so they are stored like data and next thats itt and random next ki value null hoti h
+
+where it is used? : it is used in stacks, queues,......in real life it is always used in browser: ki frwd ate jatee h and then back bhi jaa skte ho routes mee
+ so linked list me data and ptr aegaa tohhh u self define the datatype of linked list
+
+what about memory space?: integer 4 bytes, //read about this from article + video
+
+*/
+
+
 //linked list ki whole class in one go:
 
 class LinkedList {
