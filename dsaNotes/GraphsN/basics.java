@@ -1,14 +1,111 @@
 package dsaNotes.GraphsN;
-
-
 import java.util.*;
 
-//basics me bhai vahi important important cheeze
-/*
-1-> What is graph? + Directed/Undirected + cycles?
-2-> Path, Degree (Total Degree = 2*E)
-3-> Edge weights and representations (if weighted graph toh pairs class add in adjacency list)
+/* BASICS
+graphs bhai non linear data structure h that is used to represent relationships among the nodes. It is g=(v,e) where v is nodes and e is edges
+nodes actual entities hoti h where edges shows relationship between them
+it is majorly used in social networks, gps and maps, computer networks, recommendation systems, ai and ml etcc bhtt jagah use hota h
+
+undirected graphs: mtlb direction ni h hrrr nodes aapas me related h (dono direction se)
+directed graphs: isme ek node relate krti h dusre node ko not both sides
+weighted graphs: edges jo hoti h unka cost/time/distance hota h
+unweighted graphs: edges doesnot have valuee
+
+CYCLES IN GRAPHS:
+bhaiii graphs me cycle means jis node se start hua tu usi node prr dobara phoch gyaa
+there are 2 terms: undirected cyclic graphs, and directed acyclic graphs (dag) bss terms ka mtlbb smjho thats itt
+
+PATH: path mtlb ek node se dusre node p jane me kya kya path lgra h 
+DEGREE: degree mtlb nodes se kitne edges connected h 
+        indegree mtlb hota h ki kitne edges us nodee p aarhe h and outdegree means kitne us nodes se bhrr jaare h
+
+        ek property hmesha remember krioo : degree of graphs = 2* no of edges
+
+Representations of graphs in java:
+ graphs bhai 2 tariko se represent hoskte h either by adjacency matrix or either by adjacency list dono hi tarike h but better list vala tarika hota h as less space:
+ n hmesha number of nodes btata h and m hmesha no of edges btata h
+
+ Adjacency matrix: 
+
+ public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of vertices: ");
+        int v = sc.nextInt();
+
+        int[][] graph = new int[v][v];
+
+        System.out.print("Enter number of edges: ");
+        int e = sc.nextInt();
+
+        System.out.println("Enter edges (source destination):");
+
+        for (int i = 0; i < e; i++) {
+            int src = sc.nextInt();
+            int dest = sc.nextInt();
+
+            graph[src][dest] = 1;
+            graph[dest][src] = 1; // remove this line for directed graph
+        }
+
+        System.out.println("\nAdjacency Matrix:");
+
+        for (int i = 0; i < v; i++) {
+            for (int j = 0; j < v; j++) {
+                System.out.print(graph[i][j] + " ");
+            }
+            System.out.println();
+        }
+
+        sc.close();
+    }
+iski sc:0(n^2) hence not appreciable so we use adjacency list in most cases
+
+adjacency list:
+ public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of vertices: ");
+        int v = sc.nextInt();
+
+        ArrayList<ArrayList<Integer>> graph = new ArrayList<>();
+
+        // initialize list
+        for (int i = 0; i < v; i++) {
+            graph.add(new ArrayList<>());
+        }
+
+        System.out.print("Enter number of edges: ");
+        int e = sc.nextInt();
+
+        System.out.println("Enter edges (source destination):");
+
+        for (int i = 0; i < e; i++) {
+            int src = sc.nextInt();
+            int dest = sc.nextInt();
+
+            graph.get(src).add(dest);
+            graph.get(dest).add(src); // remove for directed graph
+        }
+
+        System.out.println("\nAdjacency List:");
+
+        for (int i = 0; i < v; i++) {
+            System.out.print(i + " -> ");
+            for (int neighbor : graph.get(i)) {
+                System.out.print(neighbor + " ");
+            }
+            System.out.println();
+        }
+
+        sc.close();
+    }
+
+ek btt dhyaan rkhio ki iff weights hote edges mein too kya krte?
+then ajacency matrix me 1 ki jgh toh weights daaldo and list me pairs ki form me store krr rhe hotee 
  */
+
+
 
 //TRAVERSALS -> bfs, dfs TC= (V+2E)
 
