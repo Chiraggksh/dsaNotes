@@ -103,17 +103,359 @@ adjacency list:
 
 ek btt dhyaan rkhio ki iff weights hote edges mein too kya krte?
 then ajacency matrix me 1 ki jgh toh weights daaldo and list me pairs ki form me store krr rhe hotee 
+and ajcacency list me hum ese store krr skte h
+
+class Edge {
+    int dest;
+    int weight;
+
+    Edge(int d, int w) {
+        dest = d;
+        weight = w;
+    }
+}
+
+public class WeightedGraph {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of vertices: ");
+        int v = sc.nextInt();
+
+        ArrayList<ArrayList<Edge>> graph = new ArrayList<>();
+
+        // initialize list
+        for (int i = 0; i < v; i++) {
+            graph.add(new ArrayList<>());
+        }
+
+        System.out.print("Enter number of edges: ");
+        int e = sc.nextInt();
+
+        System.out.println("Enter (source destination weight):");
+
+        for (int i = 0; i < e; i++) {
+            int src = sc.nextInt();
+            int dest = sc.nextInt();
+            int wt = sc.nextInt();
+
+            graph.get(src).add(new Edge(dest, wt));
+            graph.get(dest).add(new Edge(src, wt)); // remove for directed
+        }
+
+        System.out.println("\nWeighted Adjacency List:");
+
+        for (int i = 0; i < v; i++) {
+            System.out.print(i + " -> ");
+            for (Edge edge : graph.get(i)) {
+                System.out.print("(" + edge.dest + ", " + edge.weight + ") ");
+            }
+            System.out.println();
+        }
+
+        sc.close();
+    }
+}
+
+thats itt isse hmara pairs b store hgya weights ke sathh
+
+
+Connected components:
+bhai ek cheez hoti h keep this for learning purpose and how it actually is: zruri ni sare nodes connected ho kch ese bhi hoskte h ki new graph bnrha ho aisa kch so best way iss visited array lele and sbhi jtine bhi nodes h utne ki lele
+fir koi bhi traversal algo lgae for i =0 to v (bfs(node)) thats itt and vis[i]=1 krtee jaoo bsss 
+ */
+
+/* TRAVERSALS: bfs and dfs
+
+BFS: bfs bhai vahi h queues ko lekee chlta h and its so easyy tu ek brr kregaa sb smjh ajaega here queue is maintained and q me dalta rehga and usmee hrr ek node p traverse kregaa
+isme tc: 0(v+2e) and sc: 0(3n) for queue, arr, and bfs list (if return list)
+
+public class BFSDisconnected {
+
+    static void bfs(ArrayList<ArrayList<Integer>> graph, int start, boolean[] visited) {
+        Queue<Integer> q = new LinkedList<>();
+
+        visited[start] = true;
+        q.add(start);
+
+        while (!q.isEmpty()) {
+            int node = q.poll();
+            System.out.print(node + " ");
+
+            for (int neighbor : graph.get(node)) {
+                if (!visited[neighbor]) {
+                    visited[neighbor] = true;
+                    q.add(neighbor);
+                }
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter vertices: ");
+        int v = sc.nextInt();
+
+        ArrayList<ArrayList<Integer>> graph = new ArrayList<>();
+
+        for (int i = 0; i < v; i++)
+            graph.add(new ArrayList<>());
+
+        System.out.print("Enter edges: ");
+        int e = sc.nextInt();
+
+        System.out.println("Enter edges:");
+        for (int i = 0; i < e; i++) {
+            int src = sc.nextInt();
+            int dest = sc.nextInt();
+
+            graph.get(src).add(dest);
+            graph.get(dest).add(src);
+        }
+
+        boolean[] visited = new boolean[v];
+
+        System.out.println("BFS Traversal of all components:");
+
+        for (int i = 0; i < v; i++) {
+            if (!visited[i]) {
+                bfs(graph, i, visited);
+            }
+        }
+
+        sc.close();
+    }
+}
+
+
+DFS: this is also same as bfs but isme queue ni lgti rather recursion lgti h ki brr br uss nodee p jake traverse krr rha h
+iski tc:0(V+2e) and sc:0(n) as stack space, arr, etc in sbka near about 
+
+
+public class DFSDisconnected {
+
+    static void dfs(ArrayList<ArrayList<Integer>> graph, int node, boolean[] visited) {
+        visited[node] = true;
+        System.out.print(node + " ");
+
+        for (int neighbor : graph.get(node)) {
+            if (!visited[neighbor]) {
+                dfs(graph, neighbor, visited);
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter vertices: ");
+        int v = sc.nextInt();
+
+        ArrayList<ArrayList<Integer>> graph = new ArrayList<>();
+
+        for (int i = 0; i < v; i++)
+            graph.add(new ArrayList<>());
+
+        System.out.print("Enter edges: ");
+        int e = sc.nextInt();
+
+        System.out.println("Enter edges:");
+        for (int i = 0; i < e; i++) {
+            int src = sc.nextInt();
+            int dest = sc.nextInt();
+
+            graph.get(src).add(dest);
+            graph.get(dest).add(src);
+        }
+
+        boolean[] visited = new boolean[v];
+
+        System.out.println("DFS Traversal of all components:");
+
+        for (int i = 0; i < v; i++) {
+            if (!visited[i]) {
+                dfs(graph, i, visited);
+            }
+        }
+
+        sc.close();
+    }
+}
+ */
+
+/* number of provinces
+bhai isme terko matrix di hui h bss number of provinces btanee h ki kitne h so better option is traversal krle and visited arrays dekh jitni brr brr traversal hoga utna count++ krta rehh simpelll
+tc: 0(n+V+2e) thats itt
+ */
+
+class NumberofProvinces {
+
+    public void dfs(int i,List<List<Integer>> list, int vis[]){
+        vis[i]=1;
+        for(Integer a: list.get(i)){
+            if(vis[a]==0){
+                dfs(a,list,vis);
+            }
+        }
+    }
+    
+    public int findCircleNum(int[][] isConnected) {
+        int n=isConnected.length;
+
+        List<List<Integer>> list=new ArrayList<>();
+        for(int i=0;i<n;i++){
+            list.add(new ArrayList<>());
+        }
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                if (isConnected[i][j]==1){
+                    list.get(i).add(j);
+
+                }
+            }
+
+        }
+
+        int vis[]=new int[n];
+        int count=0;
+
+        for(int i=0;i<n;i++){
+            if(vis[i]==0){
+                dfs(i,list,vis);
+                count++;
+            }
+
+        }
+        return count;
+
+        
+    }
+}
+
+/* number of islands
+2d matrix di hui h bhaii terko bsss usme se 8 directions se island dhundnaa h
+u have 
+
+0110
+0110
+0010
+0000
+1101
+
+so isme total islands h 3 : 
+
+so tc:0(n^2) for loop in order to check for 1 and 0(n^2)*8 overall for dfs/bfs traversal ki itne mark hgyee h
+ and  and sc: 0(n^2) for vis and 0(n^2) for queue is worst
  */
 
 
+class IslandsDFS {
 
-//TRAVERSALS -> bfs, dfs TC= (V+2E)
+    static int[] rowDir = {-1,-1,-1, 0,0, 1,1,1};
+    static int[] colDir = {-1, 0, 1,-1,1,-1,0,1};
 
-//PROBLEMS:
+    static void dfs(int r, int c, int[][] grid, boolean[][] visited) {
+        visited[r][c] = true;
+
+        for (int k = 0; k < 8; k++) {
+            int newR = r + rowDir[k];
+            int newC = c + colDir[k];
+
+            if (newR >= 0 && newC >= 0 &&
+                newR < grid.length && newC < grid[0].length &&
+                grid[newR][newC] == 1 && !visited[newR][newC]) {
+
+                dfs(newR, newC, grid, visited);
+            }
+        }
+    }
+
+    static int countIslands(int[][] grid) {
+        int rows = grid.length;
+        int cols = grid[0].length;
+
+        boolean[][] visited = new boolean[rows][cols];
+        int count = 0;
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                if (grid[i][j] == 1 && !visited[i][j]) {
+                    dfs(i, j, grid, visited);
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+}
+
+class Pair {
+    int row, col;
+
+    Pair(int r, int c) {
+        this.row = r;
+        this.col = c;
+    }
+}
+class IslandsBFS {
+
+    static int[] rowDir = {-1,-1,-1, 0,0, 1,1,1};
+    static int[] colDir = {-1, 0, 1,-1,1,-1,0,1};
+
+    static void bfs(int r, int c, int[][] grid, boolean[][] visited) {
+        Queue<Pair> q = new LinkedList<>();
+
+        visited[r][c] = true;
+        q.add(new Pair(r, c));
+
+        while (!q.isEmpty()) {
+            Pair curr = q.poll();
+
+            for (int k = 0; k < 8; k++) {
+                int newR = curr.row + rowDir[k];
+                int newC = curr.col + colDir[k];
+
+                if (newR >= 0 && newC >= 0 &&
+                    newR < grid.length && newC < grid[0].length &&
+                    grid[newR][newC] == 1 && !visited[newR][newC]) {
+
+                    visited[newR][newC] = true;
+                    q.add(new Pair(newR, newC));
+                }
+            }
+        }
+    }
+
+    static int countIslands(int[][] grid) {
+        int rows = grid.length;
+        int cols = grid[0].length;
+
+        boolean[][] visited = new boolean[rows][cols];
+        int count = 0;
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                if (grid[i][j] == 1 && !visited[i][j]) {
+                    bfs(i, j, grid, visited);
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+}
+
+/*beautiful learning from this concept: bhai doubt yee tha ki chalo manlia queu mee add kr rhe h hum i,j jb bhi neighbour milrha then why cant we do vis[i][j] at starting of loop rather than what we are doing immediately after finding neighbour?
+the anss iss ki hmara bfs break hojaegaa bhaii iski vjhseee.....multiple rows,cols queue me ajaegeee for eg 
+
+11
+11 h jsee tohh isme maanle 00 se start huaa tuu and tune queue me daldia 01 and 10 noww abhi visited ni h vooo.....then queue me aata h 10 fir hmne queu me daldia 11 ko and again at 01 : 11 add hogaa kyuki visited toh h ni
+means hmari queue me 11 ki 2 entries h hence multiple entries so rule of the thumb always add the elements and mark them visited the moment u get the neighbour
+ */
+
 
 /*
-1-> Number of provinces 0(n) (for loop) + O(V+2E) (for traversal)
-2-> Number of islands O(n^2)[for grid loop] + O(n^2*9) [for loop checking]
 3-> Flood fill algo: matrix given sr,sc given jo new color h usko change kro and ki vo color aas paas agar same initial color h toh change hojae
     In short, zeher felna ki kaha kaaha fel skta h zeher -> O(n*2 * 4)
 4-> Rotten oranges -> O(N^2*4)
