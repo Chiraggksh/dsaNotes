@@ -893,12 +893,40 @@ brute: normal i,j,k loop lgaloo and apna product leloo bss and max me daal lo th
 optimal: bhai 2 approach h ek intuitive observation based and ek h kadanes algo so go for intuitive onee
 
 observation kya kehti h bhai agarrr sare positives h tohh sortedd maamla h sabhi elements ka product dedo and if even negatives h toh bhi mstt chl jaegaa kaam
-dikkt tb ati h jb odd number of negatives ho - tab kya kroge: tb bhaii mjhe max laane k liee ek negative ko htana h rightt ab swal ata h konsa htauu and konsa dkhu
-ek htauga to ek side bnegi prefix and ek side bnegi suffix 
+dikkt tb ati h jb odd number of negatives ho - tab kya kroge: tb bhaii mjhe max laane k liee ek negative ko htana h rightt ab swal ata h konsa htauu and konsa dkhu andd kesi shape bnri h array ki ksee subarray bnri h kyuki at the end lena to hme contiguous part hi h array ka
 
-ek edge case orr bhulgya what if 0 vale elements hote to? toh bhaii 0 ko htake jitne bhi subarrays hore h unka maxx legaa tu
+ek htauga to ek side bnegi prefix and ek side bnegi suffix its quite obvious bhaii ki ek negative hatne ke baad array hmari 2 parts me batjaegi now answer lies in ki max mjhe konse part me milskta h right?
+
+ek edge case orr bhulgya what if 0 vale elements hote to? toh bhaii 0 ko htake jitne bhi subarrays hore h unka maxx legaa tu jsee phle lera thaa as ans to unhi me se aaega as subarrays cant have 0 in their answers
 
 so overall approach yee h bhaii once u go from front and once you go from end: dono mee se calculate kroww ajaegaa jwbb and edge case if zero aata h to product 1 krdo simpleee
 
 ndd ye sb ek hi loop me chl skte h bhaiji
+so to sum up hm pura array traverse krege and then product krte rhege and max me store krte rhege but ye bhi hoskta h ki dusra part me max number ho
+so we do prefixproduct and suffixproduct and keep on updating values
+
+tc:0(n) sc:0(1) much much better than thisss
  */
+
+class maxProduct {
+    public int product(int[] nums) {
+        int prefix=1;
+        int suffix=1;
+        int n=nums.length;
+        int max=Integer.MIN_VALUE;
+
+        for(int i=0;i<n;i++){
+            if(prefix==0){prefix=1;}
+            if(suffix==0){suffix=1;}
+
+            prefix=prefix*nums[i];
+            suffix=suffix*nums[n-i-1];
+
+            max=Math.max(max,Math.max(prefix,suffix));
+
+            
+        } 
+
+        return max;
+    }
+}

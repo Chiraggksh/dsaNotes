@@ -507,7 +507,7 @@ class OnesXor {
 subarray mtlb hota h contiguous part of an array -> jse [2,3,4] in [1,2,3,4,5] as thy are continuous 
 baaki alg alg hon to subsequence bhi boldete h unhee
 
-array=[1,2,3,1,1,1,1,4,2,3] if sum =3 find the longest subarray
+array=[1,2,3,1,1,1,1,4,2,3] if sum =3 find the longest subarray and return its length ki itni length hogii
 
 Brute force: vahi bkcc sare subarrays ka sum calculate krr and then keep on checking can go from 0(n^3) -> if u keep on k loop and calculate sum again
              or just can focus on 0(n^2)
@@ -529,7 +529,7 @@ Brute force: vahi bkcc sare subarrays ka sum calculate krr and then keep on chec
             }
             return maxLen;
         }
-
+            
 Better : Hashing ka concept -> prefix sum krr skte h bhaii jse array ke 0 to sum btara ho kitna hua so if beech me koi subarray chahie ho toh there must be prefixSum-k=diff (agar diff kahi aaya h means beech me subarray exists and thus we can find the index)
          thats itt bss yehi concept h iskaa
 
