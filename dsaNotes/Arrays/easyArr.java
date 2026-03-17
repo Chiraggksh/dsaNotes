@@ -20,7 +20,7 @@ BRUTE (sorting)-> kch ni array jo dee rkhi h usko sort kro (nlogn) and then seco
 so can say after sorting toh mtlb isme bhi worst case me (agar largest ke same hoga) hm pura traverse krege hence 0(n) -> total is : 0(nlogn) + 0(n)
 
 
-BETTER (using 2 pass)-> isme ek kaam kro jse hmne phle vaaale me kia tha usi code se largest nikaal lo and then again vahi loop chlao with condition if max<arr[i] && max!=firstLargest -> then only change
+BETTER (using 2 pass)-> isme ek kaam kro jse hmne phle vaaale me kia tha usi code se largest nikaal lo and then again vahi loop chlao with condition if max<arr[i] && arr[i]!=firstLargest -> then only change
 isse terko pura traverse krke second largest element miljaega 0(2n)
 
 OPTIMISED (using 1 pass)-> vahi bcc pure loop me check kro and largest ko maanlo arr[0] and smallest for the time be -1 jse hi largest change hoga means vo number ab second largest hojayga and if vo largest se chota h toh check again kahi second largest se toh bdaa ni h naa bss -> 0(n)

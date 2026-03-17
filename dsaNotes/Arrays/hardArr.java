@@ -741,8 +741,9 @@ dry run for this: 2 se chala left check kiaa koi bda ni h so left++
                   as 5 big so count+=2 (5,6) and then again rightt++ -> count+=2 --> 5<8, 6<8 so exhaustedd
                   hence we got count full
                   
+how did we come to this approach :: dekh bhai simple btt brute se toh krdiaa solve but the thing is we wanted ki kam time me hojae so ydd aaya this comparison agar sorted arrays me hoti naa toh bht asan hoajtiii -> so simple sorted ki baat ai to merge sort lgadooo
 now how can we use this in finding pairs for this concept?
-so we can do merge sort and apply this same algorithm there:
+so we can do merge sort and apply this same algorithm there: merge sort ka pura function same rehna chahiee as tbhi hi work krr paegaa vsee wont be able to 
 
 for eg: [5,3,2,4,1]: baat ta jaega ek ek element na hojae jb tk and then count bhi krega plus merge bhi kregaa tmharaa code--- so for eg arr1 and arr2 sorted hongi means unke beech me jitne bhi pairs possible the vo mil chuke h hmee in lower merge tree thats it
 tc: 0(nlogn) whatever merge sort takes and sc:0(n) thats ittt
@@ -806,13 +807,13 @@ tu *2 vlaa logic sochra h thats good do it in your wayy test case mee but the th
 
 milgya test case first consider [2,3,4] and [1,5] agar tu merge vale function s jaega to dhyaan rkh bhaii terko sort bhi krne h elements vo kse krega? 
 2 and 1 me compare huaa to 1 chlagya temp me and right++ hgya but think ki 1 could have actually formed pairs with 4 and 3 as well lkin ni bnaa paaya hence as striver said with this logic u will miss out on a lot of things
-so how can we make it work??
+so how can we make it work?? ki agar ek se hgyaa to aage vaalo se bhi hojaegaaa we cant compare with left so we do it with rightt
 
 normal logic iss ki 2 ptr approach ko variation me dalde 
 consider=[ 6,13,21,25] and [1,2,3,4,4,5,9,11,13] abb 6 ke elements dkh ki right me kon konse element bnaskta h : 1,2 bnskta h then traverse to right from that point only kyuki aage vale elements vse bhi bnaegeee....so aage check krr
          and 0 se add krdio simple as that......
 
-         dry run: dekh bhaiii sbse phle 1 check kiaa as 1*2<6 so right++ hua and same 2 me bhi right ++ huaa and 3 prr ake rukgyaa hence count+=2
+         dry run (might wrong): dekh bhaiii sbse phle 1 check kiaa as 1*2<6 so right++ hua and same 2 me bhi right ++ huaa and 3 prr ake rukgyaa hence count+=2
          then left hua ++ and 6 changed to 13.....now 3 se check (not from 1 kyuki vo toh vse bhi pair me aegaa hi naa)....so hmne check kiaa and 3,4,4,5 tkk chla hence count+=(2 purane vala + 4 new vla)
          then 13 se agya left 21 p and then again from right 9 then again count+=puri length which is 7 so(7+6=13) then 25 and again 11 hua to +8 which is 23 sortedd maamla and jse hi hmara left ya right out of bound gya to loop ended
 
