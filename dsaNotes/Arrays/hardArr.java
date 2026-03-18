@@ -571,7 +571,7 @@ way2: shell sort ka method h gap method vo lenge hm bhaii isme kchni krna bht py
 
 /* find the missing and repeating number
 
-arr di hui h for eg: [4,3,6,2,1,1] so missing number: 5 and repeating is 1
+arr di hui h for eg: [4,3,6,2,1,1] so missing number: 5 and repeating is 1 and given that array number would be 1 to n unique
 
 extreme brute force kya hoskta h ? bhai vhi ki 1 to n tkk check kro agar number hota h to count ++ krdo ---- and if count==2 so repeating and if count 0 so missing thatsitt
 
@@ -617,10 +617,10 @@ tc:0(2n) and sc:0(n) ye hoga
 2 optimal solution:
 mathematical solution and XOR methoddd....
 
-1) sum vala tarikaa: bhai best h ye bhi usi problem ki variation hi manle kykii: dkhh sbse pehle jo arr h uske elements ka sum lele and subtract krde from n(n+1)/2 se koi negative me number aega righttt
+1) sum vala tarikaa: bhai best h ye bhi usi problem ki variation hi manle kykii: dkhh sbse pehle jo arr h uske elements ka sum lele and subtract krde with n(n+1)/2 se koi negative me number aega righttt
                      so we can say ki if we consider x as repeating and y as missing so it would be x-y= that number??
                       
-                     ab bss hme ek equation orr chahiee so aisa krleee elements ka square or lele ....so x^2-y^2= number which iss
+                     ab bss hme ek equation orr chahiee so aisa krleee elements ka square or lele (of whole array) ....so x^2-y^2= number which iss
                      x+y equation bnke aegi which will be number/x-y.....jo hme pta hi h
 
                      so we have 2 equations : x+y and x-y so we find the element value x and y so simple sum itt up and 2x aegi so divide by 2...
@@ -660,13 +660,17 @@ now 2nd optimal solution:
 
 2) XOR method: [4,3,6,2,1,1] n=6
 dkh mere bhai sare elements lee arr ke and uske elements ke xor ^ total xor from 1 to n:::: isse ek number aega jo ki hoga xor of repeating^missing right?
-in this case it will be 1^5 which will be 4 ......now what u do is find the least bit (will be different at 1 bit minimum if 2 different number ) that has changed from right...jo ki hogi hi hogii as numbers are different....as this is 100 (4) so bit is 2.....how to find? first one from right bss hrr ek bit ka and krde 1 ke sath jse hi 1 aaya means that is 1 vrna ni 0 h voo simpell
+in this case it will be 1^5 which will be 4 ......now what u do is find the least bit just 1 bit (will be different at 1 bit minimum if 2 different number ) that tells that dono number ki bit yahaa different h...jo ki hogi hi hogii as numbers are different....as this is 100 (4) so bit is 2.....how to find? first go from right bss hrr ek bit ka and krde 1 ke sath jse hi 1 aaya means that is 1 vrna ni 0 h voo simpell
+iska mtlb ye h bhaii jis bit prr answer vale me 1 aara h toh hum kehskte h naa ki usme numbers alg honge so right se bss vahi dkhnaa h thats itt
 
 ab iska logic ye h bhaiii ki agar m xor operator kr rha hu, 1^5 ka and changed bit 2 se h so this means changed bit pe ek 1 hoga and ek 0 hoga ye toh sure hi h
 so what we do hum dkhte h from all those arr elements and elements from 1 to 6 kon konse elements kis category ko belong krte h isse ye hoga ki hmare repeating and missing one will be differentiated and hm aram se number nikaal skte h ki konsa h missing and repeating h 
-jse hi hmpe 0 and 1 ki category agyi so we know ki baaki elements toh even times aegeee bss missing or repeating hi hoga jo 1 nd 3 brr aare h means odd times: so what we can do ki dono categories (0 and 1 bit) ka xor lelo and then u can check ki kon konse number h
+jse hi hmpe 0 and 1 ki category agyi (made byy ki hrr number from arr and mainarr uski 2nd bit ki kya value h) so we know ki baaki elements toh even times aegeee bss missing or repeating hi hoga jo 1 nd 3 brr aare h means odd times: so what we can do ki dono categories (0 and 1 bit) ka xor lelo and then u can check ki kon konse number h
 
 abhi hme bss number mile h ye ni pta chla ki konsa missing h and konsa repeating h so now: 1 agya jse to apni array me verify krlo ki 1 twice aara h naa so sortedd bss ye repating h or dusra missing
+
+MAIN SUMMARY: hmne arr jo di thi and 1,2,3,4,5,6 jo actual array hoti hmne uska xor kia and turns out it is repeating^missing so hmne vo bit dhundi jisse hum dono ko differentiate krrskte h ki alg alg aae taki result aa pae as we just noticed ki
+              dono ka occurence odd h so xor krege to maybe result aa pae so simply we differentiated and then found xor and verified the solution thats it
 
 code:
 
@@ -675,9 +679,10 @@ int xor=0;
 
 for(int i=0;i<n;i++){
     xor=xor^arr[i];
-    xor=xor^(i+1);
+    xor=xor^(i+1); //xor toh end me krna hi penda to abhi hi krdooow
 }
 
+//to find the bit from right hum ye krrskte h ki bhaii 1 ka left shift krta reh agar value 0 hi ari h means nhi h agar 0 ni aai means h 
 int bitNo=0;
 while(1){
    if((xor & 1<<bitNo !=0){break;}
@@ -693,12 +698,13 @@ for(int i=0 to n){
     if((arr[i]& 1<<bitNo)!=0){
         one=one^arr[i];
       
-    }else{
+    }else{//part of 0 club 
         zero=zero^arr[i];
         }
    
 }
-
+ 
+//xor hme bhaiii actual array elements ka bhi krna h naa isliee
 for(i = 1 to n){
 same logic lgaoo upar valaa
 }
