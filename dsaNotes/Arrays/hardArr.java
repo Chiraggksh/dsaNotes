@@ -864,7 +864,7 @@ class ReversePairs {
         int right=mid+1;
         int count=0;
         for(int left=low;left<=mid;left++){
-            while(right<=high && arr[left]>arr[right]*2){
+            while(right<=high && (long)arr[left] > 2L * arr[right]){
                 right++;
             }
             count+=right-(mid+1);

@@ -368,20 +368,20 @@ terko n dia jaega and an array from 1 to n-1 sizee ka means uss me ek element mi
 BRUTE : vahi ki check from 0 to n-1 if linear search krke element ni milta means vahi missing tha and return kradoo
          tc: 0(n^2) sc: 0(1)
         
-         for(int i=0;i<n;i++){
-         boolean flag=false;
-         
-         for(int j=0;j<n-1;j++){
-              if(arr[j]==i){
-              flag=true;
-              break;
-              }
-         }
-              if(flag==0){
-              return i;
-              
-              }
-              }
+         for(int i = 0; i <= n; i++){
+            boolean flag = false;
+
+            for(int j = 0; j < n; j++){
+                if(arr[j] == i){
+                    flag = true;
+                    break;
+                }
+            }
+
+            if(!flag){
+                return i;
+            }
+        }
 
 
 BETTER : hash array ka use krr skte h ki bhai dkhh -> array declare krle [n+1] size ki then iterate from 0 to n-1 and hash[arr[i]]=1;
