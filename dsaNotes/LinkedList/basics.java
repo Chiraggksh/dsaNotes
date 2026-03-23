@@ -611,3 +611,103 @@ class DoublyLinkedList {
     }
 
 }
+
+/* reversing a dll
+
+bhaii isme legit printing ni sirf hme pura reverse krke dena h
+
+singly toh easy h aati h
+public void reverse() {
+        Node prev = null;
+        Node curr = head;
+
+        while (curr != null) {
+            Node next = curr.next; // store next
+
+            curr.next = prev;      // reverse link
+
+            prev = curr;           // move prev
+            curr = next;           // move curr
+        }
+
+        head = prev;
+    }
+
+naive solution: ki stack me dalte rhoo phle traversal mee and then shuru se head se start kroww and then u can just change its val
+
+  public void reverseUsingStack() {
+        if (head == null) return;
+
+        Stack<Integer> stack = new Stack<>();
+        Node temp = head;
+
+        // Step 1: Push all data
+        while (temp != null) {
+            stack.push(temp.data);
+            temp = temp.next;
+        }
+
+        // Step 2: Replace data
+        temp = head;
+        while (temp != null) {
+            temp.data = stack.pop();
+            temp = temp.next;
+        }
+    }
+
+    its tc: 0(2n) sc-0(n) 
+
+one pass solution??:
+swapping of links similar to apnaa singly ll logicc
+
+// Reverse DLL using link swapping
+    public void reverse() {
+        Node temp = null;
+        Node curr = head;
+
+        while (curr != null) {
+            // swap prev and next
+            temp = curr.prev;
+            curr.prev = curr.next;
+            curr.next = temp;
+
+            // move to next node (which is prev now)
+            curr = curr.prev;
+        }
+
+        // update head
+        if (temp != null) {
+            head = temp.prev;   //very importanttt thingg to get the head 
+        }
+    }   
+
+
+    aisa ni h ki prev hi store kroge tbhi ans aaega u can store next as well bss head update ka logic thoda sa tricky hojata h
+    so u can just use this bhaii
+    public void reverse() {
+    Node curr = head;
+    Node newHead = null;
+
+    while (curr != null) {
+
+        // store next
+        Node nextNode = curr.next;
+
+        // swap
+        curr.next = curr.prev;
+        curr.prev = nextNode;
+
+        // update new head
+        newHead = curr;
+
+        // move forward
+        curr = nextNode;
+    }
+
+    head = newHead;
+}
+
+prev isliee liee bss ki head update easy hojataa hmaraa thatss itt 
+
+so tc: 0(n) and sc:0(1) thtatsss itt
+ */
