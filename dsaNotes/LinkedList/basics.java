@@ -15,13 +15,46 @@ what about memory space?: integer 4 bytes, but node can differ based on system 3
 
 */
 
+/* static ka mtlbb?
+static: mtlb belongs to class not to object
+static me ek shared copy hoti h unlike objects (inki own copy hoti h)
+
+3 tarike ki memory: heap (objects), stack (methods calls), metaspace (class level data): static stored in metaspace not inside objects
+
+eg:
+class Student {
+    String name;        // instance variable
+    static String college;  // static variable
+}
+
+if you create
+Student s1 = new Student();
+Student s2 = new Student();
+
+Heap:
+[s1: name]
+[s2: name]
+
+Method Area:
+college (only ONE copy)
+
+aisa kch hojata h
+
+iska usage tb aajta h ki ek brr value change krdi toh sare objects ki same vahi value rhegiii jo jo object bnege us class ke
+
+static methods can only directly access static data kyuki static methods belong to class and instance variable belongs to object-> static ko ni pta which object to use 
+
+jvm calls main without making any object hence psvm
+
+ */
+
 
 //linked list ki whole class in one go:
 
 class LinkedList {
 
     // ---------- Node Definition ----------
-    private class Node {
+    private static class Node {
         int data;
         Node next;
 
@@ -283,6 +316,22 @@ class LinkedList {
 }
     
 
+    // Convert Array to Linked List
+    public static Node arrayToLL(int arr[]) {
+        if (arr.length == 0) return null;
+
+        Node head = new Node(arr[0]); // first element
+        Node temp = head;
+
+        for (int i = 1; i < arr.length; i++) {
+            Node newNode = new Node(arr[i]);
+            temp.next = newNode;
+            temp = newNode;
+        }
+
+        return head;
+    }
+
     // ---------- Print LinkedList ----------
     public void print() {
         if (head == null) {
@@ -338,16 +387,227 @@ best approach ye h node jo diaa h udhr se traverse kro and aage ki value usme da
 // }
 
 
-class Main{
-    public static void main(String[] args) {
-        LinkedList ll=new LinkedList();
-        ll.addLast(1);
-        ll.addLast(2);
-        ll.addLast(3);
-        ll.addLast(4);
-        ll.addLast(5);
-        ll.print();
-        ll.removeByValue(4);
-        ll.print();
+// class Main{
+//     public static void main(String[] args) {
+//         LinkedList ll=new LinkedList();
+//         ll.addLast(1);
+//         ll.addLast(2);
+//         ll.addLast(3);
+//         ll.addLast(4);
+//         ll.addLast(5);
+//         ll.print();
+//         ll.removeByValue(4);
+//         ll.print();
+//     }
+// }
+
+/* doubly linked list?
+
+that can move out in both directions: jisme next ke sath sath prev bhi hotaa h
+ */
+
+class DoublyLinkedList {
+
+    static class Node {
+        int data;
+        Node prev;
+        Node next;
+
+        Node(int data) {
+            this.data = data;
+            this.prev = null;
+            this.next = null;
+        }
     }
+
+    Node head = null;
+
+    // 1. Insert at Beginning
+    public void insertAtHead(int data) {
+        Node newNode = new Node(data);
+
+        if (head != null) {
+            head.prev = newNode;
+            newNode.next = head;
+        }
+
+        head = newNode;
+    }
+
+    // 2. Insert at End
+    public void insertAtTail(int data) {
+        Node newNode = new Node(data);
+
+        if (head == null) {
+            head = newNode;
+            return;
+        }
+
+        Node temp = head;
+
+        while (temp.next != null) {
+            temp = temp.next;
+        }
+
+        temp.next = newNode;
+        newNode.prev = temp;
+    }
+
+    // 3. Insert at Position (1-based index)
+    public void insertAtPosition(int pos, int data) {
+        if (pos == 1) {
+            insertAtHead(data);
+            return;
+        }
+
+        Node newNode = new Node(data);
+        Node temp = head;
+
+        for (int i = 1; i < pos - 1 && temp != null; i++) {
+            temp = temp.next;
+        }
+
+        if (temp == null) return;
+
+        newNode.next = temp.next;
+
+        if (temp.next != null) {
+            temp.next.prev = newNode;
+        }
+
+        temp.next = newNode;
+        newNode.prev = temp;
+    }
+
+    // 4. Delete from Beginning
+    public void deleteFromHead() {
+        if (head == null) return;
+
+        if (head.next != null) {
+            head = head.next;
+            head.prev = null;
+        } else {
+            head = null;
+        }
+    }
+
+    // 5. Delete from End
+    public void deleteFromTail() {
+        if (head == null) return;
+
+        if (head.next == null) {
+            head = null;
+            return;
+        }
+
+        Node temp = head;
+
+        while (temp.next != null) {
+            temp = temp.next;
+        }
+
+        temp.prev.next = null;
+    }
+
+    // 6. Delete by Position
+    public void deleteByPosition(int pos) {
+        if (head == null) return;
+
+        if (pos == 1) {
+            deleteFromHead();
+            return;
+        }
+
+        Node temp = head;
+
+        for (int i = 1; i < pos && temp != null; i++) {
+            temp = temp.next;
+        }
+
+        if (temp == null) return;
+
+        if (temp.next != null) {
+            temp.next.prev = temp.prev;
+        }
+
+        if (temp.prev != null) {
+            temp.prev.next = temp.next;
+        }
+    }
+
+    // 7. Delete by Value
+    public void deleteByValue(int value) {
+        if (head == null) return;
+
+        Node temp = head;
+
+        while (temp != null && temp.data != value) {
+            temp = temp.next;
+        }
+
+        if (temp == null) return;
+
+        if (temp == head) {
+            deleteFromHead();
+            return;
+        }
+
+        if (temp.next != null) {
+            temp.next.prev = temp.prev;
+        }
+
+        if (temp.prev != null) {
+            temp.prev.next = temp.next;
+        }
+    }
+
+    // 8. Display Forward
+    public void displayForward() {
+        Node temp = head;
+
+        while (temp != null) {
+            System.out.print(temp.data + " ⇄ ");
+            temp = temp.next;
+        }
+
+        System.out.println("NULL");
+    }
+
+    // 9. Display Backward
+    public void displayBackward() {
+        if (head == null) return;
+
+        Node temp = head;
+
+        while (temp.next != null) {
+            temp = temp.next;
+        }
+
+        while (temp != null) {
+            System.out.print(temp.data + " ⇄ ");
+            temp = temp.prev;
+        }
+
+        System.out.println("NULL");
+    }
+
+     // Convert Array to Doubly Linked List
+    public static Node arrayToDLL(int arr[]) {
+        if (arr.length == 0) return null;
+
+        Node head = new Node(arr[0]);
+        Node temp = head;
+
+        for (int i = 1; i < arr.length; i++) {
+            Node newNode = new Node(arr[i]);
+
+            temp.next = newNode;
+            newNode.prev = temp;
+
+            temp = newNode;
+        }
+
+        return head;
+    }
+
 }
