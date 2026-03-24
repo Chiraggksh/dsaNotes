@@ -768,5 +768,8 @@ public class AddTwoNumbers {
     }}
 
 /* odd - even linked list
+list derkhi h 1,3,4,2,5,6 isme se odd numbers ke nodes ko ek sath rkhna h pehle 1,4,5,3,2,6 aisaa aana chahiee
 
+naive solution: link change krne ki jagahh sirf data change krdoo ki phle head se nextnext p traverse kroo and array me store krloww and vse hi apna even traverse kroww and array me store krdow
+                after u have stored in array just head se traverse kroww and krte jao storeee and data change
  */
