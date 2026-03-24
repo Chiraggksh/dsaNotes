@@ -738,7 +738,7 @@ class ListNode {
     }
 }
 
-public class AddTwoNumbers {
+class AddtwoNumbers {
 
     public static ListNode addTwoNumbers(ListNode l1, ListNode l2) {
         ListNode dummy = new ListNode(0); // dummy node
