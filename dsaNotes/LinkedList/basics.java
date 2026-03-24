@@ -95,7 +95,7 @@ class LinkedList {
 
         if (head == null) {        // empty list
             head = tail = newNode;
-        } else {
+        } else {  //either use tail or u can traverse by temp by doing while temp.next!=null and aage bdhta jaegaa
             tail.next = newNode;
             tail = newNode;
         }
@@ -224,7 +224,7 @@ class LinkedList {
             head = tail = null;
         } else {
             Node temp = head;
-            while (temp.next != tail) {
+            while (temp.next != tail) { //or temp.next.next!=null
                 temp = temp.next;
             }
             temp.next = null;
