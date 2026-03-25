@@ -362,3 +362,36 @@ public ListNode reverseList(ListNode head) {
         
     }
 }
+
+/* check if linked list is palindrome or nott?
+extreme naive solution??
+
+yehi bhaii ki ll di gyi h terko right so simple extra space usee krr and apne stack me daalta rehh and thenn again traverse and compare 
+
+public boolean isPalindrome(ListNode head) {
+        Stack<Integer> stack = new Stack<>();
+        ListNode temp = head;
+
+        // Step 1: Push all values
+        while (temp != null) {
+            stack.push(temp.val);
+            temp = temp.next;
+        }
+
+        // Step 2: Compare while popping
+        temp = head;
+        while (temp != null) {
+            if (temp.val != stack.pop()) {
+                return false;
+            }
+            temp = temp.next;
+        }
+
+        return true;
+    }
+
+tc:0(2n) and sc:0(n)
+
+so optimal way of not using sc:
+so do some link changess 
+ */
