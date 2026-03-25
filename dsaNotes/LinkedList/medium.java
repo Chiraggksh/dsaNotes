@@ -393,5 +393,52 @@ public boolean isPalindrome(ListNode head) {
 tc:0(2n) and sc:0(n)
 
 so optimal way of not using sc:
-so do some link changess 
+so do some link changess okay dekhhh merpe linkedlist h toh merko check krna h ki palindrome h yaa ni toh mid se checkk krna h ki first half and second half equal h yaa ni and yee dkh ki second half me mjhe reverse krne pdenge links but how to reach midd??
+so we can find by hare and tortoise methoddd(slow and fast pointers)
+
+
  */
+
+class Palindrome {
+
+    public ListNode reverseList(ListNode head) {
+        if(head==null || head.next==null){return head;}
+
+        ListNode newHead=reverseList(head.next);
+        ListNode front=head.next;
+        front.next=head;
+        head.next=null;
+
+        return newHead;
+        
+    }
+
+    public ListNode findMid( ListNode head){
+        ListNode slow=head;
+        ListNode fast=head;
+
+        while(fast.next!=null && fast.next.next!=null){
+            slow=slow.next;
+            fast=fast.next.next;
+        }
+
+        return slow;
+    }
+
+    public boolean isPalindrome(ListNode head) {
+        ListNode mid=findMid(head);
+        ListNode newHead=reverseList(mid.next);
+
+        ListNode first=head;
+        ListNode second=newHead;
+
+        while(second!=null){
+            if(first.val!=second.val){return false;}
+            first=first.next;
+            second=second.next;
+        }
+        reverseList(mid.next);
+        return true;
+        
+    }
+}
