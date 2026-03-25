@@ -216,3 +216,149 @@ public Node sortList(Node head) {
     tc: nearly 0(n) after this these are just linked changes and sc:0(1) thatss itt 
 */
 
+/* remove nth node from end of linked list
+
+bhaii sbse basic brute way kyaa hoskta h ki bcc linked list lo and uski length nikaal lo -> and then n-k krdoo and firr normal remove that position vala code krr skte h hum thatss itt simplee 
+
+class Solution {
+
+    public int size(ListNode head){
+        ListNode temp=head;
+        int sz=0;
+        while(temp!=null){
+            temp=temp.next;
+            sz++;
+        }
+        return sz;
+    }
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+        int sz=size(head);
+        if(sz==n){
+            return head.next;
+        }
+        
+        
+
+        int idx=sz-n+1;
+
+        ListNode temp=head;
+        int count=1;
+        while(temp!=null && count<idx-1){
+            count++;
+            temp=temp.next;
+        }
+
+        temp.next=temp.next.next;
+        return head;
+        
+
+
+        
+    }
+}
+
+ye hoga brute way iski tc: 0(2n len+len-n vse majorr toh) and sc:0(1) 
+
+optimal : 0(n) to 0(1)??
+bhaii genwinnn caseee kisne bola ki puri length nikaalne ki zrurtt h simple si baat h ek fast pointer lele and phle hi aage bdhade jitne steps kaatne h and then bdhane k baad slow start krr at head and apna fast and slow 1-1 step se bdhegee the moment u reach fast.next!=null
+tu rukk jaegaa and check kregaa and isse ye hoga ki slow ke next vala vahi element hoga jisko delete krna h hence jldi miljaegaa element
+
+so tc:0(n)
+*/
+
+class RemoventhNode {
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+        ListNode fast=head;
+        int count=n;
+
+        while(count>0){
+            fast=fast.next;
+            count--;
+        }
+
+        if(fast==null){return head.next;} //ye hogiii edge case ki head hi delete krne ko bole
+        ListNode slow=head;
+        
+        while(fast.next!=null){
+            fast=fast.next;
+            slow=slow.next;
+        }
+
+        slow.next=slow.next.next;
+        return head;
+
+        
+
+
+    }
+}
+
+/* Reversing a linked list (iterative and recursive)
+ 
+how can we?
+naive mee vahi ki data change krloww traverse krkee stack mee add and apnaa again traverse and change the data thats itt
+
+public ListNode reverseList(ListNode head) {
+        if (head == null) return null;
+
+        Stack<Integer> stack = new Stack<>();
+        ListNode temp = head;
+
+        // Step 1: Push all values
+        while (temp != null) {
+            stack.push(temp.val);
+            temp = temp.next;
+        }
+
+        // Step 2: Pop and overwrite
+        temp = head;
+        while (temp != null) {
+            temp.val = stack.pop();
+            temp = temp.next;
+        }
+
+        return head;
+    }
+
+    tc:0(2n) sc:0(n)
+
+    so optimising space complexity: so play around with linksss 
+
+    ek toh iterative way yee h ki usee this approach 3 pointer approach
+
+     public ListNode reverseList(ListNode head) {
+        ListNode curr=head;
+        ListNode post;
+        ListNode prev=null;
+
+        while(curr!=null){
+            post=curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr=post;
+        }
+        head=prev;
+        
+        return head;
+    }
+
+    tc: n and sc: 1
+
+    yee tohhh thaa mere bhaii iterative wayy can u also find a recursive way? letss tryyy
+
+    so tc:0(n) and sc:0(n) for recursive stack space thats itt
+ */
+
+    class Recursivereversing {
+    public ListNode reverseList(ListNode head) {
+        if(head==null || head.next==null){return head;}
+
+        ListNode newHead=reverseList(head.next);
+        ListNode front=head.next;
+        front.next=head;
+        head.next=null;
+
+        return newHead;
+        
+    }
+}
