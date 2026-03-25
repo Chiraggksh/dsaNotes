@@ -396,6 +396,10 @@ so optimal way of not using sc:
 so do some link changess okay dekhhh merpe linkedlist h toh merko check krna h ki palindrome h yaa ni toh mid se checkk krna h ki first half and second half equal h yaa ni and yee dkh ki second half me mjhe reverse krne pdenge links but how to reach midd??
 so we can find by hare and tortoise methoddd(slow and fast pointers)
 
+tc:0(n/2) for mid + 0(n/2) + 0(n/2) + 0(n/2);
+so overall 0(2n)
+
+sc; 0(1)
 
  */
 
