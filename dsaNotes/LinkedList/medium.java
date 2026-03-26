@@ -349,7 +349,7 @@ public ListNode reverseList(ListNode head) {
     so tc:0(n) and sc:0(n) for recursive stack space thats itt
  */
 
-    class Recursivereversing {
+   class Recursivereversing {
     public ListNode reverseList(ListNode head) {
         if(head==null || head.next==null){return head;}
 
@@ -441,7 +441,7 @@ class Palindrome {
             first=first.next;
             second=second.next;
         }
-        reverseList(mid.next);
+        reverseList(newHead);
         return true;
         
     }
