@@ -446,3 +446,15 @@ class Palindrome {
         
     }
 }
+
+
+/* adding 1 to linked list
+terko ll di hui h ....you just need to add +1 to it do the changes and return head of the new linked list 
+
+bhaii dekhh saaf seedhi baat h : tuu yaa toh easy q array vala logic lgalee addition mee yaa fir striver vala krleee same hi h
+phle reverse kroww and carry 1 rkho: and add krte jao if 9 ni h toh usi time return krdo varnaa aage bdhte jao and add krte jaoo
+if null hone ke baad b carry bachjata h toh reverse and then add node at first and return thats itt
+
+so dono me hi tc:0(3n) and sc:0(1)
+
+ */
