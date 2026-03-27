@@ -458,3 +458,107 @@ if null hone ke baad b carry bachjata h toh reverse and then add node at first a
 so dono me hi tc:0(3n) and sc:0(1)
 
  */
+
+class AddOne {
+
+    // Reverse linked list
+    public ListNode reverse(ListNode head) {
+        ListNode prev = null;
+        ListNode curr = head;
+
+        while (curr != null) {
+            ListNode nextTemp = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = nextTemp;
+        }
+        return prev;
+    }
+
+    // Add one to number
+    public ListNode addOne(ListNode head) {
+        head = reverse(head);
+        
+        ListNode temp=head;
+        while(temp!=null){
+            if(temp.val!=9){
+                temp.val++;
+                return reverse(head);
+                
+            }else{
+                temp.val=0;
+                temp=temp.next;
+            }
+        }
+        
+        if(temp==null){
+            head= reverse(head);
+            ListNode n=new ListNode(1);
+            n.next=head;
+            head=n;            
+        }
+        
+        return head;
+    }
+}
+
+//either this logic or ek orr dkhaa hmneee 
+/*
+
+public ListNode addOne(ListNode head) {
+        // Step 1: Reverse
+        head = reverse(head);
+
+        ListNode curr = head;
+        int carry = 1;
+
+        // Step 2: Add 1
+        while (curr != null) {
+            int sum = curr.val + carry;
+            curr.val = sum % 10;
+            carry = sum / 10;
+
+            if (carry == 0) break;
+
+            if (curr.next == null && carry != 0) {
+                curr.next = new ListNode(carry);
+                carry = 0;
+                break;
+            }
+
+            curr = curr.next;
+        }
+
+        // Step 3: Reverse back
+        return reverse(head);
+    }
+
+ye logic bhhiii lgg sktaa h but optimal ni h yee what if reversing ni usee ho how will u use recursion in this?
+ recursion se iski tc:0(n) and sc:0(n)
+ thats it recursive ka ye fydaa h no tampering of data and things are done fast bs ye h space zyada leta h baaki iterative me iska ulta h
+ 
+ */
+
+class RecursiveAddOne {
+
+    public int helper(ListNode head){
+        if(head==null){
+            return 1;
+        }
+        int n=helper(head.next);
+        int sum=head.val+n;
+        head.val=sum%10;
+        return sum/10;
+    }
+
+    // Add one to number
+    public ListNode addOne(ListNode head) {
+        int carry=helper(head);
+        if(carry==1){
+            ListNode n=new ListNode(1);
+            n.next=head;
+            head=n;
+        }
+        return head;
+    }
+}
