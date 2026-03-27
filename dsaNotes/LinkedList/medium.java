@@ -798,5 +798,68 @@ public boolean hasCycle(ListNode head) {
 
  */
 
+/* finding length of the loop
+bhaiii vahi same approaches hongii phle hashing krr and then tortoise hare method se krke dkhh
+
+if hashing ki baat kre hum to bhaiii  jo logic tu schra h ki map.value hum if 1 h to count++ krdeege and 2 hogi to break krdege isse tu bhtt zyada nodes me ghumta end up hojaegaaa
+so better yee krr ki timer lgaalee and timer 1 and 2 nd 3 and store in map
+and jse hi map me aajae toh tuu minus krke deskta h new timer - old timer thats itt length nikalke aajaegii
+
+tc:0(n * 2*n depending on which map u using)
+nd sc:0(n) hogi 
+
+public int lengthOfLoop(ListNode head) {
+        HashMap<ListNode, Integer> map = new HashMap<>();
+
+        ListNode temp = head;
+        int timer = 0;
+
+        while (temp != null) {
+            // If node already visited → cycle found
+            if (map.containsKey(temp)) {
+                return timer - map.get(temp);
+            }
+
+            map.put(temp, timer);
+            timer++;
+            temp = temp.next;
+        }
+
+        return 0; // no cycle
+    }
+
+to reduce space comp we use optimised approach
+vahi bhaii detect toh krdengee hum iss method seee if loop hoga so how to check length ?
+saaf seedhi btt h bhaii mere aram se jse hi equal hojaege means agar m koi bhi pointer run krugaa noww: orr jb tk slow k brabr ni hojata utna counter ++ krte jao end me length nikal aeggiii
+
+ public int lengthOfLoop(ListNode head) {
+        ListNode slow = head;
+        ListNode fast = head;
+
+        // Step 1: Detect cycle
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if (slow == fast) {
+                // Step 2: Count cycle length
+                int count = 1;
+                ListNode temp = slow.next;
+
+                while (temp != slow) {
+                    count++;
+                    temp = temp.next;
+                }
+
+                return count;
+            }
+        }
+
+        return 0; // No cycle
+    }
+
+so tc: 0(n + k) no of nodes in loop kehskte h humm
+ */
+
 /*
  */
