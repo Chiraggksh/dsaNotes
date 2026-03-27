@@ -861,5 +861,65 @@ saaf seedhi btt h bhaii mere aram se jse hi equal hojaege means agar m koi bhi p
 so tc: 0(n + k) no of nodes in loop kehskte h humm
  */
 
-/*
+/* deleting middle node of ll
+so bhaii bestt ye h ki middle se pehlee node tk phochoo uske baad dkhoo jo krna h 
+
+naive brute: find length and then reach n/2 and likee u can do thia 
+
+public ListNode deleteMiddle(ListNode head) {
+        // Edge case: only one node
+        if (head == null || head.next == null) {
+            return null;
+        }
+
+        // Step 1: Find length
+        int len = 0;
+        ListNode temp = head;
+
+        while (temp != null) {
+            len++;
+            temp = temp.next;
+        }
+
+        // Step 2: Find (mid - 1)
+        int mid = len / 2;
+        temp = head;
+
+        for (int i = 0; i < mid - 1; i++) {
+            temp = temp.next;
+        }
+
+        // Step 3: Delete middle node
+        temp.next = temp.next.next;
+
+        return head;
+    }
+
+so tc: 0(n+n/2) so this is 2 pass solution
+
+now 1 passs sol:
+public ListNode deleteMiddle(ListNode head) {
+        // Edge case
+        if (head == null || head.next == null) {
+            return null;
+        }
+
+        ListNode slow = head;
+        ListNode fast = head;
+        ListNode prev = null; //or u can skip a step and do fast.next.next before loop taki slow ek step piche ho
+
+        // Find middle
+        while (fast != null && fast.next != null) {
+            prev = slow;
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+
+        // Delete middle
+        prev.next = slow.next;
+
+        return head;
+    }
+
+    tc: 0(n/2) and sc:0(1)
  */
