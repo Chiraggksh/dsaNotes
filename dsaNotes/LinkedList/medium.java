@@ -562,3 +562,141 @@ class RecursiveAddOne {
         return head;
     }
 }
+
+/* find the intersection point of y in linked list 
+
+ki 2 linked list h tjhe btana h are they colliding and whats their first intersection node vo return krdo vrna null return krdo
+
+dekh basic way kya hoga 2 ll h na: ek ko hashmap me store krlo (not values but whole nodes) firr apna dusra traverse kroww and check kroww ki jse hi equal aajata h then return simplee
+0(n1*map jitna time lera h) + 0(n2*map jitna lera h timee) so overall n1+n2  andd sc:0(n1) depending on which ll u storing
+
+public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        HashSet<ListNode> set = new HashSet<>();
+
+        // Step 1: store nodes of list A
+        ListNode temp = headA;
+        while (temp != null) {
+            set.add(temp);
+            temp = temp.next;
+        }
+
+        // Step 2: check nodes of list B
+        temp = headB;
+        while (temp != null) {
+            if (set.contains(temp)) {
+                return temp; // intersection found
+            }
+            temp = temp.next;
+        }
+
+        return null; // no intersection
+    }
+
+optimise to reduce sc?
+
+aisaa krloww na ki 2 list h bhaiii hme same level se start krna h tohh size nikaal lo and usko utna + krdoww jitna vo difference h max ko
+then start and jb aajaegeee same then return kra skte ho 
+
+0(n1+n2) for length d=0(n2-n1) and then 0(n1) so overal 0(n1+2n2) and sc:0(1)
+
+class Solution {
+
+    // Function to calculate length
+    public int getLength(ListNode head) {
+        int len = 0;
+        while (head != null) {
+            len++;
+            head = head.next;
+        }
+        return len;
+    }
+
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+
+        int lenA = getLength(headA);
+        int lenB = getLength(headB);
+
+        ListNode a = headA;
+        ListNode b = headB;
+
+        // Step 1: move pointer of longer list
+        if (lenA > lenB) {
+            int diff = lenA - lenB;
+            while (diff-- > 0) {
+                a = a.next;
+            }
+        } else {
+            int diff = lenB - lenA;
+            while (diff-- > 0) {
+                b = b.next;
+            }
+        }
+
+        // Step 2: move both together
+        while (a != null && b != null) {
+            if (a == b) {
+                return a; // intersection
+            }
+            a = a.next;
+            b = b.next;
+        }
+
+        return null; // no intersection
+    }
+}
+
+orr ek self approach: just reverse the lists and start from end if ni huii same then return null and jb tk same h tb tk traverse krega and prev null rhega aisaa kchh
+
+optimal approach?
+
+dekhh temp 1 and temp 2 start krr and jse hi temp null phochne vala hota h toh take it to other opposite head and ese hi temp 2 ko krrta rehh and jse hi same level p ajaegee ese and keep on doing this 
+and if same length toh collide krr jaegee simplee so iski tc: 
+
+
+
+proof of this collision??
+bhaii dekh saaf seedhi btt h t1 and t2 me diff soch jse 2 ka ho and t1 aage ho toh jse hi t1 null p phochega meeans hmara t2 2 steps piche h right
+so m t1 ko dusre head p bhjdeta hu taaki jb tk t2 null tk aara h vo coverup krlee and apnaa dono same level p aajae so jb tk t2 null p aega hmara t1 extra step cover kr chukaa hogaa dusri list kaa thats the main approach
+
+tc: 0(n1+n2) so m kehskta hu temp hmaraa dono list traverse krega so sorted and sc:0(1)
+ */
+
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode(int x) {
+ *         val = x;
+ *         next = null;
+ *     }
+ * }
+ */
+class Intersection {
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        ListNode t1=headA;
+        ListNode t2=headB;
+
+        while(t1!=t2){
+            if(t1.next==null && t2.next==null){
+                return null;
+            }
+            else if(t1.next==null){
+                t1=headB;
+                t2=t2.next;
+
+            }
+            else if(t2.next==null){
+                t2=headA;
+                t1=t1.next; //ye isliee 
+            }
+            else{
+            t1=t1.next;
+            t2=t2.next;}
+        }
+
+        return t1;
+        
+    }
+}
+
