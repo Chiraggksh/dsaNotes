@@ -259,7 +259,7 @@ class Solution {
 
 ye hoga brute way iski tc: 0(2n len+len-n vse majorr toh) and sc:0(1) 
 
-optimal : 0(n) to 0(1)??
+optimal : 0(2n) to 0(n)??
 bhaii genwinnn caseee kisne bola ki puri length nikaalne ki zrurtt h simple si baat h ek fast pointer lele and phle hi aage bdhade jitne steps kaatne h and then bdhane k baad slow start krr at head and apna fast and slow 1-1 step se bdhegee the moment u reach fast.next!=null
 tu rukk jaegaa and check kregaa and isse ye hoga ki slow ke next vala vahi element hoga jisko delete krna h hence jldi miljaegaa element
 
@@ -688,7 +688,7 @@ class Intersection {
             }
             else if(t2.next==null){
                 t2=headA;
-                t1=t1.next; //ye isliee 
+                t1=t1.next; //ye isliee ki else condition mee merko specifically btanaa pdegaa ki kya krr rha hu mein
             }
             else{
             t1=t1.next;
