@@ -700,3 +700,51 @@ class Intersection {
     }
 }
 
+/* middle of the linked list
+ki middle btana h ll kaaa if odd h jse 5 toh dedo 3 and if even h jse 6 toh second mid dedoo
+
+naive solution: length nikaalke n/2+1 yee krr skte h hummm 
+
+ public ListNode middleNode(ListNode head) {
+        // Step 1: Find length
+        int len = 0;
+        ListNode temp = head;
+
+        while (temp != null) {
+            len++;
+            temp = temp.next;
+        }
+
+        // Step 2: Move to middle
+        int mid = (len / 2)+1;
+        temp = head;
+
+        for (int i = 0; i < mid; i++) {
+            temp = temp.next;
+        }
+
+        return temp;
+    }
+
+    isse tc: 0(n+n/2) and sc:0(1)
+
+
+    or tortoise and hare method:
+
+    public ListNode middleNode(ListNode head) {
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while (fast != null && fast.next != null) {
+            slow = slow.next;        // move 1 step
+            fast = fast.next.next;   // move 2 steps
+        }
+
+        return slow;
+    }
+
+    o(n/2) tc hogii bhaii iski and sc:0(1) thats itt
+ */
+
+/*
+ */
