@@ -746,5 +746,57 @@ naive solution: length nikaalke n/2+1 yee krr skte h hummm
     o(n/2) tc hogii bhaii iski and sc:0(1) thats itt
  */
 
+/* detecting loop or cycle in ll
+
+dekhh loop kse krr skte h ki bhaii agar m bss yee dkhluu ki haa ye node visited h ek brrr to pta lgjaegaaa kii ye to loop bngyaa so what we will do is hashmap me store krloww and then keep on checking thats it
+o(n) tc and sc:0(n) lgegi in worst case 
+
+ public boolean hasCycle(ListNode head) {
+        HashSet<ListNode> set = new HashSet<>();
+
+        ListNode temp = head;
+
+        while (temp != null) {
+            // If already visited → cycle
+            if (set.contains(temp)) {
+                return true;
+            }
+
+            set.add(temp);
+            temp = temp.next;
+        }
+
+        return false; // no cycle
+    }
+how to optimse to 0(1) sc?
+so again use tortoise and hare method
+
+public boolean hasCycle(ListNode head) {
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while (fast != null && fast.next != null) {
+            slow = slow.next;         // 1 step
+            fast = fast.next.next;    // 2 steps
+
+            if (slow == fast) {
+                return true; // cycle detected
+            }
+        }
+
+        return false; // no cycle
+    }
+
+    tc: 0(n) chlegaa worst casee meee and sc:0(1) thats itt
+
+
+    intuition?
+    ki bhaii middle wale me to smjhgya ki sloww half hi rastaa pura krr paaya hogaa but ismee ksee so what u do is 
+    dekhhh jse hi loop start horii h naa vahaa dkh distance between fast and slow it would be d (not bw slow and fast distance im talking about fast and slow)
+    toh basically kyaa horha h fast slow ki trf +2 distance se bdh rha h and slow fast se +1 distance se door hora h so net reduction in distance happening is +1 so we can say ki abhi agar distance 5 bcha h kbhi naa jake to 4 hoga then 3,2,1,0 and they will meet eventually
+    so this was the whole intuition
+
+ */
+
 /*
  */
