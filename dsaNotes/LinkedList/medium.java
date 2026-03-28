@@ -923,3 +923,93 @@ public ListNode deleteMiddle(ListNode head) {
 
     tc: 0(n/2) and sc:0(1)
  */
+
+/* sorting a linked list 
+
+3,4,2,1,5 h isko 1,2,3,4,5 mw convert krke head dena h 
+
+yrr saaf seedhi btt h mjhe toh bss yehi change krna h naa data replacement kse krr skte h simple ll se array me daldo elements and then uspe sorting algo lgao and then data replace krdo simple 
+
+public ListNode sortList(ListNode head) {
+        // Step 1: Store values in ArrayList
+        ArrayList<Integer> list = new ArrayList<>();
+        ListNode temp = head;
+
+        while (temp != null) {
+            list.add(temp.val);
+            temp = temp.next;
+        }
+
+        // Step 2: Sort the list
+        Collections.sort(list);
+
+        // Step 3: Put values back into linked list
+        temp = head;
+        int i = 0;
+
+        while (temp != null) {
+            temp.val = list.get(i++);
+            temp = temp.next;
+        }
+
+        return head;
+    } simple thiss : tc: 0(n+nlogn+n) sc:0(n)
+
+
+so interviewer wants ki tu extra space naa lera ho so what u will do?
+lets try linking thing and we can use by merge sort as recursion lgaa tha
+
+so tc: 0(log n to hga hi hoga as recursion tree and then n + n/2 for merge and mid) so logn * (n+n/2) would be our tc 
+sc:0(1) thatss itt 
+ */
+
+class SortList {
+
+    public ListNode findMid(ListNode head){
+        if(head==null || head.next==null){
+            return head;
+        }
+        ListNode slow=head;
+        ListNode fast=head.next; //ye bhi ek good approach h taki odd vala toh normal hi kaam kre and even vle me hmara midd left one m1 niklraa ho good approach
+
+        while(fast!=null && fast.next!=null){
+            slow=slow.next;
+            fast=fast.next.next;
+        }
+
+        return slow;
+    }
+
+    public ListNode sortList(ListNode head) {
+        if(head==null || head.next==null){return head;}
+        ListNode mid= findMid(head);
+        ListNode curr=mid.next; //ye na pehle store krle and phle hi null krde kyuki agar recursive call chlane ke baad null krega to fyda kya hua infinite looping me to fsjaegaa naa hence keep in mind about this 
+        mid.next=null;
+        ListNode left=sortList(head);
+        ListNode right= sortList(curr);
+        
+
+        return merge(left,right);    
+    }
+
+    public ListNode merge(ListNode left, ListNode right){
+        ListNode dummy=new ListNode(0);
+        ListNode temp=dummy;
+
+        while(left!=null && right!=null){
+            if(left.val<=right.val){
+                temp.next=left;
+                left=left.next;
+
+            }else{
+                temp.next=right;
+                right=right.next;
+            }
+
+            temp=temp.next;
+        }
+
+        temp.next=(left!=null)? left:right;
+        return dummy.next;
+    }
+}
