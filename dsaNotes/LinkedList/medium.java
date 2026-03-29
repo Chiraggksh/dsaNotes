@@ -105,7 +105,7 @@ now here comes optimal solution: ki extra space naa lgrii ho how can we? so we c
 
 2 ptr leskte h even and odd and vo dono apni apni linking krege and at the end hum odd ko evenhead (jo memoise hoga) usse connect krr skte h and while loop ki condition as even is always on front of odd so we will have checks for even onlyy thats it 
 
-tc:-0(n) vse to n/2*2 and apna sc:0(1)
+tc:-0(n) as odd visits n/2 and even visits n/2 distance vse to n/2*2 and apna sc:0(1)
  */
 
 class OddEven {
@@ -349,7 +349,7 @@ public ListNode reverseList(ListNode head) {
     so tc:0(n) and sc:0(n) for recursive stack space thats itt
  */
 
-   class Recursivereversing {
+class Recursivereversing {
     public ListNode reverseList(ListNode head) {
         if(head==null || head.next==null){return head;}
 
@@ -421,7 +421,7 @@ class Palindrome {
         ListNode slow=head;
         ListNode fast=head;
 
-        while(fast.next!=null && fast.next.next!=null){
+        while(fast.next!=null && fast.next.next!=null){ //ya fir same logic rkho phle jaisa and fast=head.next se initialise krlo upto youu
             slow=slow.next;
             fast=fast.next.next;
         }
@@ -646,6 +646,7 @@ class Solution {
 }
 
 orr ek self approach: just reverse the lists and start from end if ni huii same then return null and jb tk same h tb tk traverse krega and prev null rhega aisaa kchh
+broooooo this will faill good learning today : next ek hi ko pointt krr skta h phle question me next ek ko hi point krr rha tha but now jse hi tune reverse krdiaa ab next 2 ko point krra h are bhomsdi tune pura structure hi change krdiaa hence it is not that worth it
 
 optimal approach?
 
@@ -1013,3 +1014,4 @@ class SortList {
         return dummy.next;
     }
 }
+

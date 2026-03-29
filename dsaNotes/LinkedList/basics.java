@@ -667,7 +667,7 @@ swapping of links similar to apnaa singly ll logicc
 
         while (curr != null) {
             // swap prev and next
-            temp = curr.prev;
+            temp = curr.prev; //kyuki swap me b ek ko to store krna h hi toh simple prev ko hi store krdo dono kaam hoajegee simplee
             curr.prev = curr.next;
             curr.next = temp;
 
