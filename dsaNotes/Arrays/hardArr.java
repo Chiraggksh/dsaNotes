@@ -156,7 +156,7 @@ class MooresOptimised {
 
 //3 sum
 /*
-bhai array di gyi hui h = [-1,0,1,2,-1,-4] inme se unique triplets nikaalke do such that sum is 0 and i!=j!=k aisa hona chahiee wokyy?
+bhai array di gyi hui h = [-1,0,1,2,-1,-4] inme se all unique triplets nikaalke do such that sum is 0 and i!=j!=k aisa hona chahiee wokyy and ye bhi dhyaan rkhna ki number repeat naa horha ho jse 1,-1,0 ho toh 0,1,-1 na hojaee aisa kchh so indexes and numbers ka dhyaan rkhna h?
 
 Brute force: triplets nikaal le all possible and then vo return krde jiska sum 0 aarha ho
 question iss how to get the triplets? thought process ---> [a,b,c,d] then form all the pairs first with a,b,c -> a,b,d -> a,c,d ye 3 bnege ese ek ek element p jake triplets bna
