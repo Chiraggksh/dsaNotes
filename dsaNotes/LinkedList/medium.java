@@ -1090,3 +1090,6 @@ so hum dono ptr chlate h and jse hi vo milege vahi hmara starting point hogaa si
 tc:  o(n+ length of loop kehskte h somewhere around this )
 
  */
+
+/* 
+ */
