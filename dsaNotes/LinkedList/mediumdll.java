@@ -107,6 +107,34 @@ tc:0(2n for going to tail and then 2 ptr) and sc:0(1)
     }
 this should be my ans
 
+ */
+
+/* Remove duplicates from a sorted DLL
+ simple duplicates htane h so sorted 
+
+ ye code lgado and dikhne me lgra hoga 2 loop h toh n^2 but basically it is 0(n) and sc:0(1)
 
 
+ public static Node removeDuplicates(Node head) {
+        if (head == null) return head;
+
+        Node curr = head;
+
+        while (curr != null && curr.next!=null) {
+
+            ListNode post=curr.next;
+
+            // inner loop to remove all duplicates of curr
+            while (post != null && curr.data == post.data) {
+                post=post.next;
+            }
+            curr.next=post;
+            if(post!=null){post.prev=curr;}
+
+
+            curr = curr.next;
+        }
+
+        return head;
+    }
  */
