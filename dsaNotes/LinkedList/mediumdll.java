@@ -39,5 +39,74 @@ public static Node deleteAllOccurrences(Node head, int key) {
  */
 
 /* Find pairs with given sum in dll
+terko sorted dll di gyi h with head ur work is to find pairs with sum
+
+vahi 2 sum ki trhh h bhaii yeee so simplee bss ek cheez dhyaan rkhnaa ki jse hi sum>k hone lge tbhi hi break krdo kyuki aage kbhi ni paegaaa 
+
+ public static List<List<Integer>> findPairs(Node head, int target) {
+        List<List<Integer>> result = new ArrayList<>();
+
+        Node curr = head;
+
+        while (curr != null) {
+            Node temp = curr.next;
+
+            while (temp != null && curr.data+temp.data<=target) { //optimisation edge case 
+                if (curr.data + temp.data == target) {
+                    List<Integer> pair = new ArrayList<>();
+                    pair.add(curr.data);
+                    pair.add(temp.data);
+                    result.add(pair);
+                }
+                temp = temp.next;
+            }
+
+            curr = curr.next;
+        }
+
+        return result;
+    }
+        tc:0(n^2) and sc:0(1)
+for optimisation? :
+tc:0(2n for going to tail and then 2 ptr) and sc:0(1)
+
+
+    public static List<List<Integer>> findPairs(Node head, int target) {
+        List<List<Integer>> result = new ArrayList<>();
+
+        if (head == null) return result;
+
+        // Step 1: Find tail
+        Node tail = head;
+        while (tail.next != null) {
+            tail = tail.next;
+        }
+
+        Node left = head;
+        Node right = tail;
+
+        // Step 2: Two pointer approach
+        while (left != right && right.next != left) { //2nd check is optional striver used while left.val<right.val
+
+            int sum = left.data + right.data;
+
+            if (sum == target) {
+                result.add(Arrays.asList(left.data, right.data));
+                left = left.next;
+                right = right.prev;
+            } 
+            else if (sum < target) {
+                left = left.next;
+            } 
+            else {
+                right = right.prev;
+            }
+        }
+
+        return result;
+    }
+this should be my ans
+
+
 
  */
