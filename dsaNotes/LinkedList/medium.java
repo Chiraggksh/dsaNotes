@@ -1092,5 +1092,72 @@ tc:  o(n+ length of loop kehskte h somewhere around this )
 
  */
 
-/* 
+/* merge 2 sorted linked list
+
+extreme naive solution kya hoskta h?
+vahi ki sbhi elements array me store krow and then sort and then data replacement kinda 
+
+public static ListNode mergeTwoLists(ListNode l1, ListNode l2) {
+        ArrayList<Integer> list = new ArrayList<>();
+
+        // Step 1: store elements of l1
+        while (l1 != null) {
+            list.add(l1.val);
+            l1 = l1.next;
+        }
+
+        // Step 2: store elements of l2
+        while (l2 != null) {
+            list.add(l2.val);
+            l2 = l2.next;
+        }
+
+        // Step 3: sort the list
+        Collections.sort(list);
+
+        // Step 4: create new sorted linked list
+        ListNode dummy = new ListNode(-1);
+        ListNode temp = dummy;
+
+        for (int num : list) {
+            temp.next = new ListNode(num);
+            temp = temp.next;
+        }
+
+        return dummy.next;
+    }
+    0(n1+n2+n1+n2+ NlogN for sorting) and sc:0(N+N for array and list ) N=n1+n2
+
+    but optimal way me na extra space lgega and naa tc lgegii bhaii good approach just do linking
+    0(n1+n2) and sc:0(1) thats itt 
+
+
+    public static ListNode mergeTwoLists(ListNode l1, ListNode l2) {
+        // Dummy node to simplify handling
+        ListNode dummy = new ListNode(-1);
+        ListNode temp = dummy;
+
+        // Traverse both lists
+        while (l1 != null && l2 != null) {
+            if (l1.val <= l2.val) {
+                temp.next = l1;
+                l1 = l1.next;
+            } else {
+                temp.next = l2;
+                l2 = l2.next;
+            }
+            temp = temp.next;
+        }
+
+        // Attach remaining elements
+        if (l1 != null) {
+            temp.next = l1;
+        } else {
+            temp.next = l2;
+        }
+
+        return dummy.next;
+    }
+
+    
  */
