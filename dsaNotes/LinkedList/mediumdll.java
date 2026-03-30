@@ -153,7 +153,7 @@ lets code it up self
 tc: 0(n+n) : 2n and sc:0(1)
 */
 
-class ReveseKGroups {
+class ReverseKGroups {
 
     public ListNode findKNode(ListNode temp, int k){
         ListNode t2=temp;
@@ -348,3 +348,8 @@ public Node merge(Node a, Node b) {
     aisa kch isse iski tc: 0(n* merge ka time (n1+n2)) --> N * 0(2m)
     sc: recursive stack space 0(n)
  */
+ 
+    /* Clone a linked list with random and next pointers 
+
+    bhaii sunn agar normal list hoti to usko clone krna easy tha ki mkc while temp!=null ye aage bdhta jaega and dummy node se next next krke new node bnti jaegi thats itt
+     */

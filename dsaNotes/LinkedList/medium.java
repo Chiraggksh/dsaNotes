@@ -1160,3 +1160,94 @@ public static ListNode mergeTwoLists(ListNode l1, ListNode l2) {
     }
 
  */
+
+/* merge k sorted lists 
+  
+naive approach vahi normal bhaiii like flatten : array me dalde and sort and then change data
+public ListNode mergeKLists(ListNode[] lists) {
+        ArrayList<Integer> arr = new ArrayList<>();
+
+        // Step 1: Collect all values
+        for (ListNode head : lists) {
+            while (head != null) {
+                arr.add(head.val);
+                head = head.next;
+            }
+        }
+
+        // Step 2: Sort
+        Collections.sort(arr);
+
+        // Step 3: Create new sorted linked list
+        ListNode dummy = new ListNode(-1);
+        ListNode temp = dummy;
+
+        for (int val : arr) {
+            temp.next = new ListNode(val);
+            temp = temp.next;
+        }
+
+        return dummy.next;
+    }
+
+    tc: 0(n*k + MlogM + M) where M=n*k
+    sc:0(2M) hogiii
+
+    optimisation?
+    dekh either u can use recursion or you can just use normal iteration:
+
+    head=arr[0]
+    for(i=1 to n){
+      head=merge(head,list[i])
+    }
+
+    return head;
+
+    tc: for eg list sizes h n1,n2,n3,n4 --> so first me hga merge me n1+n2 then n1+n2+n3....n1+n2+n3+n4 etc and age age chlta jaegaa
+    so lets assume same length n so 2n+3n+4n etcc.....n(1+2+3...k) ---> n * k(k+1)/2 * 
+    sc:0(1) 
+
+    tc is in power of cubes so more optimisation?
+    are beshht approach bhaii mereee pq me daldee ek ek krkee sari listt ke head and usme se niklega minimum and dummy se next me bnadee  and then ese hi add krta jaa tera add hota jaega
+
+    public ListNode mergeKLists(ListNode[] lists) {
+        if (lists == null || lists.length == 0) return null;
+
+        // Min Heap
+        PriorityQueue<ListNode> pq = new PriorityQueue<>(
+            (a, b) -> a.val - b.val
+        );
+
+        // Step 1: Add first node of each list
+        for (ListNode head : lists) {
+            if (head != null) {
+                pq.add(head);
+            }
+        }
+
+        // Dummy node for result
+        ListNode dummy = new ListNode(-1);
+        ListNode temp = dummy;
+
+        // Step 2: Process heap
+        while (!pq.isEmpty()) {
+            ListNode smallest = pq.poll();
+
+            temp.next = smallest;
+            temp = temp.next;
+
+            // Push next node of extracted element
+            if (smallest.next != null) {
+                pq.add(smallest.next);
+            }
+        }
+
+        return dummy.next;
+    } this would be our approach
+
+    tc:0(k*logk) for adding to priority queue and then next k*n total elements so k*n*logk
+    sc:0(k)
+
+    it now comes to square so it is optimiseddd huihuihui
+
+ */
