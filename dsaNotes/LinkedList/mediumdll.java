@@ -138,3 +138,77 @@ this should be my ans
         return head;
     }
  */
+
+
+/* reverse ll in group of given size k
+bhai list derkhi h terko eg size 3 dia h toh 3 -3 subgroups ko reverse krke dena h
+
+eg: 1,2,3,4,5,6,7,8,9 --> and k =3 --> 3,2,1,6,5,4,9,8,7 aisa kch and exactly size 3 hona chahie if 1,2 hote h to jaisa h vse hi rhenddoo bss
+
+good approach and intuition for this simple si baat h bhaii mere start with temp= head and then kth node check krlee
+agar kth node null hota h toh (bdd me dkhio)-> simple si btt h prev.next=temp krdoww
+if nhi hota toh post preserve, k.next=null, reverse(temp), prev.next=newHead and prev store and then temp.next krte jaooo thats ittt
+
+lets code it up self 
+tc: 0(n+n) : 2n and sc:0(1)
+*/
+
+class ReveseKGroups {
+
+    public ListNode findKNode(ListNode temp, int k){
+        ListNode t2=temp;
+        int count=1;
+        while(t2!=null && count!=k){
+            count++;
+            t2=t2.next;
+        }
+
+        return t2;
+    }
+
+    public ListNode reverseList(ListNode head) {
+        if(head==null || head.next==null){return head;}
+        ListNode curr=head;
+        ListNode post;
+        ListNode prev=null;
+
+        while(curr!=null){
+            post=curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr=post;
+        }
+        return prev;
+    }
+
+    public ListNode reverseKGroup(ListNode head, int k) {
+        ListNode temp=head;
+        ListNode prev=null;
+
+        while(temp!=null){
+            ListNode kNode=findKNode(temp,k);
+            if(kNode==null){
+                if(prev!=null) {prev.next=temp;}
+                break;
+
+            }
+            ListNode post=kNode.next;
+            kNode.next=null;
+            ListNode newHead=reverseList(temp);
+            if(temp==head){head=newHead;}
+            if(prev!=null){
+                prev.next=newHead;
+            }
+            prev=temp;
+            temp=post;
+
+        }
+        return head;
+
+
+        
+    }
+}
+
+/* Rotate a linked list
+ */

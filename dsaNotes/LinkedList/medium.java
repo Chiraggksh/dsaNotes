@@ -327,6 +327,7 @@ public ListNode reverseList(ListNode head) {
     ek toh iterative way yee h ki usee this approach 3 pointer approach
 
      public ListNode reverseList(ListNode head) {
+        if(head==null || head.next==null){return head;}
         ListNode curr=head;
         ListNode post;
         ListNode prev=null;
