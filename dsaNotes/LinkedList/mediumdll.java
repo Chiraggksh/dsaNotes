@@ -211,4 +211,39 @@ class ReveseKGroups {
 }
 
 /* Rotate a linked list
+simple h bhaii jse arrays me rotate kiaa tha vse hi : 1,2,3,4,5 bnjaegaa 5,1,2,3,4 and then it will turn to 4,5,1,2,3 thats itt
+
+bhaii bht beshht approach seedha length nikaal lo and tail ko pehle end p phocha do: isse ye hoga ki length se m larger values ko chota krr pauga and detect krr pauga and apna tail ka end to head ko hi point krega na in any case so fuck it and do itt
+and then apna araam se size-k element p jake uska next null krdo and head update krdoww thats itt good approach 
+
+tc: 0(n+n worst ) sc:0(1)
  */
+
+
+class Rotate {
+    public ListNode rotateRight(ListNode head, int k) {
+        if(head==null || head.next==null){return head;}
+        ListNode temp=head;
+        int size=1;
+        while(temp.next!=null){
+            temp=temp.next;
+            size++;
+        }
+
+        k=k%size;
+        int idx=size-k;
+        if(idx==0){return head;}
+        temp.next=head;
+        ListNode temp2=head;
+        
+
+        while(temp2!=null && idx>1){
+            temp2=temp2.next;
+            idx--;
+        }
+        head=temp2.next;
+        temp2.next=null;
+        return head;
+        
+    }
+}
