@@ -247,3 +247,104 @@ class Rotate {
         
     }
 }
+
+/* Flattening of linked list 
+okayy so bhaii ye vlaa question has different config of linked list : dkhh terko list di hui h but uske sath ek next pointer h like normal
+but also has child pointer downwards in sorted order: so hrr node ka child and next h tera kaam h ki flatten krna h into 1 vertical list me convert and sorted way me jse 1,2,3,4,5.... and so on child se connected ho
+aisa kchh so how will you
+
+extreme naive approach?
+yahi ki bhaii traverse krr : head se start , ek t2 leke sare child traverse krr and array me dalde and then next krta rehh and ese hi traverse krr and then sort it
+
+public Node flatten(Node root) {
+        if (root == null) return null;
+
+        ArrayList<Integer> list = new ArrayList<>();
+
+        // Step 1: Traverse and collect all nodes
+        Node curr = root;
+        while (curr != null) {
+            Node temp = curr;
+            while (temp != null) {
+                list.add(temp.data);
+                temp = temp.bottom;
+            }
+            curr = curr.next;
+        }
+
+        // Step 2: Sort the values
+        Collections.sort(list);
+
+        // Step 3: Create new flattened list using bottom pointers
+        Node dummy = new Node(-1);
+        Node temp = dummy;
+
+        for (int val : list) {
+            temp.bottom = new Node(val);
+            temp = temp.bottom;
+        }
+
+        return dummy.bottom;
+    } 
+        iski tc: 0(all the elements + n logn + all elements) and sc:0(all elements*2) for arr and linked list
+
+
+optimal approach?
+we can think of using the property of sorting and also ki space kyu lena extra we can just do linking 
+
+bhaii normal si baat dkhh hrr node ka child element h and next h so lets just think for 2 lists
+kyaa ye blkl same ni hgya? ki merging of 2 lists bss next ki jagah child agyaa simplee so bss dono ko compare krta krtaa dalte jaoo
+
+2 list ka code kse hoskta h
+t1=head1 and t2=head2, dummy(next and child null) and curr
+while(t1!=null && t2!=null){
+   if(t1.val choti)--> curr.child=t1, t1=t1.child
+   else ---> curr.child=t2 and t2=t2.child
+   and ese hi krte jaoo
+at end we can just add curr.next= t1 || t2 jo bhi null ni ho and return dummy.next and dhyaan rkhnaa uska curr ka next null rehna chahiee
+
+thats it now solve this for multiple lists 
+
+}
+
+now for multiple lists we can use recursion no? ki last 2 merge hoke aegii then ese ese 2-2 krte krte pura krrdegaaaa
+
+public Node merge(Node a, Node b) {
+    Node dummy = new Node(-1);
+    Node temp = dummy;
+
+    while (a != null && b != null) {
+        if (a.data < b.data) {
+            temp.bottom = a;
+            a = a.bottom;
+        } else {
+            temp.bottom = b;
+            b = b.bottom;
+        }
+        temp = temp.bottom;
+        temp.next = null; // important
+    }
+
+    // attach remaining nodes
+    if (a != null) temp.bottom = a;
+    else temp.bottom = b;
+
+    return dummy.bottom;
+}
+
+ public Node flatten(Node root) {
+        // base case
+        if (root == null || root.next == null) return root;
+
+        // flatten the right side first
+        root.next = flatten(root.next);
+
+        // merge current list with flattened right
+        root = merge(root, root.next);
+
+        return root;
+    }
+
+    aisa kch isse iski tc: 0(n* merge ka time (n1+n2)) --> N * 0(2m)
+    sc: recursive stack space 0(n)
+ */
