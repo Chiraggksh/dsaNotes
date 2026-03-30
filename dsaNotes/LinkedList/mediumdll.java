@@ -349,7 +349,103 @@ public Node merge(Node a, Node b) {
     sc: recursive stack space 0(n)
  */
  
-    /* Clone a linked list with random and next pointers 
+/* Clone a linked list with random and next pointers 
 
     bhaii sunn agar normal list hoti to usko clone krna easy tha ki mkc while temp!=null ye aage bdhta jaega and dummy node se next next krke new node bnti jaegi thats itt
-     */
+    but isme random pointer bhi h so m aisa ni krr skta ki new node bnau and next next krta jau bcz who knows random ptr h kahaa and kisko point krr rha h
+    vo node abhi tkk to bni hi ni toh point kse krega janaab islie think wiselyy
+
+    so lets solve this in much good format: u can just have listnode created for everything and isse issue ni aega orr na in sbko real and copied ko hashmap me store krleee taki tu address jaan pae and link krr pae
+
+    public Node copyRandomList(Node head) {
+        if (head == null) return null;
+
+        HashMap<Node, Node> map = new HashMap<>();
+
+        // Step 1: Create all nodes and store mapping
+        Node curr = head;
+        while (curr != null) {
+            map.put(curr, new Node(curr.val));
+            curr = curr.next;
+        }
+
+        // Step 2: Assign next and random pointers
+        curr = head;
+        while (curr != null) {
+            Node copyNode = map.get(curr);
+
+            copyNode.next = map.get(curr.next);     // next mapping
+            copyNode.random = map.get(curr.random); // random mapping
+
+            curr = curr.next;
+        }
+
+        return map.get(head);
+    } this will be myy approach
+
+    tc:0(2n)
+    sc:0(n) for hashmap + 0(n) and required
+
+    to optimise if not required hashmap?
+    toh hum kahaa store krr skte h 
+
+    so optimisation ki hme store toh krna h hi toh kyu naa uss temp ke next me hi store krlu isse merko pta h vo node next me h and kaam bnjaegaaa
+    okayy now jse hi ye bngyaa h linking abhi m next ki ni sochuga pehle random krletaa hu adress me jse hi random h toh next mee htadetaa hu 
+    so adding random: and last me hum next ki linking krege and jo jo links bnae the unko htadenge taki jaisa thaa vaisa hi rhee koi bt naa ho
+
+    so tc: 0(3n) sc:0(n) bss creating new list thatss it
+*/
+
+
+// Definition for a Node.
+class Node {
+    int val;
+    Node next;
+    Node random;
+
+    public Node(int val) {
+        this.val = val;
+        this.next = null;
+        this.random = null;
+    }
+}
+
+
+
+
+class CopyList {
+    public Node copyRandomList(Node head) {
+        Node temp=head;
+        while(temp!=null){
+            Node n=new Node(temp.val);
+            n.next=temp.next;
+            temp.next=n;
+            temp=temp.next.next;
+        }
+
+        temp=head;
+        while(temp!=null){
+            temp.next.random=(temp.random==null)? null : temp.random.next;
+            temp=temp.next.next;
+        }
+
+        temp=head;
+        Node dummy=new Node(-1);
+        Node res=dummy;
+
+        while(temp!=null){
+            res.next=temp.next;
+            temp.next=temp.next.next;
+
+            res=res.next;
+            temp=temp.next;
+        }
+
+        return dummy.next;
+        
+    }
+}
+
+/* designing a browser history
+
+ */
