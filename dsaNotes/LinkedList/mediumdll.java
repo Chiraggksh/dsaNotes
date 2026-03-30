@@ -447,5 +447,58 @@ class CopyList {
 }
 
 /* designing a browser history
+lc: 1472 ek cheez pakki h doubly ll lgegaaaa
+so what best can we do
+
+class BrowserHistory {
+    class Node{
+        String data;
+        Node next;
+        Node prev;
+
+        public Node(String data){
+            this.data=data;
+            this.next=null;
+            this.prev=null;
+        }
+    }
+    Node curr;
+
+    public BrowserHistory(String homepage) {
+        Node n=new Node(homepage);
+        curr=n;   
+    }
+    
+    public void visit(String url) {
+        Node n=new Node(url);
+        n.prev=curr;
+        curr.next=n;
+
+        curr=curr.next;
+        
+    }
+    
+    public String back(int steps) {
+        
+        while(curr.prev!=null && steps>0){
+            curr=curr.prev;
+            steps--;
+        }
+
+        return curr.data;
+        
+    }
+    
+    public String forward(int steps) {
+
+        while(curr.next!=null && steps>0){
+            curr=curr.next;
+            steps--;
+        }
+        return curr.data;
+        
+    }
+}
+
 
  */
