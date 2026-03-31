@@ -33,3 +33,43 @@ class Cookies {
         return i;
     }
 }
+
+/* Lemonade Change
+bhaii good question tera nimbu soda 5$ ka pdtaa h terko array di gyi h jo ki btati h ki itne itne pese denge log : terko unke khulle bhi dene h if terpss pde h toh (jo tu kmaegaa logo se) if tu sbko pila skta h 
+toh true h vrna false h
+
+approach kyaa hoskti h simplee h bhaiii notes ke variable bnale 5,10,20 ke 20 ki bhi zrurt ni h as tjhe vaapis ni dene h so simple 5,10 ke bnale orr bss normal logic add and subtract krta rehh agar ni krr paegaa to false return krdio vrna true hi h itna simple approach h yee
+ */
+
+class Lemonade {
+    public boolean lemonadeChange(int[] bills) {
+        int count5=0;
+        int count10=0;
+
+        for(int i=0;i<bills.length;i++){
+            if(bills[i]==5){
+                count5++;
+            }else if(bills[i]==10){
+                if(count5>0){
+                    count5--;
+                    count10++;
+                }else{
+                    return false;
+                }
+            }
+            else{
+                if(count5>0 && count10>0){
+                    count10--;
+                    count5--;
+                }else if(count5>=3){
+                    count5-=3;
+                }else{
+                    return false;
+                }
+            }
+        }
+
+        return true;
+        
+    }
+}
