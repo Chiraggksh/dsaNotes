@@ -1251,3 +1251,23 @@ public ListNode mergeKLists(ListNode[] lists) {
     it now comes to square so it is optimiseddd huihuihui
 
  */
+
+/* swap nodes in linked list 
+
+class Solution {
+    public ListNode swapPairs(ListNode head) {
+        if(head==null || head.next==null){return head;}
+        ListNode third=swapPairs(head.next.next);
+        ListNode temp=head;
+        head=temp.next;
+        head.next=temp;
+        temp.next=third;
+
+        return head;
+
+        
+    }
+}
+
+by recursion
+ */
