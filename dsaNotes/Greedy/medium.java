@@ -102,4 +102,26 @@ class Solution {
 }
 
 orr striver code se bhi can be solved   
+class Solution {
+
+    public int helper(int arr[], int ptr, int count){
+        if(ptr>=arr.length-1){
+            return count;
+        }
+        int min=Integer.MAX_VALUE;
+        for(int i=1;i<=arr[ptr];i++){
+            int ans= helper(arr,ptr+i,count+1);
+            min=Math.min(min,ans);
+        }
+        return min;
+    }
+    public int jump(int[] nums) {
+        return helper(nums, 0, 0);
+        
+    }
+}
+
+but here is this thing: iski tc: exponential me aegi like we dicussed tc: 0(n^n) and sc:0(n)
+and jb dp krlee then come back again and then solve thissss
  */
+
