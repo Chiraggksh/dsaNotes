@@ -129,4 +129,57 @@ and jb dp krlee then come back again and then solve thissss
 bhaii simplee sorted scenario lekee chall terko job ki id, deadline or profit diaa hua h -> deadline se beyond kaam ni hona chahiee and vse hi apnaa maximum profit btaake dede bss ki kitna hogaa
 
 approach kyaa hogii fir : bhai jitna m sch paara hu deadline worst tk add krr and apna profit k hisaab se sort krde array ko taki sare elements aajae 
+
+class Job {
+    int id, deadline, profit;
+
+    Job(int id, int deadline, int profit) {
+        this.id = id;
+        this.deadline = deadline;
+        this.profit = profit;
+    }
+}
+
+class Solution {
+
+    public static void jobSequencing(Job jobs[], int n) {
+
+        // Step 1: Sort jobs by profit (descending)
+        Arrays.sort(jobs, (a, b) -> Integer.compare(b.profit, a.profit));
+
+        // Step 2: Find max deadline
+        int maxDeadline = 0;
+        for (Job job : jobs) {
+            maxDeadline = Math.max(maxDeadline, job.deadline);
+        }
+
+        // Step 3: Create slots
+        int slots[] = new int[maxDeadline + 1];
+        Arrays.fill(slots, -1);
+
+        int totalProfit = 0;
+        int countJobs = 0;
+
+        // Step 4: Assign jobs
+        for (Job job : jobs) {
+
+            for (int j = job.deadline; j > 0; j--) {
+                if (slots[j] == -1) {
+                    slots[j] = job.id;
+                    totalProfit += job.profit;
+                    countJobs++;
+                    break;
+                }
+            }
+        }
+
+        System.out.println("Jobs done: " + countJobs);
+        System.out.println("Total Profit: " + totalProfit);
+    }
+
+    tc: nlogn sorting + n for max + n*maxdeadline last loop imagine ki sare filled hgye h nd tum new values ko brr brr arrays me check krre hoo 
+    sc:0( max deadline )
+
+    for cp: ye last loop ko htaa skte ho and u can use dsu jisse direct empty node nikl kee ajaegiii fastly thats itt
+
  */
