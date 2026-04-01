@@ -2,6 +2,69 @@ package dsaNotes.Greedy;
 import java.util.*;
 
 
+/* Basics of greedy
+
+as in questions me tjhe compare krna pdega sort krna pdega elements ko toh better u knw about comparator things: abb ksee krr skte h?
+comparator logic can be put in list, array, treeset everywhere 
+
+comparator basically means adding and having custom sorting logic 
+
+Collections.sort(list, (a, b) -> a - b); // ascending
+ye hgyaa list kaa ese hi 
+
+Arrays.sort(arr); : ascending
+Arrays.sort(arr2, (a, b) -> b - a); // descending
+
+priority queue:
+PriorityQueue<Integer> pq = new PriorityQueue<>((a, b) -> b - a); // max heap
+
+(a, b) -> a - b inko hum lambda functions bolte h janaab
+
+in classes too i can use them 
+for eg student class
+class Student {
+    int marks;
+    String name;
+
+    Student(int marks, String name) {
+        this.marks = marks;
+        this.name = name;
+    }
+}
+
+Collections.sort(list, (a, b) -> a.marks - b.marks); ascending
+Collections.sort(list, (a, b) -> b.marks - a.marks); descending
+
+multiple conditions
+Collections.sort(list, (a, b) -> {
+    if (a.marks != b.marks) {
+        return Integer.compare(a.marks, b.marks);
+    } else {
+        return a.name.compareTo(b.name);
+    }
+});
+
+classes me iski alternative approach hoti h ekk:
+ki comparable use krloww jsee
+
+class Student implements Comparable<Student> {
+    int marks;
+    String name;
+
+    Student(int marks, String name) {
+        this.marks = marks;
+        this.name = name;
+    }
+
+    public int compareTo(Student other) {
+        return Integer.compare(this.marks, other.marks);
+    }
+}
+
+this is all about comparator bhaiii
+
+ */
+
 /* Assign cookies
 okayy bhaii toh u are a parent and u have 2 arrays: ek toh children ki with their greed factor = [1,5,3,3,4] and cookies size=[4,2,1,2,1,3]
 tera kaam h ki max bccho ko satisfy krna and bccha satisfy tbhi hoga jab usko cookie >= hunger milegaa thats

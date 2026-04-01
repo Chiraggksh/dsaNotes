@@ -125,3 +125,8 @@ but here is this thing: iski tc: exponential me aegi like we dicussed tc: 0(n^n)
 and jb dp krlee then come back again and then solve thissss
  */
 
+/* Job sequencing problem
+bhaii simplee sorted scenario lekee chall terko job ki id, deadline or profit diaa hua h -> deadline se beyond kaam ni hona chahiee and vse hi apnaa maximum profit btaake dede bss ki kitna hogaa
+
+approach kyaa hogii fir : bhai jitna m sch paara hu deadline worst tk add krr and apna profit k hisaab se sort krde array ko taki sare elements aajae 
+ */
