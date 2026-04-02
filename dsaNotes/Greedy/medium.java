@@ -299,3 +299,20 @@ class NonOverlapping {
         
     }
 }
+
+/* Insert intervals:
+bhaii interval array di hui h terko jse [[1,3][6,9]] non overlapping h yee ek dusre se now u have a new interval : [2,5] tjhe ye intervals ke beech me add krna h such that non overlapping hi rhee
+and if overlapp aata h toh inko combine krkee likhnaa h more simple now
+ and intervals are already in sorted order 
+
+ bhaiii good approach yrr dkhh sare elementss prr jaata rehh and ek cheez to given h ki array elements sorted h toh usme to overlapping ki samasya ni aegi
+ main samasya tb aaskti h jbb new element add hoga means uss add position ki left side and right side hmne dkhnii h
+ so hm array p traverse kregee if end se pehlee ara h new interval ka start means overlap and start ke baad ara h start ka end means overlapping so we will do this and if ni aara and start bda hgyaa h end se toh simply usse phlee add krdengee
+ and ye to pta hi h left most hmesha min hoga and right most would be maximum of all 3 points to merge them at besthh
+
+ and ans add me array ki tension mtt lee new array lelio as simple as that 
+
+ tc:0(n) and sc:0(n) and this is the only optimal isse optimal ni jaa skta bhaii tjhee hrr element traverse krne hi pdengeee
+ */
+
+ 
