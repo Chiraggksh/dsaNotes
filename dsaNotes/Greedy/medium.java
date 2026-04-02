@@ -1,4 +1,5 @@
 package dsaNotes.Greedy;
+import java.util.*;
 
 
 /* Jump game 1
@@ -252,3 +253,48 @@ class Main {
 
 good approach iski tc: 0(2n+nlogn) sc:0(3n+n if extra ds for idxx) 
  */
+
+/* non overlapping intervals
+bhaiii simple intervals diee hue h tjhe jse : [1,2 : 2,3 : 3,4 : 1,3] ye h array teriii kam se kamm removal krne h taki koi bhi interval overlap na kreee
+jse 1,3 remove krdo bsss seedha httjaegeee vrna agar 1,2 and 2,3 remove krega to remove overlapping to bdhre h removals hme minimum rkhna h
+
+broo nice approach we learnt: abhi hi tune n meetings in one room kia h right? so usme kyaa tha hum overlapping jo jo the unko htare the and jo ni the jo unique the unko add kie jare the right?
+toh aisa ni krloo ki non overlapping nikaal lo aram se end time se sort krke and size se minus krdenaa anss aajaegaa as simple as thatt
+kyuki hmne usko max meeting nikalaa toh zaahir si baat h iskaa minimum hi niklegaaa inverse so sorted yee 
+
+tc:0(nlogn+n)
+
+class NonOverlapping {
+    public int eraseOverlapIntervals(int[][] intervals) {
+        Arrays.sort(intervals, (a,b)-> a[1]-b[1]);
+        int count=1;
+
+        for(int i=1;i<intervals.length;i++){
+            if(intervals[i][0]>=intervals[i-1][1]){
+                count++;
+            }
+        }
+
+        return intervals.length-count;
+        
+    }
+} bro u tried this logic but this code will break out bcz tu end interval second last ka check krra h without knowing vo intervals m count hua bhi yaa ni hence tjhe eknew variable chahie hi hoga jo actual intervals jo count hore h
+ unka end point store krra hooo
+ */
+
+ class NonOverlapping {
+    public int eraseOverlapIntervals(int[][] intervals) {
+        Arrays.sort(intervals, (a,b)-> a[1]-b[1]);
+        int count=1;
+
+        for(int i=1;i<intervals.length;i++){
+            if(intervals[i][0]>=lastend){
+                count++;
+            }
+        }
+
+        return intervals.length-count;
+        
+    }
+}
+
