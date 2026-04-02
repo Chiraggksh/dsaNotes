@@ -185,3 +185,70 @@ class Solution {
  */
 
 //https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/description/
+
+/* n meetings in one room 
+
+bhai terko hrr ek meeting ka start time dia h and end time diaa h : your work is to maximise meetings that can happen in a room if given ki ek brr me ek hi meeting hoskti h
+for eg start: [0,3,1,5,5,8] and end: [5,4,2,9,7,9] so koi bhi order leloo but maximise the meeting so how will u
+simple btt h yrr greedy bn maximum meeting chahiee toh vo meeting pehle jo na jo choti h and time kam legi isse mera count bdhegaa and ese ese hi bdhta jaegaa vahi kia hmne bdhte gyee aage: end time se sort krliaa and aage check krte rhe ki dusre kaa starting time iske end time se sahi h na
+if h toh add krdo vrna just ignore thatt
+
+import java.util.*;
+
+class Main {
+
+    static class Meeting {
+        int start;
+        int end;
+        int idx;
+
+        public Meeting(int start, int end, int idx) {
+            this.start = start;
+            this.end = end;
+            this.idx = idx;
+        }
+    }
+
+    public static void nMeetings(Meeting arr[]) {
+
+        // Step 1: Sort by end time, then by index (optional)
+        Arrays.sort(arr, (a, b) -> {
+            if (a.end != b.end) return a.end - b.end;
+            else return a.idx - b.idx;
+        });
+
+        // Step 2: Pick first meeting
+        List<Integer> result = new ArrayList<>();
+        result.add(arr[0].idx);
+        int lastEnd = arr[0].end;
+
+        // Step 3: Select remaining meetings
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i].start > lastEnd) {
+                result.add(arr[i].idx);
+                lastEnd = arr[i].end;
+            }
+        }
+
+        // Step 4: Output
+        System.out.println("Maximum meetings: " + result.size());
+        System.out.println("Meetings order: " + result);
+    }
+
+    public static void main(String[] args) {
+
+        Meeting arr[] = {
+            new Meeting(0, 5, 1),
+            new Meeting(3, 4, 2),
+            new Meeting(1, 2, 3),
+            new Meeting(5, 9, 4),
+            new Meeting(5, 7, 5),
+            new Meeting(8, 9, 6)
+        };
+
+        nMeetings(arr);
+    }
+} 
+
+good approach iski tc: 0(2n+nlogn) sc:0(3n+n if extra ds for idxx) 
+ */
