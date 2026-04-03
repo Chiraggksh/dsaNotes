@@ -388,3 +388,135 @@ and if overlapp aata h toh inko combine krkee likhnaa h more simple now
 
     }
 }
+
+/* minimum number of platforms required for railway
+bhaiii terko hrr ek train ka arrival time and departure time diaa h 24 hours format mein
+your work is to tell kitne km se kam platforms lgg sktee h 
+
+for eg: 
+arr[]= 900, 945, 955, 1100, 1500, 1800 
+dep[]= 920, 1200, 1130, 1150, 1900, 2000
+
+iska total ans 3 aegaa ki 3 min platform lgenge
+
+mera approach yee thaa:
+class Solution {
+    class Set{
+        int arrival;
+        int departure;
+        int idx;
+        
+        public Set(int arrival, int departure,int idx){
+            this.arrival=arrival;
+            this.departure=departure;
+            this.idx=idx;   
+        }
+    }
+    
+    public int minPlatform(int arr[], int dep[]) {
+        //  code here
+        int n=arr.length;
+        Set arr1[]=new Set[n];
+        
+        for(int i=0;i<n;i++){
+            arr1[i]=new Set(arr[i],dep[i],i);
+        }
+        
+        Arrays.sort(arr1,(a,b)->a.arrival-b.arrival);
+        PriorityQueue<Integer> pq=new PriorityQueue<>();
+        
+        pq.add(arr1[0].departure);
+        int count=1;
+        
+        for(int i=1;i<n;i++){
+            if(arr1[i].arrival<=pq.peek()){
+                count++;
+                pq.add(arr1[i].departure);
+                continue;
+                
+            }
+            pq.remove();
+            pq.add(arr1[i].departure);
+            
+        }
+        
+        return count;
+        
+    }
+}
+
+and it got solved successfully! huihuihuihuihuihui mannn we didd itt
+tc: n for creating set array, nlogn for sorting, pq me add and remove so logn*n so total it is around nlogn
+sc:0(3n+ pq ki space)
+
+now striver approach dkhte h
+dkhh brute force kyaa aegaa hmee --> ki ek ek krkeee train le and check kree ki bhaii intersect krri h kyaa agar krri h toh ++ krdooo vrnaa rehndoo right
+intersection ki condition kya hogi?? --> max(start1, start2) <= min(end1, end2) yee hogii so vahi 0(n^2) ka loop ab ismee hum hrr ek train kaa check krrr rhe h ki max itna intersection hoskta h right
+
+class Solution {
+    public int minPlatform(int arr[], int dep[]) {
+        int n = arr.length;
+        int maxPlatforms = 0;
+
+        for (int i = 0; i < n; i++) {
+            int count = 1; // current train
+
+            for (int j = 0; j < n; j++) {
+                if (i == j) continue;
+
+                // check overlap
+                if (Math.max(arr[i], arr[j]) <= Math.min(dep[i], dep[j])) {
+                    count++;
+                }
+            }
+
+            maxPlatforms = Math.max(maxPlatforms, count);
+        }
+
+        return maxPlatforms;
+    }
+}
+
+0(n^2) hogii 
+
+now besthhht optimal approach:
+bhaii imagine tuu platform k uprr khada sb dkhrha h as the time passes by (remember time ke according dkhioo ksee chlrha h) so as the time passes by hum krtee rhege age and dheerer dheere check krte rhege
+kitne arrive hue kitne depart hue uss time p ->> arrival hoga us time p to count ++ krdenge , agar departure hoga us time p toh count-- krdenge and max variable rkhegee dkhne ke lie   
+
+demnn bhaii ya to tu extra space legaa but we can do this beshht arree mere bhaii apne arrival ko alg sort krlee and departure ko alg sort krlee
+fir 2 pointer lgaa and check krtaa rehh --> jonse chota h if a h toh count++ vrna d h toh count-- thats itt
+demnn nice approach mzaa agyaaa
+ 
+isse tc:0(nlogn) and sc:0(1)
+
+public int minPlatform(int arr[], int dep[]) {
+        int n = arr.length;
+
+        Arrays.sort(arr);
+        Arrays.sort(dep);
+
+        int i = 0, j = 0;
+        int platforms = 0;
+        int maxPlatforms = 0;
+
+        while (i < n) {
+
+            // If train arrives before previous departs → need new platform
+            if (arr[i] <= dep[j]) {
+                platforms++;
+                i++;
+            } 
+            // Train departs → free a platform
+            else {
+                platforms--;
+                j++;
+            }
+
+            maxPlatforms = Math.max(maxPlatforms, platforms);
+        }
+
+        return maxPlatforms;
+    }
+
+tc: (2nlogn + 2n ki dono array me traverse krre ho ap) so 2 (nlogn+n)
+ */
