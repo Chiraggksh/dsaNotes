@@ -140,6 +140,7 @@ class Lemonade {
 /* shortest job first 
 are bhaii bht lullu burst time diaa h if policy kehti h ki shortest job pehle lgegi and chlegi toh mjhe average waiting time btado of all the processes so how can we ?
 sort krdo burst time ki array ko and apna usi array me timer ++ krte krte chalo with elements and then average nikaal do
+eg arr: [4,3,7,1,2] --> wt: 4 h
 
 tc: 0(n+nlogn)
 public static int avgTime(int arr[]){

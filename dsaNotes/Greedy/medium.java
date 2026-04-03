@@ -185,7 +185,49 @@ class Solution {
 
  */
 
-//https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/description/
+/* maximum number of events that can be attended?? lc 1353
+ dekh bhaii jitna mein smjh paarha hu mere pss events ke dates h ki itna chlega itna chlega right? : toh m sbse pehle start day ke ascending me sort krleta hu taki pta rhe ki haan yaha se start h
+ ab m us start day ke jitne h elements sbko add kruga min heap me and uska minimum lungaa means merko chahiee us din me se jonsa jldi khtm hora h uss din chalo and agar day zyada hgya end se toh remove krdena simplee as that
+ orr aage jse jse din bdhte jare h and us din koi event start h toh minHeap me daldo taaki hm minimum end day p jaa paae and jo jldi khtm hora h jiska time kamm h usko bhj paeee thats itt good question
+
+ */
+
+ class MaxEvents {
+    public int maxEvents(int[][] events) {
+        Arrays.sort(events, (a,b)-> a[0]-b[0]);
+        PriorityQueue<Integer> pq=new PriorityQueue<>();
+
+        int i=0;
+        int n=events.length;
+        int day=0;
+        int count=0;
+
+        while(i<n || !pq.isEmpty()){
+            //agar koi day ni h toh first element ya koi bhi next element ko day manlo
+            if (pq.isEmpty()){
+                day=events[i][0];
+            }
+            //us day se jitne bhi events start hore h unko pq me daldo taki jldi khtm hone vala event nikal aae orr usmee ja ske
+            while(i<n && events[i][0]<=day){
+                pq.add(events[i][1]);
+                i++;
+            }
+           //agar min heap me vo elements h jo khtm hochuuke h ki ab vo event me ni jaa skte day beet gyaa toh unhe htado min heap se 
+            while(!pq.isEmpty() && pq.peek()<day){
+                pq.remove();
+            }
+            // agar htane kee baad hmaraa kuch element bch jaata h means kch toh h jisme jaa skte h toh bss add krdo and day++ krdo simple
+            if(!pq.isEmpty()){
+                pq.remove();
+                count++;
+                day++;
+            }
+
+        }
+
+        return count;
+    }
+}
 
 /* n meetings in one room 
 
@@ -264,6 +306,7 @@ kyuki hmne usko max meeting nikalaa toh zaahir si baat h iskaa minimum hi nikleg
 
 tc:0(nlogn+n)
 
+//disclaimer: this code wont work
 class NonOverlapping {
     public int eraseOverlapIntervals(int[][] intervals) {
         Arrays.sort(intervals, (a,b)-> a[1]-b[1]);
@@ -282,7 +325,7 @@ class NonOverlapping {
  unka end point store krra hooo
  */
 
- class Solution {
+ class NonOverlapping {
     public int eraseOverlapIntervals(int[][] intervals) {
         Arrays.sort(intervals, (a,b)-> a[1]-b[1]);
         int count=1;
