@@ -211,6 +211,10 @@ now this can be optimised with dp: to tc:0(n^2) and apna sc bhi 0(n^2) and furth
 okayy noww: stick to brute hme pta h vahi count vala method lgaegee but issue ye h ki bkc * me kse kregee humm 3 possible way honge rightt
 bhaii good approach thisss iss max and min valuee leke chloo instead of having count i can have max and min
 
+hum pta h brr brr min and max kyu rkhre h? dekhh meri btt one thing is pakki ( aegaa to add hi hogaa toh min me b add and max me b add and similarly ) ka bhi yahi scene h
+but the main thing iss ki bkc agarrr * aata h toh either we can use for our advantage yaa kchh bhi aisa bhi hoskta h phlee ( bht agye ho toh close krnee ke lie -1 krdo and aisa bhi hoskta h aage ) bhttt ho toh +1 krdo dono cases lete chalo
+iff in case min -1 hojata h means ) extra lgadiaa hmne toh 0 krdoo : 0 sirf isi case me hogaaa so sortedd baatcheett hmnee logic smjhaa ki mkccc yee min max krr hi kyu rhe h humm ab smjha? future ka bhi dkhte chl rhee h ki + krta rhaa and aage ))) zyada aegee toh 0 hojaegaaa hmara sherr orr min hmesha max se kam ya equal hi hoga toh bss hmne min==0 se check krliaa simplee
+
 consider this eg: ()*)*() --> abb dekh ek hmne rkha h min and ek rkha h max
 jse ( aya --> min and max dono 1 bngyeee
 jse ) ayaa --> min and max dono 0 bngyee

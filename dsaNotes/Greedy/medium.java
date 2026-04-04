@@ -186,9 +186,22 @@ class Solution {
  */
 
 /* maximum number of events that can be attended?? lc 1353
- dekh bhaii jitna mein smjh paarha hu mere pss events ke dates h ki itna chlega itna chlega right? : toh m sbse pehle start day ke ascending me sort krleta hu taki pta rhe ki haan yaha se start h
+
+You are given an array of events where events[i] = [startDayi, endDayi]. Every event i starts at startDayi and ends at endDayi.
+
+You can attend an event i at any day d where startDayi <= d <= endDayi. You can only attend one event at any time d.
+
+Return the maximum number of events you can attend.
+Input: events = [[1,2],[2,3],[3,4]]
+Output: 3
+
+Input: events= [[1,2],[2,3],[3,4],[1,2]]
+Output: 4
+
+dekh bhaii jitna mein smjh paarha hu mere pss events ke dates h ki itna chlega itna chlega right? : toh m sbse pehle start day ke ascending me sort krleta hu taki pta rhe ki haan yaha se start h
  ab m us start day ke jitne h elements sbko add kruga min heap me and uska minimum lungaa means merko chahiee us din me se jonsa jldi khtm hora h uss din chalo and agar day zyada hgya end se toh remove krdena simplee as that
  orr aage jse jse din bdhte jare h and us din koi event start h toh minHeap me daldo taaki hm minimum end day p jaa paae and jo jldi khtm hora h jiska time kamm h usko bhj paeee thats itt good question
+
 
  */
 
@@ -619,6 +632,47 @@ toh upar se hi chalu krdio jb peak aae and apnaa jb decline ka max aae toh peak 
 
 bhaii ese hi same plateau h toh 1,1 leloo and if ni h toh apnaa janaab curve ka again calculate krowww good approach this iss
 
+pattern dekhh mere bhai ye code jb jb chlegaa jb mjhee apne right vaale ka bhi and left vaale ka bhi dono ka dhyaan rkhna ho abhi tkk hum 2 separate array bnaarhe the ki phle left dkho and then right dkho but turns out
+itni kyu load leni in cheezo kii ? --> simple apna 
+
 tc:0(n) and sc:0(1)
  */
+
+class Solution {
+    public int candy(int[] ratings) {
+        int n=ratings.length;
+        int i=1;
+        int sum=1;
+
+
+        while(i<n){
+            if(ratings[i]==ratings[i-1]){
+                sum+=1;
+                i++;
+                continue;
+            }
+            int peak=1;
+
+            while(i<n && ratings[i]>ratings[i-1]){
+                
+                peak++;
+                sum+=peak;
+                i++;
+            }
+            int down= 1;
+            while(i<n && ratings[i]<ratings[i-1]){
+                sum+=down;
+                down++;
+                i++;
+            }
+
+            if(down>peak){
+                sum+=down-peak;
+            }
+
+        }
+
+        return sum;
+    }
+}
 
