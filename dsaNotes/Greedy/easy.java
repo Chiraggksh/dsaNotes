@@ -159,3 +159,102 @@ public static int avgTime(int arr[]){
     }
  */
 
+/* valid paranthesis checker
+bhaii terpee 3 characters h bss () and * ....ye * koi bhi jagah lee skta h either empty,( or ) your work is to tell ki valid h ya ni
+jo bhi string hogii : lc 678
+
+chal shuru se sochte h agar terko sirf () hi diee hotee no asterick toh kyaa krtaa vahi same approach ki ( aara h toh count++ and ) aara h count--
+rightt and end me check krlege ki count=0 hona chahiee and ek edge case ki jse hi count<0 hojaega means ) agyaa h so fail hojaega kyuki iska opening one kch h hi nii
+
+ab baat agyi ki * jb aega toh kse check kregaa maybee tryout all the combinations? ki 3 possible values hoskti h apna count ese tweak krr ki values vse hi ajae and then we can check ek ne bhi agar true dedia means bngya hmara to kaam no?
+
+class Solution {
+
+    public boolean checkValidString(String s) {
+        return helper(s, 0, 0);
+    }
+
+    public boolean helper(String s, int idx, int balance) {
+
+        // invalid case
+        if (balance < 0) return false;
+
+        // base case
+        if (idx == s.length()) {
+            return balance == 0;
+        }
+
+        char ch = s.charAt(idx);
+
+        if (ch == '(') {
+            return helper(s, idx + 1, balance + 1);
+        } 
+        else if (ch == ')') {
+            return helper(s, idx + 1, balance - 1);
+        } 
+        else { // ch == '*'
+            // 3 choices:
+            // treat '*' as '(' OR ')' OR empty
+            return helper(s, idx + 1, balance + 1) ||   // '* as ('
+                   helper(s, idx + 1, balance - 1) ||   // '* as )'
+                   helper(s, idx + 1, balance);         // '* as empty'
+        }
+    }
+}
+
+ye hoga bhaiii codee isska recursion agar lgaee tohh but ye brute force appraoch h
+
+tc:0(3^n) and sc:0(n) hogaa
+
+now this can be optimised with dp: to tc:0(n^2) and apna sc bhi 0(n^2) and further tabulation and everything but isme learn about thattt
+
+okayy noww: stick to brute hme pta h vahi count vala method lgaegee but issue ye h ki bkc * me kse kregee humm 3 possible way honge rightt
+bhaii good approach thisss iss max and min valuee leke chloo instead of having count i can have max and min
+
+consider this eg: ()*)*() --> abb dekh ek hmne rkha h min and ek rkha h max
+jse ( aya --> min and max dono 1 bngyeee
+jse ) ayaa --> min and max dono 0 bngyee
+jse * ayaa now 3 possible cases: -1 discard hojaegaa so bchta h 0 and 1 hmne kia vooo
+jse ) aaya toh min bnjaegaa -1 discarded and max bnjaegaa 0 islie dono ko zero maan lenge
+now again * toh range will be 0 and 1
+then ( --> range will be 1 and 2
+and then ) this so range will be 0 and 1 
+
+as range is 0 and 1 : ek mein zero aaya h naa means this is possiblee
+so eventually we are not maintaing count but rather range of count ki ittni possibilities me kitnaa jaa skta h if us range me 0 lie krta h mtlb mst baat butt ni krta toh hm
+
+jse one more eg:
+(**( --> min and max started 0
+( --> min 1 max 1
+ * --> min ki range 0 and max ki range 2
+* --> min ki range 0 and max ki range 3 hojaegiii
+and jse hi ( aegaaa : min+1 and max+1 hojaegii and if min==0 || max==0 hoga tbhi truee hoga vrnaa ni thats the approach bhaii
+
+bss ek edge case dhyaan rkhnaa bhaii ki max kbhi -1 ni hona chahiee kyuki vo hgya meanss aage koi valuee h hi ni abhi tk hum min ko -1 se 0 me kyu krre the coz we knew ki aage max me kch to valuee h kch to kaam chl jaega but agar max hi -1 hojaegaa meanss holiaa kaam nikl aao thats it false
+
+so converted recursive to linear so tc:0(n) and sc:0(1) thats itt
+ */
+
+class ValidParanthesis {
+    public boolean checkValidString(String s) {
+        int min=0;
+        int max=0;
+
+        for(int i=0;i<s.length();i++){
+            if(s.charAt(i)=='('){
+                min=min+1;
+                max=max+1;
+            }else if(s.charAt(i)==')'){
+                min=min-1;
+                max=max-1;
+            }else{
+                min=min-1;
+                max=max+1;
+            }
+
+            if(min<0){min=0;}
+            if(max<0){return false;}
+        }
+        return min==0;
+    }
+}

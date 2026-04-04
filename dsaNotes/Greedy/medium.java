@@ -520,3 +520,6 @@ public int minPlatform(int arr[], int dep[]) {
 
 tc: (2nlogn + 2n ki dono array me traverse krre ho ap) so 2 (nlogn+n)
  */
+
+/*
+ */
