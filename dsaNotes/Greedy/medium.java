@@ -521,5 +521,104 @@ public int minPlatform(int arr[], int dep[]) {
 tc: (2nlogn + 2n ki dono array me traverse krre ho ap) so 2 (nlogn+n)
  */
 
-/*
+/* candy qosan
+
+bhaii terko array di hui h candy ki condition iss hrr bcche ko ek ek candy toh milni chahiee + apne neighbour se zyada milni chahiee agar vo neighbour bda h tohh both left and right check kroww
+lc : 135
+
+eg: 1,2,3 --> 1 ko milegi 1 and then 2 ko zyada milni chahiee toh 2 milegi and 3 ko milegi 3 so total 6 hogyi
+    ye hmne check kiaa sirf left neighbour se if right se dkhu toh : 3 ko milskti h 1,1,1 min but isme dono side dkhnaa thaa toh hmne uprr vala leliaa ki max lelo utne me kaam chl jaegaa
+
+    eg2: 1,3,2,1 --> left se dkhogee and right se dkhoge to anss 7 aegaa ki itni to lgegi hi lgegii
+
+brute approach kyaa hoskti ?
+consider array : [0,2,4,3,2,1,1,3,5,6,4,0,0] iska left se check kroge tohh aega 1,2,3,1,1,1,1,2,3,4,1,1,1 and right se kroge to aega 1,1,4,3,2,1,1,1,1,3,2,1,1 and bs inka max lelo kyuki left ko satsfy krra hoga toh vo right ko bhi krr hi rha hoga thatss itt
+so bss good baatcheet hogyiii yeee hgya anss
+
+tc: 0(3n) and sc:0(2n) 
+
+public int candy(int[] ratings) {
+        int n = ratings.length;
+
+        int[] left = new int[n];
+        int[] right = new int[n];
+
+        // Step 1: initialize
+        for (int i = 0; i < n; i++) {
+            left[i] = 1;   //or simply first and last element ko 1 krdoo bss thats it 
+            right[i] = 1;
+        }
+
+        // Step 2: left → right
+        for (int i = 1; i < n; i++) {
+            if (ratings[i] > ratings[i - 1]) {
+                left[i] = left[i - 1] + 1;
+            }
+        }
+
+        // Step 3: right → left
+        for (int i = n - 2; i >= 0; i--) {
+            if (ratings[i] > ratings[i + 1]) {
+                right[i] = right[i + 1] + 1;
+            }
+        }
+
+        // Step 4: take max
+        int total = 0;
+        for (int i = 0; i < n; i++) {
+            total += Math.max(left[i], right[i]);
+        }
+
+        return total;
+    }
+
+optimisation? reduce the sc now 
+bhai aisa bhi to krr skte h na hum ki right array ki zrurt hi naa pde: dekh first loop me left store krloww but right me naa store naa krw bss value nikaalo and apnaa max krdo thats itt 
+
+public int candy(int[] ratings) {
+        int n = ratings.length;
+
+        int[] left = new int[n];
+
+        // Step 1: initialize
+        left[0] = 1;
+
+        // Step 2: left → right
+        for (int i = 1; i < n; i++) {
+            if (ratings[i] > ratings[i - 1]) {
+                left[i] = left[i - 1] + 1;
+            } else {
+                left[i] = 1;
+            }
+        }
+
+        // Step 3: right → left (no array, just variable)
+        int right = 1;
+        int total = Math.max(left[n - 1], right);
+
+        for (int i = n - 2; i >= 0; i--) {
+
+            if (ratings[i] > ratings[i + 1]) {
+                right = right + 1;
+            } else {
+                right = 1;
+            }
+
+            total += Math.max(left[i], right);
+        }
+
+        return total;
+    } this will be my code with 
+
+    tc: 0(2n) and sc:0(n) hogyi butt more reduce the space complexity so how can uu?
+
+more optimised?
+using concept of slopee bhaii simple sii baat h terii jitni bhi valuesss thi naa uska slope typee bnalee toh eventually curve sa bnn jaegaa heina?
+ab shuru krr incline me ek ek bdhaata jaa and ese hi jb decline aae toh niche se start krr taki - me naa jae values vahi btt yaa toh 1,2,3,4,5 niche se kruu yaaa uprr se ek hi baat h heinaa
+toh upar se hi chalu krdio jb peak aae and apnaa jb decline ka max aae toh peak se change krlena taki dono ko satisfy kre and then
+
+bhaii ese hi same plateau h toh 1,1 leloo and if ni h toh apnaa janaab curve ka again calculate krowww good approach this iss
+
+tc:0(n) and sc:0(1)
  */
+
