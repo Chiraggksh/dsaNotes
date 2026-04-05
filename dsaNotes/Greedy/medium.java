@@ -356,6 +356,34 @@ class NonOverlapping {
     }
 }
 
+/* merge intervals
+class Solution {
+    public int[][] merge(int[][] intervals) {
+        Arrays.sort(intervals,(a,b)->
+        (a[0]==b[0])?(a[1]-b[1]):(a[0]-b[0])
+        );
+
+        List<int[]> list=new ArrayList<>();
+        int current[]=intervals[0];
+
+        for(int i=1;i<intervals.length;i++){
+            if(intervals[i][0]<=current[1]){ //<= hoga not just <
+                current[1]=Math.max(current[1],intervals[i][1]);
+            }else{
+                list.add(current); //ye important edge case h ki yee toh add krdena vrna end vala rehjaegaa bhamiyaaa 
+                current=intervals[i];
+            }
+            
+
+        }
+        list.add(current);
+
+        return list.toArray(new int [list.size()][]);
+        
+    }
+} ye logic toh terko aata h bss implementation me dikkt huii baaki toh sbb sorted h 
+ */
+
 /* Insert intervals:
 bhaii interval array di hui h terko jse [[1,3][6,9]] non overlapping h yee ek dusre se now u have a new interval : [2,5] tjhe ye intervals ke beech me add krna h such that non overlapping hi rhee
 and if overlapp aata h toh inko combine krkee likhnaa h more simple now
