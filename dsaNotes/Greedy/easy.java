@@ -262,3 +262,47 @@ class ValidParanthesis {
         return min==0;
     }
 }
+
+/* Fractional Knapsack
+
+bhaii terko array di hui h jisme ek toh bag h W weight kaa and your work iss to maximise its profit 
+eg: 100,20 60,10 100,50 200,50 yee h value and uski weight and u can also take fraction of the items hence fractional knapsack and weight given is 90
+
+bhaii vahi ratio lele so that ek ki real valuee pta lge and then we can sort descending one se and can keep on adding profits
+
+class Item {
+    int value, weight;
+
+    Item(int value, int weight) {
+        this.value = value;
+        this.weight = weight;
+    }
+}
+
+class Solution {
+
+    public static double fractionalKnapsack(int capacity, Item[] items) {
+        
+        // Sort items based on value/weight ratio in descending order
+        Arrays.sort(items, (a, b) -> 
+            Double.compare((double)b.value / b.weight, (double)a.value / a.weight)
+        );
+
+        double totalValue = 0.0;
+
+        for (Item item : items) {
+            if (capacity >= item.weight) {
+                // Take full item
+                totalValue += item.value;
+                capacity -= item.weight;
+            } else {
+                // Take fractional part
+                totalValue += ((double)item.value / item.weight) * capacity;   //always take double    
+                break; // knapsack is full
+            }
+        }
+
+        return totalValue;
+    }
+    tc: 0(nlogn+n) and sc:0(1) or 0(n) depending on case 
+ */
