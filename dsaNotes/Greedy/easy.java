@@ -1,6 +1,7 @@
 package dsaNotes.Greedy;
 import java.util.*;
 
+//dp valee solve krr: valid paranthesis, jump game 2, min coins, 
 
 /* Basics of greedy
 
@@ -305,4 +306,60 @@ class Solution {
         return totalValue;
     }
     tc: 0(nlogn+n) and sc:0(1) or 0(n) depending on case 
+ */
+
+/* Minimum coins lc 322
+bhai terko denominations di hui h coins ki ye ye chlege and amount de rkhi h your work iss ki kam se kam peso mee kaam bnjaeeee
+and sare peseee hojaeee sort if ni hue toh -1 krdoo
+
+eg: Example 1:
+
+Input: coins = [1,2,5], amount = 11
+Output: 3
+Explanation: 11 = 5 + 5 + 1
+Example 2:
+
+Input: coins = [2], amount = 3
+Output: -1
+Example 3:
+
+Input: coins = [1], amount = 0
+Output: 0
+
+how will u ? if u thinking ki mkc sort krleta hu and ye logic lgaduga ki max se jb tk hore h tb tk and modulus toh rukjaa eg deta hu 
+Example:
+coins = [1, 3, 4], amount = 6
+
+Greedy picks:
+
+4 → remaining 2
+1 + 1 → total coins = 3 ❌
+
+Optimal:
+
+3 + 3 → total coins = 2 ✅
+
+yee good edge case thaa 
+
+now striver explanation?
+
+yee mnee bina explanantion dkhheee code likha tha
+class Solution {
+    public int coinChange(int[] coins, int amount) {
+        Arrays.sort(coins, (a,b)-> b-a);
+        int count=0;
+
+        for(int i=0;i<coins.length;i++){
+            if(coins[i]<amount){
+                count+=amount/coins[i];
+                amount=amount%coins[i];
+            }
+            if(amount==0){return count;}
+        }
+        return -1;
+    }
+}
+
+but the thing isss it will fail so dp lgegaaa ismeee bhiii 
+
  */
