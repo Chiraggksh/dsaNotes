@@ -638,7 +638,7 @@ itni kyu load leni in cheezo kii ? --> simple apna
 tc:0(n) and sc:0(1)
  */
 
-class Solution {
+class Candy {
     public int candy(int[] ratings) {
         int n=ratings.length;
         int i=1;
