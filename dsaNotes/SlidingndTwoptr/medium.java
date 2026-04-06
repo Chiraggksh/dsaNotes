@@ -1,0 +1,60 @@
+package dsaNotes.SlidingndTwoptr;
+
+/* bhaii aaj hum sliding window ke patterns ki btt krteee h and templates they have
+
+1) constant window?
+jb bhi constant windoww ati h jseee arr di hui h [-1,2,3,3,4,5,-1] aisii kch u need to find max sum of 4 consequtive elements
+toh tu kyaa kregaaa vahi normal loop dimaag aayaa naa ek pointer rkh 0 prr and ek rkhh k-1 p and then loop lgake sum bnaleee
+
+fir while(right<n-1)--> sum me se minus hoga arr left and then left++ and then righr++ and sum me add hoga arr[right] thatss itt orr fir max variable me max lete rhoww as simple as that
+
+2) longest subarray / substring where <condition> aisa kchh hota h 
+ab ismee bht concepts aate h major recurring for eg:
+
+longest subarray with sum<=k aisa kchh toh generally 3 optimise hota h: brute, better and optimised
+
+brute me generate all subarray krdo vahi jo aapne arrays mee seekha thaa
+abb dkhh jseee iss subarray question me tu brute lgalegaa chal generate krlega subarrays but usme b optimisations schaa krr ki kyaa krr skte h khud soch if sum>k -- then u can simple break of the j loop no? considering all are positive
+
+template samee rhegii hrr questionss me
+
+better approach kya kehti h bhaii yehi ki 2 ptr approach lele l and r and generally right expand krta h and left contract krtaa h yee hoti h approach
+toh bss yehi krna hota h --> so tc: 0(n^2) lgriii hogiii but sunn right to manlia 0 to n chlegaa but leftt vala n^2 thodi chlegaa vo bhi toh sirf n elements traverse krr rha h so think nicely bss usmee kaam ata h so tc:0(2n) hoga
+
+but yee tha janaaab tera better approach
+
+so question is how we can optimise from 2n to n? letss see
+
+bhaii good approach lets just think about ittt tu is approach se right ++ krtee jara tha and sum<=k ki condition thi orr tera agya manle length 3 now u do right++ but isse sum>k hota h which is invalid
+so typically u were shrinking left but here im saying ki pura left mtt kaat left bss k sizee tk kaat means sirf ekk br add krdeee why? kyuki bhaii mjhe sirf length se matlab h
+agar mjhe 3 length milgyi h then why would i check and go for anything less than 3 right?
+ill take it easy and dkhuga agar 3 length prr koi sum milra h toh milraaa h vrnaa ni vrnaa m right++ krta jaugaa agar 3 p milgyaa toh right++ krugaa and then dkhugaa apna kaam smjhaa?
+
+so instead of while loop in left tu bss if condition lgadee so this would be our optimal solution in most of the cases 
+so tc:0(n) if they are asking all subarrays ya even subarrays then u cant do, tu yee bss length vale cases mee krr skta h
+kyukii if subarray dere h -> but checkk ki kya vo condition meet krr paegaa
+
+3) pattern 3: find no of subarrays where <condition>
+this problem will be solved using pattern 2 
+suppose u are asked find number of subarrays with sum==k so this is constant condition it becomes tough ki expand kru ya contract
+
+so u do this -> find no of subarray where sum is <=k -----> x
+                find no of subarray where sum is <=k-1-----> y 
+                and hmesha anss hogaa x-y
+will solve this later
+
+
+4) find shortest/minimum window where <condition>
+toh isme hum yahi krtee h rightt se jse hi condition miljati h toh hum left ko shrink krte rehte h krte krte h jb tk minimum ni hojataa and us minimum ko store krlete h thats itt
+
+ */
+
+/* maximum points u can obtain from cards
+bhaii terko array di hui h points ki= arr=[6,2,3,4,7,2,1,7,1] and 4 cards chahiee
+but the thing iss either u can take from starting or end thats itt like shuru me 1 leliaa and end vale 3 ya kse bhi but 4 hone chahiee so how will you?
+
+brute approach ye hogi ki ek ek krke sare condition check krra hu maybe take all 4 front, all 4 end, 3 front 1 end, 2 front 2 end aisa kch hrr case check kroo
+okayyy better approach koi bhi hoskti h it is first pattern: static sliding window
+
+toh hum kya krege hum shanti se aaege and ek ek krke elements check krege
+ */
