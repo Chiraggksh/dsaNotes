@@ -56,5 +56,36 @@ but the thing iss either u can take from starting or end thats itt like shuru me
 brute approach ye hogi ki ek ek krke sare condition check krra hu maybe take all 4 front, all 4 end, 3 front 1 end, 2 front 2 end aisa kch hrr case check kroo
 okayyy better approach koi bhi hoskti h it is first pattern: static sliding window
 
-toh hum kya krege hum shanti se aaege and ek ek krke elements check krege
+toh hum kya krege hum shanti se aaege and ek ek krke elements check krege phle shuru ke 4 lele and then shuru ke 3 and last ka 1 and left sum and right sum add krta rehh u can do that
+like teri sliding window left side shift horii h aisa krna h kchh
+
+so tc:0(k+k)= 0(2k) sc:0(1)
+ */
+
+class MaxCardPoints {
+    public int maxScore(int[] cardPoints, int k) {
+        int lSum=0;
+        int rSum=0;
+        int maxSum=0;
+
+        for(int i=0;i<k;i++){
+            lSum+=cardPoints[i];
+        }
+        maxSum=lSum;
+        int right=cardPoints.length-1;
+
+        for(int i=k-1;i>=0;i--){
+            lSum-=cardPoints[i];
+            rSum+=cardPoints[right--];
+            maxSum=Math.max(maxSum,lSum+rSum);
+
+        }
+
+        return maxSum;
+    
+    }
+}
+
+/* longest substring without repeating characters
+
  */
