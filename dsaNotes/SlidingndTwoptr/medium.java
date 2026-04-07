@@ -88,4 +88,105 @@ class MaxCardPoints {
 
 /* longest substring without repeating characters
 
+terko string di hui h bhaii just find longest substring of that but usme vahi ki repeating ni hona chahiee
+brute force kya kehta h vahi substring generate krow and then keep on finding the unique -- hash array ka use kro to check if character seen or not
+
+code will be this:
+public int lengthOfLongestSubstring(String s) {
+        int n = s.length();
+        int maxLen = 0;
+
+        for (int i = 0; i < n; i++) {
+            int[] hash = new int[256]; // ASCII characters
+
+            for (int j = i; j < n; j++) {
+                char ch = s.charAt(j);
+
+                // if already exists → break
+                if (hash[ch] == 1) {
+                    break;
+                }
+
+                hash[ch] = 1; // mark as seen
+                maxLen = Math.max(maxLen, j - i + 1);
+            }
+        }
+
+        return maxLen;
+    } o(n^2) karib tc kchhh sc:0(256)
+
+yee tha mera approach 2 ptrr one:
+class Solution {
+    public int lengthOfLongestSubstring(String s) {
+        int left=0;
+        int n=s.length();
+        int max=0;
+        HashSet<Character> set=new HashSet<>();
+
+        for(int right=0;right<n;right++){
+            while(set.contains(s.charAt(right))){
+                set.remove(s.charAt(left));
+                left++;
+            }
+            set.add(s.charAt(right));
+            max=Math.max(max,right-left+1);
+
+        }
+        return max;
+    }
+}
+
+with using hashmap?
+public int lengthOfLongestSubstring(String s) {
+        HashMap<Character, Integer> map = new HashMap<>();
+
+        int left = 0;
+        int maxLen = 0;
+
+        for (int right = 0; right < s.length(); right++) {
+            char ch = s.charAt(right);
+
+            // If duplicate found → move left pointer
+            if (map.containsKey(ch)) {
+                left = Math.max(left, map.get(ch) + 1);
+            }
+
+            map.put(ch, right); // update latest index
+            maxLen = Math.max(maxLen, right - left + 1);
+        }
+
+        return maxLen;
+    } this will be the code and humneee brr brr traverse ni krna pdaa seedhaa directt hasharray
+
+now listenn bhaii as we knoww ki 256 hi ascii characters h toh rather than using hashmap we can use array as well jisse lookup faster hojaega as hashmap me lgti h hashing but isme ni
+
+public int lengthOfLongestSubstring(String s) {
+        int[] lastIndex = new int[256];  // ASCII size
+        
+        // Initialize all values to -1 (means not seen yet)
+        Arrays.fill(lastIndex, -1);
+
+        int left = 0;
+        int maxLen = 0;
+
+        for (int right = 0; right < s.length(); right++) {
+            char ch = s.charAt(right);
+
+            // If character seen before, move left pointer
+            if (lastIndex[ch] != -1) {
+                left = Math.max(left, lastIndex[ch] + 1);
+            }
+
+            // Update last seen index
+            lastIndex[ch] = right;
+
+            // Update max length
+            maxLen = Math.max(maxLen, right - left + 1);
+        } isse iski tc:
+
+    tc: 0(n) and sc:0(256)
+
+
+
+
  */
