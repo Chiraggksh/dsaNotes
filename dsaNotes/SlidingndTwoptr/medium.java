@@ -190,3 +190,38 @@ public int lengthOfLongestSubstring(String s) {
 
 
  */
+
+/* maximum consequtive ones 3
+
+bhaii u have been given an array : [1,1,1,0,0,0,1,1,1,1,0] and k=2
+teraa kaam ye h ki maximum length dede kitni possible h with ki 2 0 aaskte h usme ki unko 1 bnaaskta h
+isko dkho u can treat it as maximum length with atmost k zeroes right?
+
+toh iska brute with tc:0(n^2) and sc:0(1) hoga yee
+public int longestOnes(int[] nums, int k) {
+        int n = nums.length;
+        int maxLen = 0;
+
+        for (int i = 0; i < n; i++) {
+            int zeroCount = 0;
+
+            for (int j = i; j < n; j++) {
+                if (nums[j] == 0) {
+                    zeroCount++;
+                }
+
+                if (zeroCount > k) {
+                    break; // invalid window
+                }
+
+                maxLen = Math.max(maxLen, j - i + 1);
+            }
+        }
+
+        return maxLen;
+    }
+}
+
+now optimise?
+
+ */
