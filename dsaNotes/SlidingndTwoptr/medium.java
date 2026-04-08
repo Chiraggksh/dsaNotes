@@ -89,6 +89,7 @@ class MaxCardPoints {
 /* longest substring without repeating characters
 
 terko string di hui h bhaii just find longest substring of that but usme vahi ki repeating ni hona chahiee
+abcabcbb -- output 3 h and pwwkew--3 output
 brute force kya kehta h vahi substring generate krow and then keep on finding the unique -- hash array ka use kro to check if character seen or not
 
 code will be this:
@@ -223,5 +224,39 @@ public int longestOnes(int[] nums, int k) {
 }
 
 now optimise?
+sliding window approach usee krr jo krte aare h
+
+public int longestOnes(int[] nums, int k) {
+        int left = 0;
+        int zeroCount = 0;
+        int maxLen = 0;
+
+        for (int right = 0; right < nums.length; right++) {
+            
+            if (nums[right] == 0) {
+                zeroCount++;
+            }
+
+            // shrink window if zeros exceed k
+            while (zeroCount > k) {
+                if (nums[left] == 0) {
+                    zeroCount--;
+                }
+                left++;
+            }
+
+            // update max length
+            maxLen = Math.max(maxLen, right - left + 1);
+        }
+
+        return maxLen;
+    }
+tc: 0(2n)
+
+most optimal solution?
+listen bhaii jo tu priority queue ka schrha tha naaa vo ithink work ni krega kyuki : logn lgta h toh total nlogn aegi tc
+it would be better if u use queue data structure for that 
+
+orr rather ds use krne ki zrurt hi ni pencho
 
  */
