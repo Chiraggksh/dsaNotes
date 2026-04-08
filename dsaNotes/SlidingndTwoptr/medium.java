@@ -258,5 +258,63 @@ listen bhaii jo tu priority queue ka schrha tha naaa vo ithink work ni krega kyu
 it would be better if u use queue data structure for that 
 
 orr rather ds use krne ki zrurt hi ni pencho
+striver bhaii bolre h same vahi approach use kro optimisation vaali it would help you a lott --> ki jse hi max length milgyi h orr agar left++ krna hi h toh ek brr krow bss
+max len se zyadaa hona chahieee milna chahiee toh vrnaa ni milega
 
+isse tc: 0(2n) se 0(n) me ajaegiii simplee and sc:0(1)
+
+class Solution {
+    public int longestOnes(int[] nums, int k) {
+        int left=0;
+        int maxLen=0;
+        int n=nums.length;
+        int count=0;
+
+        for(int right=0;right<n;right++){
+            if(nums[right]==0){
+                count++;
+                if(count>k){
+                    if(nums[left]==0){count--;} //this will break kyuki tu tbhi bdharha h apne left ko jb right me 0 aara h and add horahaa h but maanle agarr tera 1 aagyaa toh tuu toh left bdha hi ni rha or agar left ni bdhega toh vahi optimal approach phoch hi ni paegaa 
+                    left++;
+
+                }
+
+            }
+
+               if(count<=k){
+                maxLen=Math.max(maxLen,right-left+1);
+            }
+        }
+
+        return maxLen;
+    }
+}
  */
+
+class ConsequtiveOnes3 {
+    public int longestOnes(int[] nums, int k) {
+        int left=0;
+        int maxLen=0;
+        int n=nums.length;
+        int count=0;
+
+        for(int right=0;right<n;right++){
+            if(nums[right]==0){
+                count++;
+            }
+
+            if(count>k){
+                    if(nums[left]==0){count--;} 
+                    left++;
+
+                }
+
+               if(count<=k){
+                maxLen=Math.max(maxLen,right-left+1);
+            }
+        }
+
+        return maxLen;
+    }
+}
+
