@@ -413,3 +413,71 @@ class FruitintoBasket {
     }
 
 }
+
+/* number of substrings containing all 3 characters
+bhaii kchni h simple terko string di hui h with characters only a,b and c ab tera kaam ye h ki inme se number of substring dkhni h (dhyaan rhe not length max but number of substring jisem atleast 1-1 brr toh abc aara h)
+
+so how will you?
+dekhh brute toh vahi ki generate all substring and hasharray me a,b,c rkhlo and if hash[a]+b+c aisa krke 3 ajaee then apna count++ krdo and 0(n^2) me ajaegaa
+can u optimise brute force?? yesss we cannn:  
+
+public int numberOfSubstrings(String s) {
+        int n = s.length();
+        int count = 0;
+
+        for (int i = 0; i < n; i++) {
+            int[] freq = new int[3]; // for 'a', 'b', 'c'
+
+            for (int j = i; j < n; j++) {
+                char ch = s.charAt(j);
+
+                // update frequency
+                freq[ch - 'a']++;
+
+                // check if all 3 exist
+                if (freq[0] > 0 && freq[1] > 0 && freq[2] > 0) {
+                    count++;
+                }
+            }
+        }
+
+        return count;
+    }
+
+now optimisation of brute
+okay so subtle optimisation krrskte h not for all
+like aaaaaaaa me fail krjaega as it will traverse full but we can instead of brr brr count++ krna jse hi count==3 hojata h we can just do count+=(n-j) and simply break out of loop as aage substring toh valid hongii hi
+so simplee
+
+optimisee?
+broo one of the besttt wayy now yee tu forward way se bhi krr skta h and backward way se bhi krr skta h: mjhe kya chahiee ek string h naa toh uske ki minimum windoww possible kitni h and agar vo h toh usse aage/piche ki bhi count hogi hi right?
+
+for eg:
+bbacba : take character c we can see ki minimum possible substring will be bac and bbac hence idx+1 count hojaegaaa
+tohh bss bhaii ese hi hrr character kaa check krte jaegee from left to right 
+map me value update : if map me -1 h toh ni krege vrnaaa apnaa value update hoti rhegi and usme count hojaegaa minidx+1 hota rhegaa
+
+good approach this is if we need to find substring nd u can just use array rather than hashmap
+
+tc:0(n)
+ */
+
+class NumberofSubstring {
+    public int numberOfSubstrings(String s) {
+        int lastSeen[]={-1,-1,-1};
+        int n=s.length();
+        int count=0;
+
+        for(int i=0;i<n;i++){
+            char ch=s.charAt(i);
+            lastSeen[ch-'a']=i;
+
+            if(lastSeen[0]!=-1 && lastSeen[1]!=-1 && lastSeen[2]!=-1){ //can also ommit this check
+                count+=Math.min(lastSeen[0],Math.min(lastSeen[1],lastSeen[2]))+1;
+
+            }
+
+        }
+        return count;
+    }
+}
