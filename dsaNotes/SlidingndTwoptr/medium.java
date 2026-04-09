@@ -1,4 +1,5 @@
 package dsaNotes.SlidingndTwoptr;
+import java.util.*;
 
 /* bhaii aaj hum sliding window ke patterns ki btt krteee h and templates they have
 
@@ -318,3 +319,97 @@ class ConsequtiveOnes3 {
     }
 }
 
+/* fruits in basket
+
+are bhaii terko trees ki array di hui h : [3,3,3,1,2,1,1,2,3,3,4] ye h array and your work is to
+ki ye tree ye types bnata h so u have to put them in 2 baskets bss vahi h recurring hone chahiee ye ni ki alg alg krke daldieee
+
+for eg 3,3,3,1 -> one possible option is this
+1,2,1,1,2 -> another possible option is this aisaa krr skte h
+
+so this question can be trimmed to max length of subarray with 2 different numbers thats itt
+okay so naive brute force vahi bhaii ki m toh schrha tha ek ek krkee list1 and list2 me add krdo but aisa kyuu krna h bhaii?
+
+simple apna set data structure lele and add krtaa rehh thatss itt
+public int totalFruit(int[] fruits) {
+    int n = fruits.length;
+    int maxLen = 0;
+
+    for (int i = 0; i < n; i++) {
+        HashMap<Integer, Integer> map = new HashMap<>();
+
+        for (int j = i; j < n; j++) {
+            // add fruit
+            map.put(fruits[j], map.getOrDefault(fruits[j], 0) + 1);
+
+            // check distinct count
+            if (map.size() <= 2) {
+                maxLen = Math.max(maxLen, j - i + 1);
+            } else {
+                break; // more than 2 types → stop this subarray
+            }
+        }
+    }
+
+    return maxLen;
+}
+
+tc:0(n^2) and sc:0(3) constant rhegii thats itt and apnaa yee hashmap ki jagah hashset bhi leeskte h humm
+
+to optimise we will use sliding window pattern and isme as we cant do hashset ki remove krega toh zruri thodi aage ni aage hoga window ke hence not better
+so better use hashmap jisme tu freq store krra h and when left se ++ krte krte u reduce its freq jse hi 0 hojata h then u remove itt isse tera easy hojata h workkk
+
+so with tc:0(2n) and sc:0(3)
+this is the while one code
+class Solution {
+    public int totalFruit(int[] fruits) {
+        int left=0;
+        int maxLen=0;
+        int n=fruits.length;
+
+        HashMap<Integer,Integer> map=new HashMap<>();
+
+        for(int right=0;right<n;right++){
+            map.put(fruits[right],map.getOrDefault(fruits[right],0)+1);
+            while(map.size()>2){
+                map.put(fruits[left],map.get(fruits[left])-1);
+                if(map.get(fruits[left])==0){
+                    map.remove(fruits[left]);
+                }
+                left++;
+            }
+
+            maxLen=Math.max(maxLen, right-left+1);
+        }
+
+            return maxLen;
+    }
+
+}
+ */
+
+class FruitintoBasket {
+    public int totalFruit(int[] fruits) {
+        int left=0;
+        int maxLen=0;
+        int n=fruits.length;
+
+        HashMap<Integer,Integer> map=new HashMap<>();
+
+        for(int right=0;right<n;right++){
+            map.put(fruits[right],map.getOrDefault(fruits[right],0)+1);
+            if(map.size()>2){
+                map.put(fruits[left],map.get(fruits[left])-1);
+                if(map.get(fruits[left])==0){
+                    map.remove(fruits[left]);
+                }
+                left++;
+            }
+            if(map.size()<=2){
+            maxLen=Math.max(maxLen, right-left+1);}
+        }
+
+            return maxLen;
+    }
+
+}
