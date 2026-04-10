@@ -416,6 +416,7 @@ class FruitintoBasket {
 
 /* number of substrings containing all 3 characters
 bhaii kchni h simple terko string di hui h with characters only a,b and c ab tera kaam ye h ki inme se number of substring dkhni h (dhyaan rhe not length max but number of substring jisem atleast 1-1 brr toh abc aara h)
+eg "abcabc" -> 10 and "aaacb"-> 3 and "abc"-> 1
 
 so how will you?
 dekhh brute toh vahi ki generate all substring and hasharray me a,b,c rkhlo and if hash[a]+b+c aisa krke 3 ajaee then apna count++ krdo and 0(n^2) me ajaegaa
