@@ -482,3 +482,122 @@ class NumberofSubstring {
         return count;
     }
 }
+
+/* longest repeating character replacement
+bhai terko string di hui h simplee -> AABABBA in uppercase letters ab tera kaam ye h ki inmee se k=2 means 2 letters ko tu change kr skta h however u like and you have to find maximum length subarray
+
+okayy so brute force kya khegaa ki generate all substrings right? and jb substrings bnjaee thenn m kse pta kruga kinko change krna h it would be length-maxFreq of character
+bhaii bss needed this tweak and everything got sorteed
+
+apna brute code with tc:0(n^2) and sc:0(26) hogaa ye:
+public int characterReplacement(String s, int k) {
+        int n = s.length();
+        int maxLen = 0;
+
+        for (int i = 0; i < n; i++) {
+            int[] freq = new int[26]; // hash array
+            int maxFreq = 0;
+
+            for (int j = i; j < n; j++) {
+                char ch = s.charAt(j);
+                freq[ch - 'A']++;
+
+                maxFreq = Math.max(maxFreq, freq[ch - 'A']);
+
+                int windowSize = j - i + 1;
+
+                if (windowSize - maxFreq <= k) {
+                    maxLen = Math.max(maxLen, windowSize);
+                }else{break;}
+            }
+        }
+
+        return maxLen;
+    }
+
+now optimal using sliding window:
+bhaii vahi ki ek ek krkee apnaa hasharray ya map me dalta rehhh counting and update maxfreq and check if condition<=k tb toh max lelgaa and if nhi h 
+toh left++ hoga but usme map me change aegaa and maxfreq bhi cross check hogi by checking max element in hashmap brr brrr
+nd thats how u will be getting your answer
+
+class Solution {
+    public int characterReplacement(String s, int k) {
+        int[] freq = new int[26];
+        int left = 0;
+        int maxLen = 0;
+
+        for (int right = 0; right < s.length(); right++) {
+            freq[s.charAt(right) - 'A']++;
+
+            // recompute maxFreq every time
+            int maxFreq = getMax(freq);
+
+            // shrink until valid
+            while ((right - left + 1) - maxFreq > k) {
+                freq[s.charAt(left) - 'A']--;
+                left++;
+
+                // recompute again after shrinking
+                maxFreq = getMax(freq);
+            }
+
+            maxLen = Math.max(maxLen, right - left + 1);
+        }
+
+        return maxLen;
+    }
+
+    // helper to find max frequency in array
+    private int getMax(int[] freq) {
+        int max = 0;
+        for (int i = 0; i < 26; i++) {
+            max = Math.max(max, freq[i]);
+        }
+        return max;
+    }
+}
+
+isse iski tc: 0(n+n)*26 and sc:0(26)
+
+but isme ek good approachhh
+there is not need to scan like u are doing extra 0(26) uk whyy??
+hum scan islie krr rhe h taki maxfreq ki value update hoke ajae right? ki chotu hojae but ek btt btaaa lets just see agar hme already value milri h maxx toh hme usse behtr hi chahie right?
+or agar hum maxlen bdhaege and maxfreq ghtaege toh vo toh vse bhi contribute ni kregii hmare solution me eg 4-2<=k valid where k=2
+5-2!<=k so invalid ab agar manle mjhe chahieee max toh m 6 bdhauga but maxfreq ko same rkhaa ya chotu kiaa toh bkchdi hi hogi solution me koi contribution ni aegaaa hence i think ache se nd ni ghataara
+
+okayy so agar manlee tu bdhataa h and teri condition match ni hoti toh tu kch extra scanning ni krra rather u just reduce its value in hasharray and just left++ isse ye hoga jb bhi new element aegaa
+orr add hogaa uski maxfreq b update hogi right tohh vo maxfreq usme update krleegaa as hme to abb bdi hi chahiee no?
+
+so one of the good approach this iss
+tc:0(n) and sc:0(26)
+ */
+
+class CharacterReplacement {
+    public int characterReplacement(String s, int k) {
+       int left=0;
+       int maxFreq=0;
+       int maxLen=0;
+       int n=s.length();
+       int hash[]=new int[26];
+
+       for(int right=0;right<n;right++){
+        char ch=s.charAt(right);
+        hash[ch-'A']++;
+        maxFreq=Math.max(maxFreq,hash[ch-'A']);
+
+        int len=(right-left+1);
+
+        if(len-maxFreq>k){
+            hash[s.charAt(left)-'A']--;
+            left++;
+        }
+
+        if(len-maxFreq<=k){
+            maxLen=Math.max(maxLen,right-left+1);
+        }
+
+       }
+
+       return maxLen; 
+    }
+}
