@@ -601,3 +601,69 @@ class CharacterReplacement {
        return maxLen; 
     }
 }
+
+/* binary subarray with sum
+
+bhai terko ek to binary subarray di h 0,1 mee and your goal is to find number of all subarrays where sum=k ab yee dkhhh usme thaa k brabrr aegaa tohh normal arrays me we did brute, optimal, and better jisme hashing and 2 ptr lge the right?
+ye bhi same hi problem h toh we could have used hashing example
+
+but as they are binary so we will optimise it further usme tha tc:0(n) and sc:0(n) ab optimal me tc to same hi rhegi we can better sc 
+toh na external ds lena naa kch krna so kyaa krrskte h hum exactlyyyy 2 ptr approach
+
+bhaii sbse pehle jitni 2 ptr approach hmne seekhi h hm lgate h 
+eg lele [1,0,0,1,1,0] ab isme hme number of subarrays chahie not length 
+toh agar normal pattern se chelga phle aegaa ans if sum==k dkhrha hu toh 1,0,0,1 okayy good count++ then 1,0,0,1,1 aya so ab left bdhega and left -- hokee bnjaega 0,0,1,1 ab jse hi 2 hgya count ++ hojaega
+and right ++ hojaegaa but ek btt btaa dont u think we missed out on some cases?
+
+ab bhaiii ans me 0,0,1 and 0,1 toh count kiaa hi ni hmnee -- in that case it was working because hme chahiee thi max length not ki count dedo ; if count chahie hme toh ache se sare subarrays dkhne hongee
+so how can we?
+
+ab dkh isme dikkt islie ai ki sum==goal dkhrha hu so we dont know ki right++ kre ya left++ kre
+but what if we try with subarrays sum<=k and sum<=k-1 and then minus krdoww ans
+lets try if it works or not
+
+eg: [1,0,0,1,1,0] ab isme hmara goal h to count sum<=k subarray toh m start krta hu right 0 se
+1 -> count+=1
+1,0 -> valid h toh number of array [1] and [1,0] so count+=length
+and apna so on count length krte krtee phochgyaa tu maanle 1,0,0,1,1 ab m kruga left++ then 0,0,1,1 isme sum<=k subarray dkhni thi tohh simple si btt iske all possible ans
+count+=4 : 0,0,1,1  0,1,1   1,1   1
+aisa krr skte h and thats howw hmara sum<=k ka anss ajaegaa right?
+
+bs ek edge case lgadena ki if goal<0 return 0
+
+tc:0(2*2n) ik compromised butt vahi h ki and sc:0(1)
+isme ek btt dhyaan de chaahe binary ho yaa naa ho yee work kregaa ye vaali approach if u can think of good 
+
+ */
+
+class NumberSubarrayWithSum {
+    public int numberSubarrays(int arr[], int goal){
+        if(goal<0){return 0;}
+        int n=arr.length;
+        int left=0;
+        int count=0;
+        int sum=0;
+
+        for(int right=0;right<n;right++){
+            sum+=arr[right];
+            while(sum>goal){
+                sum-=arr[left];
+                left++;
+            }
+            if(sum<=goal){
+                count+=(right-left+1);
+            }
+
+        }
+
+        return count;
+    }
+
+    public int numSubarraysWithSum(int[] nums, int goal) {
+        int a=numberSubarrays(nums,goal);
+        int b=numberSubarrays(nums,goal-1);
+        return a-b;
+
+        
+    }
+}
