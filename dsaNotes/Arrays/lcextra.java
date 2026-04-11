@@ -57,6 +57,6 @@ class MinimumDistance {
             }
         }
 
-        return result >= n ? -1 : 2 * result;
+        return result >= n ? -1 : 2 * result; //br brr 2 se multiply na krow simple end me krdenaa jb need ho
     }
 }
