@@ -60,3 +60,28 @@ class MinimumDistance {
         return result >= n ? -1 : 2 * result; //br brr 2 se multiply na krow simple end me krdenaa jb need ho
     }
 }
+
+//Triangle rule - normal basic maths : lc 3899
+class InternalAngles {
+    public double[] internalAngles(int[] sides) {
+        int a = sides[0];
+        int b = sides[1];
+        int c = sides[2];
+
+        // Triangle validity check if the sum of 2 sides is greater than the third one
+        if (a + b > c && b + c > a && c + a > b) {
+
+            // Law of Cosines ye tb use hotaa h jbb sides teeno di hui ho and we have to find the angle
+            double angleA = Math.acos((b*b + c*c - a*a) / (2.0 * b * c)) * (180 / Math.PI);
+            double angleB = Math.acos((a*a + c*c - b*b) / (2.0 * a * c)) * (180 / Math.PI);
+            double angleC = Math.acos((a*a + b*b - c*c) / (2.0 * a * b)) * (180 / Math.PI);
+
+            double[] result = new double[]{angleA, angleB, angleC};
+
+            Arrays.sort(result);
+            return result;
+        }
+
+        return new double[0];
+    }
+}
