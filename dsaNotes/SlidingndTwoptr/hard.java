@@ -290,3 +290,107 @@ class MINWINDOW {
 
     }
 }
+
+/* minimum window subsequence : bhaii terko abb new concept h subsequence chahiee not substring 
+
+subsequence means characters must appear in order but aisa ni ki sequence me hi aarhee ho
+
+class GfG {
+
+    // function to check if s2 is a subsequence of sub
+    static boolean isSubsequence(String sub, String s2) {
+        int i = 0, j = 0;
+        while (i < sub.length() && j < s2.length()) {
+            if (sub.charAt(i) == s2.charAt(j)) j++;
+            i++;
+        }
+        return j == s2.length();
+    }
+
+    // function to find the smallest substring of s1
+    // containing s2 as subsequence
+    static String minWindow(String s1, String s2) {
+        int n = s1.length();
+        String ans = "";
+        int minLen = Integer.MAX_VALUE;
+
+        for (int start = 0; start < n; start++) {
+            for (int end = start; end < n; end++) {
+                String sub = s1.substring(start, end + 1);
+                if (isSubsequence(sub, s2)) {
+                    if (sub.length() < minLen) {
+                        minLen = sub.length();
+                        ans = sub;
+                    }
+                    // no need to extend further for this start
+                    // as we want smallest
+                    break;
+                }
+            }
+        }
+        return ans;
+    }
+
+}
+
+ye toh hoga mera brute approach tc: 0(n^3) and sc:0(1)
+
+ab 2 ptr approach
+The idea is to iterate through s1 and, for each position where the first character of s2 matches, move forward with two pointers to find the complete subsequence s2.
+Once matched, backtrack from the end position to shrink the window to the smallest substring that still contains s2 as a subsequence.
+Track the minimum-length substring found and update it whenever a smaller one is discovered.
+If no match is found, return an empty string.
+
+class GfG {
+
+    static String minWindow(String s1, String s2) {
+        int n = s1.length();
+        int m = s2.length();
+        String ans = "";
+        int minLen = Integer.MAX_VALUE;
+
+        for (int i = 0; i < n; i++) {
+            // find starting point where s1[i] matches s2[0]
+            if (s1.charAt(i) == s2.charAt(0)) {
+                int p1 = i, p2 = 0;
+
+                // move forward until s2 is matched
+                while (p1 < n && p2 < m) {
+                    if (s1.charAt(p1) == s2.charAt(p2)) p2++;
+                    p1++;
+                }
+
+                // if we matched all characters of s2
+                if (p2 == m) {
+                    // last matched index
+                    int end = p1 - 1;
+                    p2 = m - 1;
+
+                    // backtrack to find minimal starting index
+                    while (end >= i) {
+                        if (s1.charAt(end) == s2.charAt(p2)) p2--;
+                        if (p2 < 0) break;
+                        end--;
+                    }
+
+                    int start = end;
+                    int len = p1 - start;
+                    if (len < minLen) {
+                        minLen = len;
+                        ans = s1.substring(start, start + len);
+                    }
+                }
+            }
+        }
+        return ans;
+    }
+
+    public static void main(String[] args) {
+        String s1 = "abcdebdde";
+        String s2 = "bde";
+        System.out.println(minWindow(s1, s2));
+    }
+}
+
+tc:0(n^2) and sc:0(1)
+ */
