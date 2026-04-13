@@ -484,7 +484,7 @@ class NumberofSubstring {
 }
 
 /* longest repeating character replacement
-bhai terko string di hui h simplee -> AABABBA in uppercase letters ab tera kaam ye h ki inmee se k=2 means 2 letters ko tu change kr skta h however u like and you have to find maximum length subarray
+bhai terko string di hui h simplee -> AABABBA in uppercase letters ab tera kaam ye h ki inmee se k=2 means 2 letters ko tu change kr skta h however u like and you have to find maximum length subarray with equal
 
 okayy so brute force kya khegaa ki generate all substrings right? and jb substrings bnjaee thenn m kse pta kruga kinko change krna h it would be length-maxFreq of character
 bhaii bss needed this tweak and everything got sorteed
@@ -612,11 +612,14 @@ toh na external ds lena naa kch krna so kyaa krrskte h hum exactlyyyy 2 ptr appr
 
 bhaii sbse pehle jitni 2 ptr approach hmne seekhi h hm lgate h 
 eg lele [1,0,0,1,1,0] ab isme hme number of subarrays chahie not length 
-toh agar normal pattern se chelga phle aegaa ans if sum==k dkhrha hu toh 1,0,0,1 okayy good count++ then 1,0,0,1,1 aya so ab left bdhega and left -- hokee bnjaega 0,0,1,1 ab jse hi 2 hgya count ++ hojaega
+toh agar normal pattern se chelga phle aegaa ans if sum==2 dkhrha hu toh 1,0,0,1 okayy good count++ then 1,0,0,1,1 aya so ab left bdhega and left -- hokee bnjaega 0,0,1,1 ab jse hi 2 hgya count ++ hojaega
 and right ++ hojaegaa but ek btt btaa dont u think we missed out on some cases?
 
 ab bhaiii ans me 0,0,1 and 0,1 toh count kiaa hi ni hmnee -- in that case it was working because hme chahiee thi max length not ki count dedo ; if count chahie hme toh ache se sare subarrays dkhne hongee
 so how can we?
+here we are using the concept of <= ya fir >= aisa kyuu? kyuki arrays me se subsets ke number sare is condition se nikal jaegee : m bss length count++ krrksta hu agar m == dkhrha hota toh length count++ ni krr pata coz i dont know
+ki equal honge bhi yaa ni but here im sure ki subarray h nd 2 elements ka sum<=aaraa h k kee toh obv h ek element ka sum chota ya equal hi aega bda toh hoga ni so all cases will be taken care of ese hi goal-1 nikaal lunga and then i can just subtract it
+good approach
 
 ab dkh isme dikkt islie ai ki sum==goal dkhrha hu so we dont know ki right++ kre ya left++ kre
 but what if we try with subarrays sum<=k and sum<=k-1 and then minus krdoww ans
@@ -629,7 +632,7 @@ and apna so on count length krte krtee phochgyaa tu maanle 1,0,0,1,1 ab m kruga 
 count+=4 : 0,0,1,1  0,1,1   1,1   1
 aisa krr skte h and thats howw hmara sum<=k ka anss ajaegaa right?
 
-bs ek edge case lgadena ki if goal<0 return 0
+bs ek edge case lgadena ki if goal<0 return 0 ----most important h bhaiii yee edge case 
 
 tc:0(2*2n) ik compromised butt vahi h ki and sc:0(1)
 isme ek btt dhyaan de chaahe binary ho yaa naa ho yee work kregaa ye vaali approach if u can think of good 
