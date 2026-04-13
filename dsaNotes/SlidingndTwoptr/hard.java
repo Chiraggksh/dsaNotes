@@ -105,3 +105,86 @@ public int longestSubstringKDistinct(String s, int k) {
         return maxLen;
     }
 }
+
+/* number of subarrays with k different integers:
+ki array di huiii h terko jsee : [1,2,1,3,4] now your work is to find number of subarrays jinme exactly k integers hone chahiee eg: 2,1,3 aisaa kch
+iska ans 3 h : 2,1,3    1,3,4   1,2,1,3 yeee hongeee
+
+ye hoga mera brute approach with n^2 and sc:0(n)
+import java.util.*;
+
+class Solution {
+    public int subarraysWithKDistinct(int[] nums, int k) {
+        int n = nums.length;
+        int count = 0;
+
+        for (int i = 0; i < n; i++) {
+            HashSet<Integer> set = new HashSet<>();
+
+            for (int j = i; j < n; j++) {
+                set.add(nums[j]);
+
+                // If distinct elements == k → valid subarray
+                if (set.size() == k) {
+                    count++;
+                }
+
+                // If more than k, no need to expand further
+                if (set.size() > k) {
+                    break;
+                }
+            }
+        }
+
+        return count;
+    }
+}
+
+so vahi we go with optimal sliding window and 2 ptr approach but here normal would not work
+eg: [2,1,1,1,3,4,3,2] --> agar manle m k=3 h so right 0 se start hogaa and 2,1,1,1,3 tk jaega hashmap add krte krte the moment in reaches 3 map size 3 hojata h toh count=1
+noww right ++ and greater hojaegaa so with logic while set size > k toh cut kregaa and aage jaega hence 2 removed and left reached 1
+now 1,1,1,3,4 is valid so count++ hojaega noww reaches 3 again count ++ then 2 p aakee it will again start from left and jbtk km ni hojataa map se htaegaaa 1 reduce kregaa
+
+but heree ek btt btaaa dont u think it missed out on a lot of cases?
+vahi 1,1,1,3,4 liaa it could have taken 1,1,3,4 and 1,3,4 as well but ni liaa and when we are not sure of ki left bdhau ya right bdhau hence we tweak our approach
+so same number of subarrays vali approach lgaoo
+
+tc: 0(2n*2) sc: 0(n)
+
+*/
+
+class SubarraysKDistinct {
+
+    public int helper(int nums[],int k){
+        if(k<0){return 0;}
+        int left=0;
+        int count=0;
+        int n=nums.length;
+        HashMap<Integer,Integer> map=new HashMap<>();
+
+        for(int right=0;right<n;right++){
+            map.put(nums[right],map.getOrDefault(nums[right],0)+1);
+
+            while(map.size()>k){
+                map.put(nums[left],map.get(nums[left])-1);
+                if(map.get(nums[left])==0){
+                    map.remove(nums[left]);
+                }
+                left++;
+            }
+
+            if(map.size()<=k){
+                count+=(right-left+1);
+            }
+        }
+
+        return count;
+    }
+
+    public int subarraysWithKDistinct(int[] nums, int k) {
+        int a=helper(nums,k);
+        int b=helper(nums,k-1);
+
+        return a-b;
+     }
+}
