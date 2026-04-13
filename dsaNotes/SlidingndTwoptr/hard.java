@@ -188,3 +188,105 @@ class SubarraysKDistinct {
         return a-b;
      }
 }
+
+/* minimum window substring 
+ example: s="ddaaabbca" and t="abc" terko minimum window dkhni h jisme yee sb satisfy hokee aaraa ho
+ again if t="abbc" hota toh terko minimum window me abbc hi dkhnaa h occurence bhi same honi chahieee
+
+ okay if u are thinking ki m hashmap me t store kruga and dusre me s ke store kruga but this would be trouble some better approach would be same hashmap me hi kroww
+ phlee t ke add krdoww: a->1, b->1, c->1 and then s se start kroww if ni milta then -1 krdoo else usme -1 krdo but agar h toh -1 ke sath sath count++ krdena coz jo window hm dkhre h means usme t ka element h koi
+ if count==t.size hojata h means hme milgya h apna kaam and we can break out of the loop and then size min store kroww and start and len ko dusri jagah store kroww taki generate krr paoo substring
+
+ this would be brute and iska code tc:0(n^2) and sc:0(256)
+
+ class Solution {
+    public String minWindow(String s, String t) {
+        int n = s.length();
+        String ans = "";
+        int minLen = Integer.MAX_VALUE;
+
+        for (int i = 0; i < n; i++) {
+
+            int[] freq = new int[128];
+
+            // fill t
+            for (char ch : t.toCharArray()) {
+                freq[ch]++;
+            }
+
+            int required = t.length();
+
+            for (int j = i; j < n; j++) {
+                char ch = s.charAt(j);
+
+                if (freq[ch] > 0) {
+                    required--;
+                }
+                freq[ch]--;
+
+                if (required == 0) {
+                    int len = j - i + 1;
+
+                    if (len < minLen) {
+                        minLen = len;
+                        ans = s.substring(i, j + 1); //or can just have store start idx
+                    }
+                    break;
+                }
+            }
+        }
+
+        return ans;
+    }
+}
+this would be our brute approach
+
+now optimal one: bhaiii simple si btt h : sliding window usee krrr abb
+approach yehi rhegi : eg" ddaaabbca and t=abc toh hashmap me ya array me store krlo t ke elements
+right se start hogaa and -- hota rhega and jse hi value greater aati h we will count++ and jse hi count==3 hojata h 
+or jb hme window miljaega then we will shrink with help of left and ++ krte jaegee and minimum window dhoondege
+
+tc:0(m+2n) sc:0(256)
+ */
+
+class MINWINDOW {
+    public String minWindow(String s, String t) {
+        int left=0;
+        int count=0;
+        int hash[]=new int[256];
+        int minLength=Integer.MAX_VALUE;
+        int m=t.length();
+        int n=s.length();
+        int startIdx=-1;
+
+        for(int right=0;right<m;right++){
+            char ch=t.charAt(right);
+            hash[ch]++;
+        }
+
+        for(int right=0;right<n;right++){
+            char ch=s.charAt(right);
+
+            if(hash[ch]>0){
+                count++;
+            }
+            hash[ch]--;
+
+            while(count==m){
+                if(minLength> right-left+1){
+                    minLength=right-left+1;
+                    startIdx=left;
+                }
+                char ch1=s.charAt(left);
+                hash[ch1]++;
+                if(hash[ch1]>0){count--;}
+                left++;
+
+
+            }
+        }
+
+        return startIdx==-1? "": s.substring(startIdx,startIdx+minLength);
+
+    }
+}
