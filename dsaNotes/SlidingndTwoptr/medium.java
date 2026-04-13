@@ -670,3 +670,47 @@ class NumberSubarrayWithSum {
         
     }
 }
+
+/* number of nice subarrays
+
+bhai terko array di hui h : 1,1,2,1,1 now your work is finding nice subarrays ki array me number of odd numbers k ke equal hone chahie
+not that u have to find their number and not their length
+
+ab ek bt btaa : how can u this is just a twisted version of previous problem ki number of odd ==k btane h so odd ko 1 manle and even ko 0 thats itt kaam bnjaegaa noo??
+lets tryyy
+same tc and same sc as above
+ */
+
+class NiceSubarrays {
+
+    public int helper(int nums[], int goal){
+        if(goal<0){return 0;}
+        int left=0;
+        int n=nums.length;
+        int count=0;
+        int sum=0;
+
+        for(int right=0;right<n;right++){
+            sum+=(nums[right]%2);
+
+            while(sum>goal){
+                sum-=nums[left]%2;
+                left++;
+            }
+
+            if(sum<=goal){
+                count+=(right-left+1);
+            }
+
+        }
+
+        return count;
+
+
+    }
+    public int numberOfSubarrays(int[] nums, int k) {
+        int a=helper(nums,k);
+        int b=helper(nums,k-1);
+        return a-b;
+    }
+}
