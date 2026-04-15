@@ -85,3 +85,77 @@ class InternalAngles {
         return new double[0];
     }
 }
+
+/* lc 3900 -- longest balanced substring after one swap
+isme sliding window wont be tidious hence we find this approach of storing in hashmap
+one thing is clear as of noww : ki balanced string chahiee toh 0 and 1 equal hone chahiee hence 0 ko -1 and 1 ko 1 treat kroww and in prefix sum check for prefix sum equal map me h ya ni to check (balanced string)
+ya fir prefix sum + 2 exist krta h yaa ni yaa fir prefixsum -2 exist krta h yaa niii to checkk ki maximum one swappp possible h yaa ni aisa kchh
+
+so this thing clearr hum hashmap se check krr skte h ye toh but the thingg iss ye kse dkhege ki swap possible bhi h yaa ni : dekh sbse phlee jitni brr vo element aara h sbkee store kralee thekee ab yee btaa jo tera ultimate solution h usme teri length kitni honi chahieee
+for eg agar ek substring me count1 zyadaa h .......toh m yee dkhugaa naa ki us substring ki length/2 should always be less than or equal to number of 0s total kyuki agar zyada huiii means yee h ki sare 0 andrr h and then 1s extra tb toh swap ni krr paege hum hence wont be calculated in the solution
+smjhaa?
+
+eg ke taur p agar length ari h 10 and mere pure ans me count0 5 h toh m yee kehskta hu 10 length me 4 0 honge and 6 1s honge kyuki 1 extra aare h na sorted and jse hi hmaraa length bda hojata h means 2 1s hi extra honge eg 12 hojati length toh dikkt hojati means 7 ones h and 5 zeroes h
+sare zeroes usmee aachuke h hence no chance of swapping islie voo use me nii aegaaa
+
+
+ */
+class LongestBalanced {
+    public int longestBalanced(String s) {
+        int n=s.length();
+        int prefixSum=0;
+        int maxLen=0;
+        HashMap<Integer,List<Integer>> map=new HashMap<>();
+        map.putIfAbsent(0,new ArrayList<>());
+        map.get(0).add(-1);
+
+        int count0=0;
+        int count1=0;
+
+
+        for(int i=0;i<n;i++){
+            if(s.charAt(i)=='0'){
+                count0++;
+            }else{
+                count1++;
+            }
+        }
+
+        for(int i=0;i<n;i++){
+            prefixSum+=s.charAt(i)=='0'? -1 : 1;
+
+            if(map.containsKey(prefixSum)){
+                maxLen=Math.max(maxLen, i-map.get(prefixSum).get(0));
+            }
+
+            if(map.containsKey(prefixSum-2)){
+                for(Integer j:map.get(prefixSum-2)){
+                    int len=i-j;
+                    if(len%2==0 && len/2<=count0){
+                        maxLen=Math.max(maxLen, i-j);
+                        break;
+
+                    }
+                }
+            }
+
+            if(map.containsKey(prefixSum+2)){
+                for(Integer j:map.get(prefixSum+2)){
+                    int len=i-j;
+                    if(len%2==0 && len/2<=count1){
+                        maxLen=Math.max(maxLen, i-j);
+                        break;
+
+                    }
+                }
+            }
+
+
+
+            map.putIfAbsent(prefixSum,new ArrayList<>());
+            map.get(prefixSum).add(i);
+        }
+
+        return maxLen;
+    }
+}
