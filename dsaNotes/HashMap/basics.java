@@ -48,5 +48,37 @@ class Solution {
 
  */
 
-/*
+/* missing element in range:
+bhaii terkoo range di hui h and array and your work is to ki low to high me konse element h jo ni h uss array mee
+so yaa toh set se krloww: ki set me daldo elements and then min to max ka loop and check if exists -- sort krne ki zrurt ni as already sorted itt iss
+iski tc: 0(n + high-low +1)
+
+class Solution {
+    public ArrayList<Integer> missingRange(int[] arr, int low, int high) {
+        // code here
+        HashSet<Integer> set=new HashSet<>();
+        int n=arr.length;
+        
+        for(int i=0;i<n;i++){
+            if(arr[i]>=low && arr[i]<=high){
+                set.add(arr[i]);
+            }
+        }
+        
+        ArrayList<Integer> ans=new ArrayList<>();
+        
+        for(int i=low;i<=high;i++){
+            if(!set.contains(i)){
+                ans.add(i);
+                
+            }
+        }
+        
+        return ans;
+    }
+} yee hmara codeee
+
+ya fir low se high tkk kaa array bnaloo --> same approach bhaii rather than having it saved in set : have array of low-high+1 and then tuu bss sbhi p traverse krr and apna add krde element if in range
+arr[el-low] aisa kch krkee 
+nd then low to high ka loop and then u can just check if !=1 h tohh bhaii htjaegaaaa
  */
