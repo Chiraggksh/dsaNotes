@@ -118,5 +118,31 @@ for(String key: map.keySet()){print key and map.get(key)} agar string and int ke
  */
 
 /* most frequent character:
+yee hashmap se hogaa and i have done this in one swapp -- hme max occuring character nikaalna tha and if same hoe to lexographically chotu hona chahie
 
+class Solution {
+    public char getMaxOccuringChar(String s) {
+        // code here
+        HashMap<Character,Integer> map=new HashMap<>();
+        int n=s.length();
+        int max=Integer.MIN_VALUE;
+        char ans=s.charAt(0);
+        
+        for(int i=0;i<n;i++){
+            char ch=s.charAt(i);
+            map.put(ch,map.getOrDefault(ch,0)+1);
+            if(max<map.get(ch) || (max==map.get(ch) && ch<ans)){
+                max=map.get(ch);
+                ans=ch;
+            }
+            
+            
+            
+        }
+        
+        return ans;
+        
+        
+    }
+}
  */
