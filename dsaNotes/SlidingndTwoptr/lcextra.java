@@ -1,7 +1,10 @@
 package dsaNotes.SlidingndTwoptr;
+import java.util.*;
 
 /* sliding window maximum approach -- leetcode 239
 bhai k elements me sliding window aegi my workk is to return max of them ki max nikal nikalkee aara ho in each window
+
+brute force: for i =0 to n m k tkk length bnauga and usme max krta jauga hence 0(n*k) tc
 
 so i thought of having this in priority queue ki hrr window ko pq me dalte jao and jse hi left++ hoe to remove krdo and right++ hoke us element ko add krdo and then we can have like arr me pq.peek() store kiee jare ho
 good approach it is but the thing is isme time limit exceed hogyiii
@@ -91,7 +94,59 @@ bhaii ab ek btt btaa merko chahiee uss window me maximum element right? ab ek bt
 isse ye hoga ki element hmesha max rhegaa orr chal ek btt bta for eg: 1,3,2,5 h array tohh 1,3,2 me max 3 h toh 1 htadoo kyuki ab naa to is window me kaam aega, naa agli me, naa kisimee
 soo ye approach is much good -- apna bhaii max se phle sare delete krdo and queue ka 0 element btadenaa simple as that
 
+bht imp concept
+monotonic increasing/decreasing stack, queue, dequeu etc
 
+eg: problem ye ai soch ki chal manlii teri baat maximum element hmesha 0th element pe paega but how we will make sure ki vo out of bound/ window ni hogyaa so for that we will store instead of numbers we will store indexess bhaii
+ismee dkhegaa to decrease hote jaara h soo we can say it is decreasing monotonic ab konsa ds lein?
+
+here is this thing: question me deque liaa h
+deque stands for doubly ended queue jaha pee tum -- can add from front, end ....can also remove from front and remove from end aisa kch means full control over both ends
+uk u can implement:
+
+Queue using deque
+Stack using deque
+but never vice versa
+
+implementation: Deque<Integer> dq = new ArrayDeque<>(); or can be done by new LinkedList<>() lkin usse faster yee h
+functions: dq.addFirst, addLast, removeFirst, removeLast, peekFirst(), peekLast() aisaa kchh
+
+for this question: element ek brr ara h and then ek brr remove hora h hence 0(n) while loop se confuse naa honaa
+so mere laaadle bhai whole story is like this:
+
+1) ek ek krke i=0 to n tkk jaooo, jb new element aata h toh uss deque me jitne bhi window se bhr hgye h unko btadoo phlee
+2) then apnaa nums [i] se chote jbtk h tb tkk pop krdoww
+3) push that element in deque
+4) then if i>=k-1 then means valid window h tohh frontleloo thats itt bhaii mere
+
+why not queue?
 
 
  */
+
+class MaxSlidingWindow {
+    public int[] maxSlidingWindow(int[] nums, int k) {
+        Deque<Integer> dq=new ArrayDeque<>();
+        int n=nums.length;
+        int arr[]=new int[n-k+1];
+        int idx=0;
+
+        for(int i=0;i<n;i++){
+            //while loop se ghabrana nii sirf ek hi brr add hora h and delete hora h 
+            while(!dq.isEmpty() && dq.peekFirst()<=i-k){
+                dq.removeFirst();
+            }
+
+            while(!dq.isEmpty() && nums[dq.peekLast()]<nums[i]){
+                dq.removeLast();
+            }
+
+            dq.add(i);
+
+            if(i>=k-1){
+                arr[idx++]=nums[dq.peekFirst()];
+            }
+        }
+        return arr;
+    }
+}
