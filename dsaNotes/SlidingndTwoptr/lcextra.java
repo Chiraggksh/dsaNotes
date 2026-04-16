@@ -120,6 +120,17 @@ so mere laaadle bhai whole story is like this:
 4) then if i>=k-1 then means valid window h tohh frontleloo thats itt bhaii mere
 
 why not queue?
+??????????    If someone is wondering why I didn't use a simple queue    ???????
+Just do a dry run on this simple example : 
+[1,3,1,2,0,5], K = 3
+
+queue = {1}
+
+queue = {3} ----> 3 popped element 1 from front because 3 > 1
+
+queue = {3, 1}
+
+queue = {3, 1} -> Now, 2 came and since we can only pop from front in queue, we won't be able to pop 3 because 3 > 2. This is the catch, if we had taken deque, we could delete 1 which is < 2.
 
 
  */
