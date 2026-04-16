@@ -82,3 +82,41 @@ ya fir low se high tkk kaa array bnaloo --> same approach bhaii rather than havi
 arr[el-low] aisa kch krkee 
 nd then low to high ka loop and then u can just check if !=1 h tohh bhaii htjaegaaaa
  */
+
+/* ALL ABOUT HASHMAPS:
+map ke andrrr element ni balki pair add hota h
+key pair ki trhhh kaam krta h --> key and valueee work krtaa h ki key same rhe but usme value hmari bdhti jarii ho aisa kchhh
+
+hashmap ya hashset string ho, integer ho, list ho kch bhi hoo sb kaa bnegaa bhaii mere
+python me isiko dictionary kehteee h
+
+stl --> map.put for adding, map.remove (isme key daaldena) for removing and then map.containsKey -- to check the element
+
+treemap bhi aisa hi hota h bss vahi logn bnjata h yee changee hota h
+
+map.size() --> to get map size
+map.get() --> key ki value dedegaa
+map.containsKey() --> true false me output detaa h hmee
+
+
+iterating on hashmap and hashset --> for each loop se hi krteee h never forr
+
+jse set --> for(int a: set){}
+jse hashmap --> for(int a:)
+
+one important thing to be notes --> bhaiii even if u can traverse that doesnot mean u can add or remove in hashset ya hashmap kyuki hme ni pta internally ye kse work kr rhe h
+hence always be cautious for this
+
+haan if u want to clear u can just do set.clear()
+
+
+iterating on hashmap: for each loop se but here by key
+
+for(String key: map.keySet()){print key and map.get(key)} agar string and int key value pair ho too
+
+
+ */
+
+/* most frequent character:
+
+ */
