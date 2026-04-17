@@ -161,3 +161,69 @@ class MaxSlidingWindow {
         return arr;
     }
 }
+
+/* frequency of the most frequent element -- lc1838
+
+bhaii simplee si baat h terko array di hui h and k element diaa hua h....your work is to check the max freq any element can attain agar m baaki elemnts ko +1 krta jauga k tkk
+
+so ab ati h iski approach
+bhaii one thing is suree mneee topmost element sbse pehle kyuu dkhna h? kyuki max bestt possible solution yehi hogaa ki topmost ko hi goal maanoge toh k bhi km lgega and max ans achieve hoskta h as we can just do +1 for other elements 
+hm -1 ni krrskte h is highest element ko so this thing sortedd
+
+ab hmne sb elements ko ek ek krke lena h and check krna h kiska kitna vo lgega.....
+ki ek element liaa fir us element se pehle (if sorted one increasing) yaa decreasing kregee toh (uske aage) hme element dkhnaa h
+toh usko optimise krne ke lie we can apply binary search to check the valid anss and also count check krne ke lieee for eg 4 bnana h toh 4*len me se subtract sum of that array pta chl jaega kitna orr chahie hoga total bnane ke liee
+nd iske lie we will be using prefix array concept
+
+class Solution {
+
+    public int binSearch(int target, int k, int nums[], long prefixSum[]){
+        int targetEl=nums[target];
+        int low=target+1;
+        int high=nums.length-1;
+        int res=0;
+
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            int len=(mid-target);
+
+            if(((targetEl*len)-(prefixSum[low]-prefixSum[mid]+nums[mid]))>k){
+                high=mid-1;
+            }else{
+                res=mid-target+1;
+                low=mid+1;
+
+            }
+
+        }
+
+        return res;
+    }
+
+  
+    public int maxFrequency(int[] nums, int k) {
+        int n=nums.length;
+        Arrays.sort(nums);
+        reverseArr(nums);
+        long prefixSum[]=new long[n];
+        prefixSum[n-1]=nums[n-1];
+
+        for(int i=n-2;i>=0;i--){
+            prefixSum[i]=prefixSum[i+1]+nums[i];
+        }
+
+        int max=Integer.MIN_VALUE;
+        for(int i=0;i<n;i++){
+            int res=binSearch(i,k,nums,prefixSum);
+            max=Math.max(max,res);
+        }
+
+        return max;
+    }
+}
+
+mnee sochaa yee array reverse krkeee dediaaa --> we will sort thiss kii why this is not working we will see thiss
+
+now sorted binary search dkhletee h
+
+ */
