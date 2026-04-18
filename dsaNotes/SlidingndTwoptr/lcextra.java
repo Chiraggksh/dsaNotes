@@ -172,7 +172,7 @@ hm -1 ni krrskte h is highest element ko so this thing sortedd
 
 ab hmne sb elements ko ek ek krke lena h and check krna h kiska kitna vo lgega.....
 ki ek element liaa fir us element se pehle (if sorted one increasing) yaa decreasing kregee toh (uske aage) hme element dkhnaa h
-toh usko optimise krne ke lie we can apply binary search to check the valid anss and also count check krne ke lieee for eg 4 bnana h toh 4*len me se subtract sum of that array pta chl jaega kitna orr chahie hoga total bnane ke liee
+toh usko optimise krne ke lie we can apply binary search (make the use of sorting vrna n^2 me chla jaega ans) to check the valid anss and also count check krne ke lieee for eg 4 bnana h toh 4*len me se subtract sum of that array pta chl jaega kitna orr chahie hoga total bnane ke liee
 nd iske lie we will be using prefix array concept
 
 class Solution {
@@ -222,8 +222,132 @@ class Solution {
     }
 }
 
-mnee sochaa yee array reverse krkeee dediaaa --> we will sort thiss kii why this is not working we will see thiss
+mnee sochaa yee array reverse krkeee dediaaa --> we will sort thiss kii why this is not working we will see thiss (correction it workedd bhaiii it fuckingg worked: out intuition was correct)
 
-now sorted binary search dkhletee h
+import java.util.*;
+
+class Solution {
+
+    public int binSearch(int i, int k, int[] nums, long[] suffix) {
+        int low = i;
+        int high = nums.length - 1;
+        int res = i;
+        int target = nums[i];
+
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+
+            int len = mid - i + 1;
+
+            long currSum = suffix[i] - (mid + 1 < nums.length ? suffix[mid + 1] : 0);
+            long windowSum = (long) len * target;
+
+            long ops = windowSum - currSum;
+
+            if (ops > k) {
+                high = mid - 1;
+            } else {
+                res = mid;
+                low = mid + 1;
+            }
+        }
+
+        return res - i + 1;
+    }
+
+    public int maxFrequency(int[] nums, int k) {
+        int n = nums.length;
+
+        // Sort descending
+        Arrays.sort(nums);
+        reverse(nums);
+
+        // Build suffix sum
+        long[] suffix = new long[n];
+        suffix[n - 1] = nums[n - 1];
+
+        for (int i = n - 2; i >= 0; i--) {
+            suffix[i] = suffix[i + 1] + nums[i];
+        }
+
+        int max = 1;
+
+        for (int i = 0; i < n; i++) {
+            int len = binSearch(i, k, nums, suffix);
+            max = Math.max(max, len);
+        }
+
+        return max;
+    }
+
+    private void reverse(int[] nums) {
+        int l = 0, r = nums.length - 1;
+        while (l < r) {
+            int temp = nums[l];
+            nums[l] = nums[r];
+            nums[r] = temp;
+            l++;
+            r--;
+        }
+    }
+} this will be the approach
+
+now sorted binary search dkhletee h in increasing order
+toh dekhhh : why we wont take high=target-1 --> kyuki bhaii we are neglecting the case jisme mid==target element hojaega ki piche saree cases validd ni h jb target p aega indexxx tb valid bhi to hona chahieee naa so goated thing
+
+public class Solution {
+    
+    private int findBest(int targetIdx, int k, int[] nums, long[] prefixSum) {
+        int target = nums[targetIdx];
+        
+        int i = 0;
+        int j = targetIdx;
+        int result = targetIdx;
+        
+        while (i <= j) {
+            int mid = i + (j - i) / 2;
+            
+            long count = (targetIdx - mid + 1);
+            long windowSum = (count * target);
+            long currSum = prefixSum[targetIdx] - prefixSum[mid] + nums[mid];
+            
+            int ops = (int) (windowSum - currSum);
+            
+            if (ops > k) {
+                i = mid + 1;
+            } else {
+                result = mid;
+                j = mid - 1;
+            }
+        }
+        
+        return targetIdx - result + 1;
+    }
+    
+    public int maxFrequency(int[] nums, int k) {
+        int n = nums.length;
+        
+        Arrays.sort(nums);
+        long[] prefixSum = new long[n];
+        prefixSum[0] = nums[0];
+        
+        for (int i = 1; i < n; i++) {
+            prefixSum[i] = prefixSum[i - 1] + nums[i];
+        }
+        
+        int result = 0;
+        
+        for (int i = 0; i < n; i++) {
+            result = Math.max(result, findBest(i, k, nums, prefixSum));
+        }
+        
+        return result;
+    }
+} 
+
+this is ourr working sorted increasing approachh : 0(nlogn)
+
+now sliding window approach?
+
 
  */
