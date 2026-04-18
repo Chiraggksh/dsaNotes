@@ -348,6 +348,42 @@ public class Solution {
 this is ourr working sorted increasing approachh : 0(nlogn)
 
 now sliding window approach?
+turns out hmara main kaam window se hi too chlraa h jiii jo bhi krre h window se krre h then how can we
 
+vahi bhai sliding window valid h toh check krte rhegeee and right++ and sum b val krte jao left, right se
+agar valid ni h tooh left se chotaaa krdoww
+
+//Approach-2 (Using sliding window)
+//T.C : O(nlogn) --> overall 2n complexity 
+//S.C : O(1)
+
+
+public class Solution {
+    public int maxFrequency(int[] nums, int k) {
+        Arrays.sort(nums);
+        
+        int n = nums.length;
+        
+        int result = 0;
+        
+        int i = 0;
+        long currSum = 0;
+        
+        for (int j = 0; j < n; j++) {
+            
+            long target = nums[j];
+            currSum += nums[j];
+            
+            if ((j - i + 1) * target - currSum > k) { //this one is optimised otherwise i could have used while loop bhaiji
+                currSum -= nums[i];
+                i++;
+            }
+            
+            result = Math.max(result, j - i + 1);
+            
+        }
+        return result;
+    }
+}
 
  */
