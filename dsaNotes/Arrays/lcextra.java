@@ -188,3 +188,76 @@ class Solution {
     }
 }
  */
+
+/* leetcode 3903+ 3904-- smallest stable index 
+You are given an integer array nums of length n and an integer k.
+
+For each index i, define its instability score as max(nums[0..i]) - min(nums[i..n - 1]).
+
+In other words:
+
+max(nums[0..i]) is the largest value among the elements from index 0 to index i.
+min(nums[i..n - 1]) is the smallest value among the elements from index i to index n - 1.
+An index i is called stable if its instability score is less than or equal to k.
+
+Return the smallest stable index. If no such index exists, return -1.
+
+ 
+iskaa ya to n^2 me solution nikl sktaa h bhaiiii 
+
+class Solution {
+    public int firstStableIndex(int[] nums, int k) {
+        int n=nums.length;
+        
+
+        for(int i=0;i<n;i++){
+            int min=Integer.MAX_VALUE;
+            int max=Integer.MIN_VALUE;
+            for(int j=0;j<=i;j++){
+                max=Math.max(max,nums[j]);
+
+            }
+
+            for(int j=i;j<n;j++){
+                min=Math.min(min,nums[j]);
+            }
+
+            if(max-min<=k){
+                return i;
+            }
+        }
+
+        return -1;
+        
+    }
+}
+    yeee iska optimal solution would bee -- to use prefix and suffix array concept isse sum and max dono niklskta h bhaiiji
+
+
+class Solution {
+    public int firstStableIndex(int[] nums, int k) {
+        int n=nums.length;
+
+        int suffix[]=new int[n];
+        suffix[n-1]=nums[n-1];
+
+        for(int i=n-2;i>=0;i--){
+            suffix[i]=Math.min(nums[i],suffix[i+1]);
+        }
+
+        if(nums[0]-suffix[0]<=k){return 0;}
+        for(int i=1;i<n;i++){
+            nums[i]=Math.max(nums[i],nums[i-1]);
+            if(nums[i]-suffix[i]<=k){
+                return i;
+            }
+            
+
+        }
+
+        return -1;
+    }
+}
+
+0(2n) tc lgegi with sc: 0(n)
+ */
