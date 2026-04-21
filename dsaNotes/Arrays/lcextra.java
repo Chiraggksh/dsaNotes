@@ -261,3 +261,8 @@ class Solution {
 
 0(2n) tc lgegi with sc: 0(n)
  */
+
+/* lc 1722 : minimise hamming distance after swap operations
+
+isme ek cheez dkhlii ki 0,4 and 4,2 operations h allowed toh m 0,2,4 in teeno ko freely kahi bhi move krrskta hu directly or indirectly 
+ */
