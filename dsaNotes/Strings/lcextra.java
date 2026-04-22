@@ -32,5 +32,5 @@ class Solution {
     }
 }
 
-normal brute approach 
+normal brute approach tc:0(n*q*d)
  */
