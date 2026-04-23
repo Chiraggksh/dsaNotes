@@ -266,3 +266,84 @@ class Solution {
 
 isme ek cheez dkhlii ki 0,4 and 4,2 operations h allowed toh m 0,2,4 in teeno ko freely kahi bhi move krrskta hu directly or indirectly 
  */
+
+/* lc 2615 : sum of distances
+
+hmee jb jb number same ara h array me uska distance store krke dena h so how can we
+isme brute force to dkhh chlegaa niii -> hrr i me mjhee j check krna h and count++ krna h
+
+i thought of this optimal approach but isme bhi TLE agya
+class Solution {
+    public long[] distance(int[] nums) {
+        int n=nums.length;
+        HashMap<Integer, List<Integer>> map=new HashMap<>();
+
+        for(int i=0;i<n;i++){
+            map.putIfAbsent(nums[i],new ArrayList<>());
+            map.get(nums[i]).add(i);
+        }
+
+        long ans[]=new long[n];
+
+        for(int i=0;i<n;i++){
+            long count=0;
+            for(Integer a: map.get(nums[i])){
+                count+=Math.abs(a-i);
+            }
+
+            ans[i]=count;
+        }
+
+        return ans;
+    }
+}
+
+optimal approach : suppose 1 aara h teraa 1,2,1,1,1,1,2,1   -- is vale logic see mjhe puri list ko traverse krne ki need ni bhaii simple constant time me ajaegaa jwaaab
+ab tu derive kregaaa eg at idices 3 --> i-0+ i-2 + 4-i + 5-i + 7 - i ---> ye derive hone ke baad bnjaegaa 2i - (sum of left) + (sum of right) - (3i)
+
+so i just need in both lhs and rhs --> freq of that element in lhs + sum of indices on lhs
+                                       freq of that element in rhs + sum of indices on rhs
+
+ye bhi complex na krna bhaii ki tuuu brr br check krra ki what is the left freq and right me change krra
+simple array me phle left vala kaam krlee and then right se traverse krkee right ka kaam krlioo no?
+
+
+                    
+ */
+
+class SumOfDistances {
+    public long[] distance(int[] nums) {
+        int n = nums.length;
+        long[] arr = new long[n];
+
+        Map<Integer, Long> indexSum = new HashMap<>();
+        Map<Integer, Long> indexCount = new HashMap<>();
+
+        // Left to Right
+        for (int i = 0; i < n; i++) {
+            long freq = indexCount.getOrDefault(nums[i], 0L);
+            long sum  = indexSum.getOrDefault(nums[i], 0L);
+
+            arr[i] += freq * i - sum;
+
+            indexCount.put(nums[i], freq + 1);
+            indexSum.put(nums[i], sum + i);
+        }
+
+        indexSum.clear();
+        indexCount.clear();
+
+        // Right to Left
+        for (int i = n - 1; i >= 0; i--) {
+            long freq = indexCount.getOrDefault(nums[i], 0L);
+            long sum  = indexSum.getOrDefault(nums[i], 0L);
+
+            arr[i] += sum - freq * i;
+
+            indexCount.put(nums[i], freq + 1);
+            indexSum.put(nums[i], sum + i);
+        }
+
+        return arr;
+    }
+}
