@@ -2,7 +2,6 @@ package dsaNotes.Greedy;
 
 /* bag of tokens problem: lc 948
 
-
 very easy question score bdhana tha bss
 class Solution {
     public int bagOfTokensScore(int[] tokens, int power) {
@@ -36,3 +35,5 @@ class Solution {
 
  */
 
+/* boats to save peopleeeee
+ */
