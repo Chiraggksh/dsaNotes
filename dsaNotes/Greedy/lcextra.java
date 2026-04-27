@@ -105,3 +105,27 @@ class Solution {
 
 seedha 2 ptr lgaoo na janaab
  */
+
+/*
+lc 3914: min operations to make array non decreasing:
+
+bhaii vahi approach ki tu ksee krr skta h : agar manle tu if nums[i]<nums[i-1] hojata h toh mjhe bss agar mne ek element ka subarray liaa toh mere lie bht bt vali btt h operations bdh jaegee heina so better: koshish kro subarray lere ho puri
+ye sbse beshtt strategy h bhaii kyuki isse hmara anss naa to khrb hora h , naa itna optimise hora difference stays same -> jb b chotu ajaee toh puri subarray me change maaro sbse beshht approach h ye ek ek element ko loge to ans khrbb aegaa
+ab beshht approach as we know ki difference same hi rhega no matter m kitna bdhaaalu toh agar still element chota hota h toh ans me add krte jaoo good approach bhaiii genwinn
+
+class Solution {
+    public long minOperations(int[] nums) {
+       int n=nums.length;
+       long count=0;
+
+       for(int i=1;i<n;i++){
+        if(nums[i]<nums[i-1]){
+            count+=nums[i-1]-nums[i];
+        }
+
+       } 
+       return count;
+    }
+}
+sortedd bhaii ittu sa tha qosan bss
+*/
