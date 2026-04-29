@@ -1,3 +1,7 @@
+package dsaNotes.GraphsN;
+import java.util.*;
+
+
 /* check if there is a valid path : lc 1391
 
 bhaii saaf seedhi btt h ismee mjhe yee check krna h ki koi agar mjhe ek pixel dia hua h toh m kahaa jaa skta hu: ek left to right hoga toh m ya 0,-1 ja skta hu yaa 0,1 jaa skta hu
@@ -11,7 +15,7 @@ class ValidPath {
     int n;
     HashMap<Integer, int [][]> map=new HashMap<>();
 
-    public Solution(){
+    public ValidPath(){
         map.put(1, new int[][]{{0,-1},{0,1}});
         map.put(2, new int[][]{{1,0},{-1,0}});
         map.put(3, new int[][]{{0,-1}, {1,0}});
