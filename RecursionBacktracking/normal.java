@@ -129,4 +129,31 @@ class Permutations2 {
     }
 }
 
+/* finding subsets of array and listing all:
+leetcode 78: 
 
+ye toh tha mera previous code:
+class Solution {
+
+    public static void func(List<Integer>curr,int nums[],List<List<Integer>> result, int i){
+            if(i==nums.length){
+                result.add(new ArrayList<>(curr));
+                return;
+            }
+            func(curr,nums,result,i+1);
+            curr.add(nums[i]);
+            func(curr,nums,result,i+1);
+            curr.remove(curr.size()-1);
+            }
+
+
+  
+    public List<List<Integer>> subsets(int[] nums) {
+        List<List<Integer>> result=new ArrayList<>();
+        List<Integer> curr=new ArrayList<>();
+        func(curr,nums,result,0);
+        return result;
+        
+    }
+}
+ */
