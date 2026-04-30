@@ -404,3 +404,55 @@ class Solution {
     }
 }
  */
+
+/* lc 976 : largest perimeter triangle
+
+problem : m mkc 3 sum approach lgane lggya but vse ni hogaa bhaii yee hashmap ke tarike se krugaa toh bhi tc: 0(n^3) tk jaegiii
+
+toh better lets try sorting them out and last topmost element hi dhundooo kyuki mjhee max perimeter chahie jeewan me
+
+class Solution {
+
+    public boolean validArea(int a,int b, int c){
+        if(a+b<=c || a+c<= b || b+c<=a){
+            return false;
+        }
+        return true;
+    }
+    public int largestPerimeter(int[] nums) {
+        int n=nums.length;
+        Arrays.sort(nums);
+        int maxPer=0;
+
+        for(int i=n-1;i>=2;i--){
+            int j=i-1;
+            int k=j-1;
+
+            if(validArea(nums[i],nums[j],nums[k])){
+                maxPer=Math.max(maxPer, nums[i]+nums[j]+nums[k]);
+            }
+        }
+        return maxPer;
+    }
+} this was my solution
+
+but mjhe validArea check krne ki zrurt ni h bhaii simple si baatt: 
+sorted fashion me h hi
+
+class Solution {
+    public int largestPerimeter(int[] nums) {
+        int n = nums.length;
+        
+        Arrays.sort(nums); // Sort the array
+        
+        for (int i = n - 3; i >= 0; i--) {
+            // nums[i] < nums[i+1] < nums[i+2]
+            if (nums[i] + nums[i + 1] > nums[i + 2]) { // a + b > c
+                return nums[i] + nums[i + 1] + nums[i + 2];
+            }
+        }
+        
+        return 0;
+    }
+} this will work tooo
+ */
