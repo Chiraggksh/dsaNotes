@@ -347,3 +347,60 @@ class SumOfDistances {
         return arr;
     }
 }
+
+/* find the town judge: lc 997 
+
+aisa number that is trusted by all but not all trust him 
+m schrha tha ki ek trustperson array bnaleta hu and nd hrr ek element ke index prr number daldu, yaa array daldu but itna complex kyuu krna h bhaiii
+
+simple si baat outdegree and indegree array bnalo: ans ki outdegree 0 honi chahie and indegree n-1 thats itt no?
+beautiful approach
+
+or this can be done with graphs as welll
+
+
+class Solution {
+    public int findJudge(int n, int[][] trust) {
+        int inDegree[]=new int[n+1];
+        int outDegree[]=new int[n+1];
+
+        for(int i=0;i<trust.length;i++){
+            outDegree[trust[i][0]]++;
+            inDegree[trust[i][1]]++;
+        }
+        for(int i=1;i<=n;i++){
+
+            if(outDegree[i]==0 && inDegree[i]==n-1){
+                return i;
+            }
+        }
+
+        return -1;
+
+    }
+}
+
+good approach iski ki 2 array ki jagah count array rkhlowww
+kii dkhh if trust i-> j toh i ki value naa -- krdee ki vo toh anss hogaa hi ni orr j ans me shamil hoskta h toh 
+
+class Solution {
+    public int findJudge(int n, int[][] trust) {
+        int count[]=new int[n+1];
+        
+
+        for(int i=0;i<trust.length;i++){
+            count[trust[i][0]]--;
+            count[trust[i][1]]++;
+        }
+        for(int i=1;i<=n;i++){
+
+            if(count[i]==n-1){
+                return i;
+            }
+        }
+
+        return -1;
+
+    }
+}
+ */
