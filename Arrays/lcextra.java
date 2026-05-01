@@ -456,3 +456,45 @@ class Solution {
     }
 } this will work tooo
  */
+
+/* lc rotate function : 396
+brute approach : brr br rotate function krke rotate krega and sum nikaalke dedegaaa iterate krkee
+
+hence: 0(n^2) hojaegaa
+
+bhaii optimal: jb bhi ese function diaa huaa ho then try to solvee itt, try to find derivation for it
+hmne check kiaa ki f(0) ki value nikaali observation se dkha ki f(1)= f(0)-9 with first test case
+
+deyumm bhaii good approachh assume arr: [4,3,2,6]
+
+relation is f(k)=a0*0+ a1*1+ a2*2 + a3*3 .....a(n-2)*(n-2)+ a(n-1)*(n-1)
+            f(k+1) = a0*1 + a1*2+ a2*3 +...........a(n-2)*n-1 + a(n-1)*0 ----> if f(k+1)-f(k) nikaalu tohh : sum of elements n*(a(n-1)) + a(n-1) so technically sum of all numbers - n*a(n-1)
+
+            therefore f(k) pta h toh f(k+1)= f(k)+sum-n*a(n-1)
+            f(k+2) = a0*2 + a1* 3 + .............a(n-2)*0 + a(n-1)*1
+
+class Solution {
+    public int maxRotateFunction(int[] nums) {
+        int sum=0;
+        int n=nums.length;
+        int prevSum=0;
+
+        for(int i=0;i<n;i++){
+            sum+=nums[i];
+            prevSum+=i*nums[i];
+        }
+
+        int maxSum=prevSum;
+        int k=n-1;
+
+        for(int i=0;i<n;i++){
+            int calculatedSum=prevSum+sum - n*(nums[k--]); //instead of k i could have used n-i-1;
+            maxSum=Math.max(maxSum,calculatedSum);
+            prevSum= calculatedSum;
+        }
+
+        return maxSum;
+
+    }
+}
+ */
