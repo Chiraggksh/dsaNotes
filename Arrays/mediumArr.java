@@ -863,6 +863,10 @@ tc: 0(n^2) and sc: 0(n^2) how can we minimise the space complexity?
 
 optimal tarika: matrix di h na uska transpose krde and then transpose krke rows ko reverse krdee sort hojaegaa
                now how to trnspose? -> diagonal same rhege to right half ko swap krdo bss thats itt and then reverse
+               kyuki hme same space me hi kaam krna h toh thoda dhyaan se observe krna pdega diagonal toh same hi rhege dkhh right?
+               main iss baaki elements swap krne h taki unnecessary swap na hojae then we apply transpose on only one halff
+               and then we just reverse
+               
 
  */
 class Rotate {
