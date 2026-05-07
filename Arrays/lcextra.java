@@ -498,3 +498,55 @@ class Solution {
     }
 }
  */
+
+/* jump game 9: 3660
+
+merii approach ye thi:
+class Solution {
+    public int[] maxValue(int[] nums) {
+        int n=nums.length;
+
+
+        int max[]=new int[n];
+        int min[]=new int[n];
+        max[0]=nums[0];
+        min[n-1]=nums[n-1];
+
+        for(int i=1;i<n;i++){
+            int idx=n-i-1;
+            max[i]=Math.max(max[i-1],nums[i]);
+            min[idx]=Math.min(min[idx+1],nums[idx]);
+        }
+
+        for(int i=0;i<n;i++){
+            int max1=0;
+            int max2=0;
+
+            if(i!=0 && nums[i]<max[i-1]){
+                max1=max[i-1];
+            }
+
+            if((i!=n-1) && (nums[i]>min[i+1]) && max[i]>min[i+1]){
+                max2=max[i];
+            }
+
+            if(max1!=0 || max2!=0){
+                nums[i]=Math.max(max1,max2);
+            }
+        }
+
+        return nums;
+        
+    }
+} but isme failing for second test case: [2,3,1] me output 3,3,3 ana chahie mera aara h 2,3,3 as vo sirf common vali hi check krra hamming
+
+code story with mik :
+bhaiii sbse phle brute approach graph approach hogi
+
+-> ek ek krke element lele and then adjacency list bnaale ki vo element kaha kahaa jaa skta h and then fir us element se kaha kaha jaaya ja skta h and something like dfs approach and isi process me max value update hoti rhegii
+but isme dikkt ye h dfs : 0v.(v+e): n^2 tk chla jaegaaaa hence discardedd
+
+-> next optimal sol: for every element i tu check krr ki usse bdi valuee phlee left jaa means max lele from left to right and then uss element p jake check krr ki element ke aage valee me kahi jaa skta h kya
+kyuki element se piche to alr max prr h tuu....main to aage ka dkhna h ki kahi phoch paare ho so we thought ki aage m min se jaaskta hu toh m check kruga ki if min[i+1]>=max[i] tb shydd mushkil hoga jaana toh m seedha leftmax[i] hi return kradugaaa
+
+ */
