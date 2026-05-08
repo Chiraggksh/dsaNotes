@@ -115,6 +115,52 @@ bhai gaand faad tarikaa h yee toh beshhetsttt dkhhh sbse phle reverse krr array 
 HERE time complexity will become 0(2n)
 
 //rotate left smjhgyaa naa ab rotate right ka code lele or enzoi krr
+rotate right me ek cheez seekhi i can do 
+
+class Solution {
+    public void rotate(int[] nums, int k) {
+        int n=nums.length;
+        k=k%n;
+        int temp[]=new int[k];
+
+        for(int i=n-k;i<n;i++){
+            temp[(i-(n-k))]=nums[i];
+        }
+        for(int i=n-k-1;i>=0;i--){ //reverse coding is beshht kyuki vse kroge toh actual values lost hoajegiii
+            nums[i+k]=nums[i];
+        }
+        for(int i=0;i<k;i++){
+            nums[i]=temp[i];
+        }
+    }
+}
+
+
+and optimal one: 
+class Solution {
+
+    public void reverse(int arr[],int start, int end){
+        while(start<end){ 
+            int temp=arr[start];
+            arr[start]=arr[end];
+            arr[end]=temp;
+
+            start++;
+            end--;
+        }
+    }
+    
+    public void rotate(int[] arr, int k) {
+        
+        int n=arr.length;
+        k=k%n;
+        reverse(arr,0,n-1);
+        reverse(arr,0,k-1);
+        reverse(arr,k,n-1);
+
+        
+    }
+}
 
  */
 
