@@ -58,4 +58,11 @@ class ValidPath {
     }
 }
 
-//checking if it saves
+
+/* lc 3629 : min jumps to reach end via teleportation
+
+bhaaii is problem me src dia h dest dia h: and terko +1,-1 yaa any idx j jaa skta h so it can be seen graphs problem h yee
+graphs dijikstra bhi leskte h but here as cost =1 se h toh normal bfs lgaloo naa
+
+
+ */

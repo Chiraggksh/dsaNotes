@@ -550,3 +550,4 @@ but isme dikkt ye h dfs : 0v.(v+e): n^2 tk chla jaegaaaa hence discardedd
 kyuki element se piche to alr max prr h tuu....main to aage ka dkhna h ki kahi phoch paare ho so we thought ki aage m min se jaaskta hu toh m check kruga ki if min[i+1]>=max[i] tb shydd mushkil hoga jaana toh m seedha leftmax[i] hi return kradugaaa
 
  */
+

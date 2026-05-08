@@ -61,7 +61,7 @@ vahi loop through the array agar arr[i+1] < arr[i] -> then kehdio false;
 /*
 
 First Appraoch :- Bhai duplicates ki jaha bhi baat ajae simple si baat h set use krege toh u can use that 
-for(i=0 to n){set.add(arr[i])} (nlogn)->>> and then after traverse on all set elements and arr[i++]=set(a) therefore- total time complexity: 0(nlogn) + 0(n)
+for(i=0 to n){set.add(arr[i])} (n)->>> and then after traverse on all set elements and arr[i++]=set(a) therefore- total time complexity: 0(nlogn) + 0(n)
 
 Optimised Approach :- 
 2 ptr approach lga skte h
