@@ -549,5 +549,113 @@ but isme dikkt ye h dfs : 0v.(v+e): n^2 tk chla jaegaaaa hence discardedd
 -> next optimal sol: for every element i tu check krr ki usse bdi valuee phlee left jaa means max lele from left to right and then uss element p jake check krr ki element ke aage valee me kahi jaa skta h kya
 kyuki element se piche to alr max prr h tuu....main to aage ka dkhna h ki kahi phoch paare ho so we thought ki aage m min se jaaskta hu toh m check kruga ki if min[i+1]>=max[i] tb shydd mushkil hoga jaana toh m seedha leftmax[i] hi return kradugaaa
 
+
  */
 
+class Jumpgame9 {
+    public int[] maxValue(int[] nums) {
+        int n=nums.length;
+
+
+        int max[]=new int[n];
+        int min[]=new int[n];
+        max[0]=nums[0];
+        min[n-1]=nums[n-1];
+
+        for(int i=1;i<n;i++){
+            int idx=n-i-1;
+            max[i]=Math.max(max[i-1],nums[i]);
+            min[idx]=Math.min(min[idx+1],nums[idx]);
+        }
+
+        nums[n-1]=max[n-1]; //last vale me tu right toh ja niskta hence best would be ki bhaii left me jo koisa bhi maximum element ho vo dedoo bss
+        for(int i=n-2;i>=0;i--){
+            if(max[i]<=min[i+1]){ //tb toh jo element aapne besht mana h vahi theek h kyuki element ke aage vale sare bde elements h
+                nums[i]=max[i];
+            }
+            else{
+                nums[i]=nums[i+1]; //simplee jo aage vala ans tha vahi iska bhi ans hogaa 
+            }
+        }
+
+        return nums;
+        
+    }
+}
+
+/* lc : 1914 - cyclically rotating grid
+
+dikhne me mushkil h bhaii bss actually me ni simplee grid wise layer wise traverse krkee apnaa array me dalde and then usko rotate krke dobara usme dalde
+yehi beshht approach
+
+ */
+
+class Rotatinggrid {
+
+    public void reverse(int arr[],int start, int end){
+        while(start<=end){ 
+            int temp=arr[start];
+            arr[start]=arr[end];
+            arr[end]=temp;
+
+            start++; 
+            end--;
+        }
+    }
+
+    public void rotateLeft(int arr[],int k){
+        int n=arr.length;
+        k=k%n;
+        reverse(arr,0,k-1);
+        reverse(arr,k,n-1);
+        reverse(arr,0,n-1);
+    }
+
+    public int[][] rotateGrid(int[][] grid, int k) {
+       int n=grid.length;
+       int m=grid[0].length;
+
+       int layers=Math.min(n,m)/2;
+
+       for(int i=0;i<layers;i++){
+        int top=i;
+        int bottom=n-1-i;
+        int left=i;
+        int right=m-1-i;
+    
+        int temp[]=new int[2*((right-left+1)+(bottom-top+1))-4];
+        int idx=0;
+
+        for(int j=left;j<=right;j++){
+            temp[idx++]=grid[top][j];
+        }
+        for(int j=top+1;j<=bottom;j++){
+            temp[idx++]=grid[j][right];
+        }
+        for(int j=right-1;j>=left;j--){
+            temp[idx++]=grid[bottom][j];
+        }
+        for(int j=bottom-1;j>top;j--){
+            temp[idx++]=grid[j][left];
+        }
+
+        rotateLeft(temp,k);
+        idx=0;
+
+        for(int j=left;j<=right;j++){
+            grid[top][j]=temp[idx++];
+        }
+        for(int j=top+1;j<=bottom;j++){
+            grid[j][right]=temp[idx++];
+        }
+        for(int j=right-1;j>=left;j--){
+            grid[bottom][j]=temp[idx++];
+        }
+        for(int j=bottom-1;j>top;j--){
+            grid[j][left]=temp[idx++];
+        }
+       } 
+
+       return grid;
+    }
+}
