@@ -78,7 +78,7 @@ class Pascals {
     }
 }
 
-
+//chinti start
 //majority element >n/3
 /*
 arr di hogi: [1,1,1,3,3,2,2,2] vo vo element dede jo n/3 se zyada are h here [1,2] ans

@@ -111,7 +111,7 @@ OPtimal: this can be solved more better by using 2 ptr approach but vahi vaali b
  
  */
 
-
+//chinti start
 //Sort an array of 0,1,2
 /*
 arr=[0,1,2,0,1,2,1,2,0,0,0,1]
