@@ -51,7 +51,7 @@ OPtimal: this can be solved more better by using 2 ptr approach but vahi vaali b
          public int[] twoSumSorted(int[] nums, int target) {
             int left = 0, right = nums.length - 1;
 
-            while (left <= right) {
+            while (left < right) { 
                 int sum = nums[left] + nums[right];
 
                 if (sum == target) {

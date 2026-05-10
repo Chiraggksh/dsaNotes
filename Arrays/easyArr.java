@@ -471,6 +471,8 @@ class MissingNumber {
     }
 }
 
+
+//chintistart
 //Maximum consequtive ones
 /*
 nothing much array me 1s kittni brr aare h consequtively bss ye dkhna h simple approach
