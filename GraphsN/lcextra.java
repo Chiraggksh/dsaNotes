@@ -64,5 +64,91 @@ class ValidPath {
 bhaaii is problem me src dia h dest dia h: and terko +1,-1 yaa any idx j jaa skta h so it can be seen graphs problem h yee
 graphs dijikstra bhi leskte h but here as cost =1 se h toh normal bfs lgaloo naa
 
+//ye bdd me complete kregee achesse pdhke
 
+ */
+
+/* find champion lc: 2923
+
+see mne socha ki adj list bnaleta hu and then check so i did this 
+class Solution {
+    public int findChampion(int[][] grid) {
+        int n=grid.length;
+        List<List<Integer>> adjList=new ArrayList<>();
+        int ans=-1;
+
+        for(int i=0;i<n;i++){
+            adjList.add(new ArrayList<>());
+        }
+
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                if(grid[i][j]==1){
+                    adjList.get(i).add(j);
+                    if(adjList.get(i).size()==n-1){
+                        return i;
+                    }
+                }
+            }
+        }
+
+        return ans;
+
+    }
+}
+
+but always remember one thing jb bhi aise problems aae naa jaha graphs kaa h but traverse ni krnaa bss degree check krni always think in terms of indegree/outdegree etc
+
+class Solution {
+    public int findChampion(int[][] grid) {
+        int n=grid.length;
+        int outdegree[]=new int[n];
+
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                if(grid[i][j]==1){
+                    outdegree[i]++;
+                    if(outdegree[i]==n-1){
+                        return i;
+                    }
+                }
+            }
+        }
+
+        return -1;
+    }
+} hence this good approach
+ */
+
+/* champions 2 - graphs
+lc 2924
+
+isme bhi same concept lgegaaa same indegree ka logic
+
+class Solution {
+    public int findChampion(int n, int[][] edges) {
+        int indegree[]=new int[n];
+
+        for(int i=0;i<edges.length;i++){
+            indegree[edges[i][1]]++;
+        }
+        int ans=-1;
+        int count=0;
+
+        for(int i=0;i<indegree.length;i++){
+            if(indegree[i]==0){
+                ans=i;
+                count++;
+            }
+
+            if(count>1){
+                return -1;
+            }
+        }
+
+        return ans;
+    }
+}
+
+sorteddd
  */
