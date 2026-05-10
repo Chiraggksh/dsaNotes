@@ -659,3 +659,4 @@ class Rotatinggrid {
        return grid;
     }
 }
+

@@ -432,6 +432,7 @@ BRUTE : vahi ki check from 0 to n-1 if linear search krke element ni milta means
 
 BETTER : hash array ka use krr skte h ki bhai dkhh -> array declare krle [n+1] size ki then iterate from 0 to n-1 and hash[arr[i]]=1;
          means we have marked all those indexes jo jo array me ae h then again loop and jonsa 0 h means vo element ni tha so return that index
+         we could also use set and hashmaps for this purpose
          now tc: 0(2n) and sc: 0(n)
 
 how we can reduce space complexity?
