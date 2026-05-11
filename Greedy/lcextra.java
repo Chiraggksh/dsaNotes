@@ -182,5 +182,36 @@ try to have everything in long this will help u in longer run vrna bht dikktee a
 
 
 time optimised: sieve methodd use kregee isme hum
+nothinggg ek array bnaloo different than this: jismee maxel+1 tkk ka size h anddd usmee freq rkhloo now start with same process and ek ek krkee sb elementt ke multiple prr jao and if 0 ni h toh add krdoo thats itt nothing else
 
+sieve method observation: When you need information about MANY numbers from 1 to N repeatedly.
+
+so tc: 0(m+nlogn)
+
+class Solution {
+    public long minArraySum(int[] nums) {
+        int n=nums.length;
+        long max=Arrays.stream(nums).max().getAsInt();
+
+        long freq[]=new long[(int) max+1];
+
+        for(Integer a: nums){
+            freq[a]++;
+        }
+
+        long sum=0;
+        for(long a=0;a<=max;a++){
+            if (freq[(int) a] == 0) continue;
+             for(long curr=a;curr<=max;curr+=a){
+                if(freq[(int) curr]>0){
+                    sum += freq[(int) curr] * a;
+                    freq[(int) curr] = 0;
+                }
+             }
+        }
+
+        return sum;
+       
+    }
+}
  */
