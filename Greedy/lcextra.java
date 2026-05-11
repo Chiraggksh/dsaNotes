@@ -129,3 +129,58 @@ class Solution {
 }
 sortedd bhaii ittu sa tha qosan bss
 */
+
+/* minimise array sum using divisible replacement : lc 3927
+
+bhai isme o(n^2) ka approach ye hoga ki phle toh chalo sort krlo and end se check krtee rho ek ek element and then first se check kroww konsa aisa divisor h jo usko dividee krra h
+isse ajaegaa but tc would be 0(n^2)
+
+2 sol:
+
+space optimised:
+bhaiii good approach this is : apna shanti se dkhh this one is space optimised : toh hmne kyaa kiaa sbhi elements ko ordered hashmap me daldiaa with their frequencies and then ek ek krke element chlayaaa (note: order is important takiii sb ek ek krkee hore ho)
+then hrr ek element hashmap kaa maxx element tkk traverse krega ki uska element exist krta h ya ni and if exist krta h toh sum me add krdow and uski freq = 0 krdoww thats itt.....isse good hojaegaa orr aage kisi number me use bhi ni aegaa
+eseee hrr ek elementtt
+
+toh time complexity: nlogn for keeping a hashmap ordered + n * for every element vo kaam krega toh m/el1 + m/el2 + m/el3......hojaga m(1/el1+ 1/el2 + 1/el3....) total hojaegaa mlogm * logm (for hasmap lookup)
+hence total hojaegaaa nlogn + mlogm^2
+and space complexity optimised : 0(n) just hashmap....
+
+class Solution {
+    public long minArraySum(int[] nums) {
+        TreeMap<Long,Long> map=new TreeMap<>();
+        Long max=Long.MIN_VALUE;
+        int n=nums.length;
+
+        for(int i=0;i<n;i++){
+            map.put((long) nums[i],map.getOrDefault((long) nums[i],0L)+1L);
+            max=Math.max(max,nums[i]);
+        }
+        long sum=0;
+
+        for(Long a: map.keySet()){
+            if(map.get(a)!=0){
+                for(long curr=a;curr<=max;curr+=a){
+                    if(map.containsKey(curr) && map.get(curr)!=0){
+                        sum+=a*map.get(curr);
+                        map.put(curr,0L);;
+                    
+                    }
+                }
+            
+                    
+                
+            }
+
+
+        }
+
+        return sum;
+    }
+}
+try to have everything in long this will help u in longer run vrna bht dikktee ari h
+
+
+time optimised: sieve methodd use kregee isme hum
+
+ */
