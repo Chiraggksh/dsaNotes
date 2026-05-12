@@ -1,0 +1,96 @@
+package dsaNotes.BinarySearch;
+
+/* lc: 1665 hard questions: min intial energy to finish tasks
+
+yee bhaii binary search on ans se hojaegiii notice that i cant use dp here kyuki 0(n^2) tkk jaaskta h dp ka solution but hum yee ni krrskte h
+so we will stick to nlogn ka tarikaaa......koi bhi value lee and check krrr usse sare kaam possible ho pare h...if hoparee h tohh kam krtaa jaa and check krtaa jaa jb sb hojaee then results ko return krdee simplee
+
+but ek problem h is possible function me order bhi bht matter kregaa bhaiii toh vo pattern kse nikaalogee ?
+check  krooo kiska diff bht zyadaaa h .....usse maxx chahee kitna hoo apna kaam jldi hojaegaa
+
+
+this was my greeedy logic :
+class Solution {
+    public int minimumEffort(int[][] tasks) {
+       int n=tasks.length;
+       long actualCostSum=0;
+       Arrays.sort(tasks,(a,b)-> {
+        int diff0=a[1]-a[0];
+        int diff1=b[1]-b[0];
+        return diff1-diff0;
+       });
+       int extraSum=0;
+
+       for(int i=0;i<n;i++){
+        actualCostSum+=tasks[i][0];
+       } 
+
+       long remainder=actualCostSum;
+
+       for(int i=0;i<n;i++){
+        if(tasks[i][1]>remainder){
+            int diff=(int) ((long) tasks[i][1]-remainder);
+            extraSum+=diff;
+            remainder=tasks[i][1]-tasks[i][0];
+        }else{
+            remainder-=tasks[i][0];
+        }
+       }
+
+       return (int) actualCostSum+extraSum;
+    }
+}
+
+however this can be solved by binary search too :
+
+class Solution {
+
+    public boolean isPossible(int[][] tasks, int mid) {
+
+        for(int[] task : tasks) {
+            int actual  = task[0];
+            int minimum = task[1];
+
+            if(minimum > mid) {
+                return false;
+            }
+
+            mid -= actual;
+        }
+
+        return true;
+    }
+
+    public int minimumEffort(int[][] tasks) {
+
+        int n = tasks.length;
+
+        int l = 0;
+        int r = (int)1e9;
+
+        int result = Integer.MAX_VALUE;
+
+        Arrays.sort(tasks, (task1, task2) -> {
+            int diff1 = task1[1] - task1[0];
+            int diff2 = task2[1] - task2[0];
+
+            return diff2 - diff1;
+        });
+
+        while(l <= r) {
+
+            int mid = l + (r-l)/2;
+
+            if(isPossible(tasks, mid)) {
+                result = mid;
+                r = mid-1;
+            } else {
+                l = mid+1;
+            }
+        }
+
+        return result;
+    }
+}
+
+ */
