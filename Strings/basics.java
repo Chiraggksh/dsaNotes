@@ -112,7 +112,17 @@ but nextLine() lega full line
 /* common string methods
 
 s.length()
+compare string lexographically -> s.compareTo(s1) return in positive or negative value
 s.charAt(i)
+to get first index of a word: s.indexOf("cat")
+to get last index : s.lastIndexOf('a')
+to check if character is digit or not Character.isDigit(ch)
+to convert integer to string ; either valueOf or Integer.toString(123)
+to convert integer from string: Integer.parseInt(s);
+to get ascii value of character: int ascii= (int)'A';
+to remove all vowels : s.replaceAll("[aeiouAEIOU]", "")
+to split with multiple spaces: s.split("\\s+")
+to sort characters: s.toCharArray() and then Arrays.sort(arr);
 s.equals(s2)
 s.equalsIgnoreCase(s3)
 
