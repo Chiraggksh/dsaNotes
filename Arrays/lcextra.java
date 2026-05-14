@@ -660,3 +660,65 @@ class Rotatinggrid {
     }
 }
 
+/* lc-1674 min moves to make array complementary
+
+brute approach dkhh kyaa kehri h : naa toh hum dp use krrsktee naa hi koi orr to normal soch mjhe sum dkhna h toh min sum ki valuee hoskti h 1+1=2 yaa limit+limit=2*limit right?
+toh m iss interval me sare sum se check krugaa ki kismee merii moves minimum h
+
+so kher isme vse to tle aegaa but brute force smjh for sum=2 to 2*limit -> check for i=0 to n/2 -> no of movess and then get the min of all
+
+HOW TO FIND NUMBER OF MOVES?
+bhaii listenn bht genwin btt btaraa hu ek cheez to pakki h for any pair moves can be either 0, or 1, or 2 right?
+
+0 tb hogi jb sum==a+b
+1 tb hogii jb sum is in range of [min(a,b)+1] to [max[a,b]+limit] aisa kyu? kyuki dkh bhaii agar m sum cal krra hu yehi range hogi jismee m 1 krrr skta hu baaki 2 hogaa
+bss ek exception hogaa ki jb sum==a+b ajae tbhi moves 0 hongee thats itt mere bhaii
+
+so brute value approach me if(a+b==sum) continue and baaki if(sum>=minValue and sum<=maxValue) tb moves 1 else moves 2 lgegiii
+
+now lets see how to improve this approach?
+ab tkk dkhh m yahi krra tha for every pair range rkhii minvalue and maxvalue orr m check krra tha and add krra tha
+but ek brr bta now if i knw the range ki is range se iss range tk value 1 hi aegi ya 2 hi aegii ya aisa kchh toh 
+
+if given range me fixed value add ya subtract krrna h toh difference array technique....
+it is used jb range me updates krna ho so rather than ek ek krkee check krre ho we mark just left and right+1 and then end me cum sum nikaalte h 
+
+so hme sum ki value story krni h in dat me toh array of size 2*limit+2 taki out of bounds na aae ....phle hi sbme 2 rkhlo taki changes naa krne pdee....
+
+ */
+
+class Minmoves {
+    public int minMoves(int[] nums, int limit) {
+        int n=nums.length;
+
+        int diff[]=new int[2*limit+2];
+
+        for(int i=0;i<n/2;i++){
+            int a=nums[i];
+            int b=nums[n-1-i];
+
+            int minValue=Math.min(a,b)+1;
+            int maxValue=Math.max(a,b)+limit;
+
+            diff[2]+=2;
+            diff[2*limit+1]-=2;
+
+            diff[minValue]+=-1;
+            diff[maxValue+1]-=-1;
+
+            diff[a+b]+=-1;
+            diff[a+b+1]-=-1;
+
+
+        }
+
+        int minMoves=Integer.MAX_VALUE;
+
+        for(int i=2;i<=2*limit;i++){
+            diff[i]=diff[i-1]+diff[i];
+            minMoves=Math.min(minMoves,diff[i]);
+        }
+
+        return minMoves;
+    }
+}
