@@ -146,4 +146,29 @@ s.replace(i,k) --> Chkrag ye dedga anss
  */
 
 /* practice questions:
+
+reverse a string:
+bhaii kchniii h ek to swap 2 ptr approach lgaskte orr bht lullu approach jo gdhi approach h ki normal-> new string me last se 0 tk traverse krloww
+
+palindrome check:
+ya to new string lo use reverse kralo and then check if ch1==ch2 vrna false;
+
+public static boolean isPalindrome(String s) {
+
+        int left = 0;
+        int right = s.length() - 1;
+
+        while(left < right){
+
+            if(s.charAt(left) != s.charAt(right)){
+                return false;
+            }
+
+            left++;
+            right--;
+        }
+
+        return true;
+    }
+        this or loop from 0 to n/2 beshht 
  */
