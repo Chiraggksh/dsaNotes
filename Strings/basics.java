@@ -122,6 +122,7 @@ to convert integer from string: Integer.parseInt(s);
 to get ascii value of character: int ascii= (int)'A';
 to remove all vowels : s.replaceAll("[aeiouAEIOU]", "")
 to split with multiple spaces: s.split("\\s+")
+if array given and i need to join: String.join(" ", words);
 to sort characters: s.toCharArray() and then Arrays.sort(arr);
 s.equals(s2)
 s.equalsIgnoreCase(s3)
