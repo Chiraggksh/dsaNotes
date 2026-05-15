@@ -722,3 +722,79 @@ class Minmoves {
         return minMoves;
     }
 }
+
+/* check if array is good lc 2784
+
+first approach toh bhaii yehi ki max nikaal lee and then check if max+1 ni h length to false...and freq array me dalta rehh and condition lgadee
+tc: 0(2n) sc:0(n)
+
+class Solution {
+    public boolean isGood(int[] nums) {
+        int maxEl = Arrays.stream(nums).max().getAsInt();
+
+        if (nums.length != maxEl + 1)
+            return false;
+
+        int[] count = new int[maxEl + 1];
+
+        for (int i = 0; i < nums.length; i++) {
+            count[nums[i]]++;
+
+            if (nums[i] != maxEl && count[nums[i]] > 1)
+                return false;
+            else if (nums[i] == maxEl && count[nums[i]] > 2)
+                return false;
+        }
+
+        return true;
+    }
+}
+
+orrr to remove sc:0(1) and tc:0(nlogn) sort krlee and then keep on checking indices and element
+class Solution {
+    public boolean isGood(int[] nums) {
+        int n = nums.length;
+        Arrays.sort(nums);
+
+        for (int i = 0; i <= n - 2; i++) {
+            if (nums[i] != i + 1)
+                return false;
+        }
+
+        return nums[n - 1] == n - 1;
+    }
+}
+
+now best approach
+single pass 0(n) and space complexity 0(1) how will youu?
+
+whenever number 1 to n likhaa ho u can usee number as indices right? count ki zrurt ni chahiee
+bhaiii normal soch and think: -> 
+
+class Solution {
+    public boolean isGood(int[] nums) {
+        int n=nums.length;
+        int maxEl=n-1;
+        int maxElCount=0;
+
+        for(int i=0;i<n;i++){
+            int a=Math.abs(nums[i]);
+
+            if(a==maxEl) maxElCount++;
+            else if(a>maxEl) return false;
+
+            if(nums[a]<0){
+                if(a!=maxEl){
+                    return false;
+                }else if(maxElCount>2){
+                    return false;
+                }
+            }else{
+                nums[a]*=-1;
+            }        
+        }
+
+        return true;
+    }
+} 
+ */
