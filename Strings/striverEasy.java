@@ -142,3 +142,28 @@ class Solution {
     }
 }
  */
+
+/* largest odd number in a string: lc 1903
+
+bhtt easy approach bhaii meree: last se check krtee jaoo and then keep on checking ki odd h ya even hojaegaa sort
+class Solution {
+    public String largestOddNumber(String num) {
+        int n=num.length();
+
+        for(int i=n-1;i>=0;i--){
+            if((num.charAt(i)-'0')%2!=0){
+                return num.substring(0,i+1);
+            }
+        }
+
+        return "";
+        
+    }
+}
+
+if starting me zeroes h toh loop lgakee i ko aage aage krdo and then substring nikaalo simplee
+tc:0(n) thats it
+ */
+
+/* 
+ */

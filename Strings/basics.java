@@ -151,6 +151,11 @@ s.split() --> s.split(",") kisi delimiter ke aadhar pe multiple word string ka a
 
 eg: Chirag
 s.replace(i,k) --> Chkrag ye dedga anss
+
+if character is given and i have to convert it into string:
+Character.getNumericValue(ch);
+yaa fir Integer.parseInt(String.valueOf(ch));
+or ascii value ch-'0'; --> ascii range A-Z hote h 65-90 and a-z hote h 97-122
  
 
  
