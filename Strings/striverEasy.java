@@ -165,5 +165,65 @@ if starting me zeroes h toh loop lgakee i ko aage aage krdo and then substring n
 tc:0(n) thats it
  */
 
-/* 
+/* longest common prefix lc 14
+
+ye h meri approach
+class Solution {
+    public String longestCommonPrefix(String[] strs) {
+        String w1=strs[0];
+        int n=w1.length();
+        StringBuilder sb=new StringBuilder();
+
+        for(int k=1;k<strs.length;k++){
+            String w2=strs[k];
+            int m=w2.length();
+
+            if(n==0) return "";
+
+            int i=0;
+            int j=0;
+
+            while(i<n && j<m){
+                if(w1.charAt(i)!=w2.charAt(j)) break;
+                sb.append(w1.charAt(i));
+                i++;
+                j++;
+            }
+
+            w1=sb.toString();
+            sb.setLength(0);
+            n=w1.length();
+        }
+
+        return w1;
+    }
+}
+
+iski tc around 0(n*m) arri h right and sc0(m) where m=number of words 
+
+now striver approach: seedha sort krlee array ko lexographically and then bhaii just compare first and last string orr kchhnii --> kyuki first and last hmesha choti orr bdi hongii so bss bhaii unme se min max check krlee and yee dkh paega letter wise konse h
+dhyaan rkhio its not regular sort it is lexographical sort ;)
+
+class Solution {
+    public String longestCommonPrefix(String[] strs) {
+        Arrays.sort(strs);
+        int n=strs.length;
+        String w1=strs[0];
+        String w2=strs[n-1];
+
+        int i=0;
+        StringBuilder sb=new StringBuilder();
+
+        while(i<w1.length() && i<w2.length()){
+            if(w1.charAt(i)!=w2.charAt(i)) break;
+            sb.append(w1.charAt(i));
+            i++; 
+        }
+
+        return sb.toString();
+
+    }
+}
+
+this is strivers approach around : 0(nlogn) + 0(m) and sc:0(ans)
  */
