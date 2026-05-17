@@ -368,3 +368,64 @@ class Jumpgame9 {
     }
 }
 
+/* lc : 1306 jump game 3
+
+bhaii saaf seedhi recursion lgegii or memoise krne ki zrurt ni as we are using -ve concept/ visited concept ki infinite cycle na hojae ki 3-><-3 esee brr brr hore h
+so no dp just recursion
+
+class Solution {
+    int n;
+
+    public boolean solve(int arr[], int idx){
+        if(idx<0 || idx>=n || arr[idx]<0) return false; //checking visited array or index out of bounds
+        if(arr[idx]==0) return true;
+        arr[idx]*=-1;
+        return solve(arr,idx+arr[idx]) || solve(arr, idx-arr[idx]);
+    }
+    public boolean canReach(int[] arr, int start) {
+        n=arr.length;
+
+        return solve(arr,start);
+        
+    }
+}
+this would be our recursion code: essentially dfs algoo h yeee so now lets try with bfs approach how will we
+class Solution {
+    private boolean bfs(int[] arr, int start, int n) {
+        Queue<Integer> que = new LinkedList<>();
+        que.add(start);
+
+        while(!que.isEmpty()) {
+            int curr = que.poll();
+
+            //reached 0
+            if(arr[curr] == 0)
+                return true;
+
+            //This was visited before. Ignore
+            if(arr[curr] < 0)
+                continue;
+
+            int left  = curr + arr[curr];
+            int right = curr - arr[curr];
+
+            if(left >= 0 && left < n)
+                que.add(left);
+            if(right >= 0 && right < n)
+                que.add(right);
+
+            //curr is visited and its neighbours are explored. We don't need it
+            arr[curr] = -arr[curr];
+        }
+
+        return false;
+    }
+
+    public boolean canReach(int[] arr, int start) {
+        int n = arr.length;
+        return bfs(arr, start, n);
+    }
+}
+
+both have their tc:0(n) and sc:0(n)
+ */
