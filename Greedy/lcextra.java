@@ -429,3 +429,269 @@ class Solution {
 
 both have their tc:0(n) and sc:0(n)
  */
+
+/* jump game 4 : lc 1345 asked by google, microsoft, adobe
+
+sbse phle m dhurandhar bnaa and socha 0(n) mee aaskta tohh so i thought ki max idx store krlu hashmap me and then logic lgauu something like this 
+class Solution {
+    public int minJumps(int[] arr) {
+        int n=arr.length;
+        HashMap<Integer,Integer> map=new HashMap<>();
+
+        for(int i=0;i<n;i++){
+            map.put(arr[i],i);
+        }
+        int i=0;
+        int count=0;
+        
+
+        while(i<n){
+            if(i==n-1) return count;
+
+            int a=map.get(arr[i]);
+            int b= i>0? map.get(arr[i-1]): 0;
+            int c= i<n-1? map.get(arr[i+1]):0;
+
+            if(a>=b && a>=c) i=a;
+            else if(b>=a && b>=c) i=i-1;
+            else if(c>=a && c>=b) i=i+1;
+
+            
+            count++;
+        }
+
+        return count;
+
+        
+    }
+}
+
+but it failed kyuki zruri thodi optimal solution mera max index p jake hi aara ho aisa bhi to hoskta h ki kahi orr jake kahi orr aara hoo
+try this code with this test cse: [7,7,2,1,7,7,7,3,4,1]
+
+now ab yee ni hosktaa toh we thought and then came out with recursion plan ki recursion lgaskte h butt aage numbers pta hone chahiee toh unhe store krna pdega something like nodes and edges vala scene toh yee toh traversal hgyaa h
+bfs/ dfs somethingg
+
+so we thought of doing this with dfs + memoisation:
+but here dfs will result in TLE kyuki pehli baat dfs random order me jaata h and even if tum memoise krre ho zruri thodi jo value daalre ho vo pakki min hi aegiii right?? so think sub optimal deskta h not pakka optimal
+jabki bfs me it will stop as soon as it reaches means usme elements phle aegeeeee
+memoisation toh work kregii ni bhaii kyukii abhi btayaa so normal dfss hi krni pdegiii
+
+class Solution {
+    
+    boolean[] visited;
+    int[] t;
+    HashMap<Integer, List<Integer>> mp;
+    
+    public int solve_DFS(int[] arr, int idx) {
+        
+        //reached destination
+        if(idx == arr.length - 1)
+            return 0;
+        
+        int min_step = Integer.MAX_VALUE;
+        
+        // jump to idx + 1
+        if(idx + 1 < arr.length && !visited[idx + 1]) {
+            visited[idx + 1] = true;
+            
+            min_step = Math.min(min_step,
+                                solve_DFS(arr, idx + 1) + 1);
+            
+            //you need to do this for trying
+            //(idx-1) and same number indices
+            visited[idx + 1] = false;
+        }
+        
+        // jump to idx - 1
+        if(idx - 1 >= 0 && !visited[idx - 1]) {
+            visited[idx - 1] = true;
+            
+            min_step = Math.min(min_step,
+                                solve_DFS(arr, idx - 1) + 1);
+            
+            visited[idx - 1] = false;
+        }
+        
+        // jump to same number with different idx
+        for(int next_idx : mp.get(arr[idx])) {
+            
+            if(next_idx == idx)
+                continue;
+            
+            if(!visited[next_idx]) {
+                visited[next_idx] = true;
+                
+                min_step = Math.min(min_step,
+                                    solve_DFS(arr, next_idx) + 1);
+                
+                visited[next_idx] = false;
+            }
+        }
+        
+        t[idx] = Math.min(t[idx], min_step);
+        
+        return t[idx];
+    }
+    
+    public int minJumps(int[] arr) {
+        int n = arr.length;
+        
+        visited = new boolean[n];
+        t = new int[n];
+        
+        Arrays.fill(t, Integer.MAX_VALUE);
+        
+        mp = new HashMap<>();
+        
+        for(int i = 0; i < n; i++) {
+            mp.putIfAbsent(arr[i], new ArrayList<>());
+            mp.get(arr[i]).add(i);
+        }
+        
+        visited[0] = true;
+        
+        return solve_DFS(arr, 0);
+    }
+}
+
+ek cheez dhyaan rkhio bhaii jb bhi min count ki baat hoee so always think of bfs ki queue ka use krke tuu aage aage bdhtaa jaega
+so lets try using queues:
+
+iskee bhi many such options can be there
+lets code khudsee
+
+class Solution {
+    class Pair{
+        int idx;
+        int steps;
+
+        public Pair(int idx,int steps){
+            this.idx=idx;
+            this.steps=steps;
+        }
+    }
+
+
+    public int minJumps(int[] arr) {
+        int n=arr.length;
+        HashMap<Integer, List<Integer>> map=new HashMap<>();
+
+        for(int i=0;i<n;i++){
+            map.putIfAbsent(arr[i],new ArrayList<>());
+            map.get(arr[i]).add(i);
+        }
+
+        Queue<Pair> q=new LinkedList<>();
+        int vis[]=new int[n];
+
+        q.add(new Pair(0,0));
+        vis[0]=1;
+
+        while(!q.isEmpty()){
+            Pair p=q.poll();
+            int idx=p.idx;
+            int steps=p.steps;
+
+            if(idx==n-1) return steps;
+
+            if(idx-1>=0 && vis[idx-1]!=1){
+                q.add(new Pair(idx-1,steps+1));
+                vis[idx-1]=1;
+            }
+
+            if(idx+1<=n-1 && vis[idx+1]!=1){
+                q.add(new Pair(idx+1,steps+1));
+                vis[idx+1]=1;
+            }
+
+            if(map.containsKey(arr[idx])){
+                for(Integer a:map.get(arr[idx])){
+                if(vis[a]!=1){
+                    q.add(new Pair(a,steps+1));
+                    vis[a]=1;
+                }
+            }
+            map.remove(arr[idx]); // ye bht zruurii h given the constraintss bhaii mereee 
+
+            }
+
+
+            
+        }
+
+        return -1;
+        
+    }
+}
+
+demnnn first try me hi sett hgyaa either i can use this approach of code ki new class bnaii yaa fir 
+class Solution {
+    public int minJumps(int[] arr) {
+        int n = arr.length;
+
+        if (n == 1) return 0;
+
+        HashMap<Integer, List<Integer>> map = new HashMap<>();
+
+        // Store all indices of same value
+        for (int i = 0; i < n; i++) {
+            map.putIfAbsent(arr[i], new ArrayList<>());
+            map.get(arr[i]).add(i);
+        }
+
+        Queue<Integer> q = new LinkedList<>();
+        boolean[] visited = new boolean[n];
+
+        q.offer(0);
+        visited[0] = true;
+
+        int jumps = 0;
+
+        while (!q.isEmpty()) {
+            int size = q.size();
+
+            for (int k = 0; k < size; k++) {
+                int idx = q.poll();
+
+                if (idx == n - 1) {
+                    return jumps;
+                }
+
+                // i - 1
+                if (idx - 1 >= 0 && !visited[idx - 1]) {
+                    visited[idx - 1] = true;
+                    q.offer(idx - 1);
+                }
+
+                // i + 1
+                if (idx + 1 < n && !visited[idx + 1]) {
+                    visited[idx + 1] = true;
+                    q.offer(idx + 1);
+                }
+
+                // Same value jumps
+                if (map.containsKey(arr[idx])) {
+                    for (int next : map.get(arr[idx])) {
+                        if (!visited[next]) {
+                            visited[next] = true;
+                            q.offer(next);
+                        }
+                    }
+
+                    // Important optimization
+                    map.remove(arr[idx]);
+                }
+            }
+
+            jumps++;
+        }
+
+        return -1;
+    }
+}
+
+bss yehi ki map ko remove krdogee tohh tmhara kaam asan hojaegaaa
+vseee toh tc: 0(n^2) aatiii butt map.remove krnee ke baad hmarii tc:0(n) hogyii kyuki every element was processed just once 
+
+ */
