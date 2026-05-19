@@ -123,7 +123,7 @@ class Solution {
 }
 
 but here is this thing: iski tc: exponential me aegi like we dicussed tc: 0(n^n) and sc:0(n)
-and jb dp krlee then come back again and then solve thissss
+and jb dp krlee then come back again and then solve thissss : so now we will solve with dfs + memoisation 
  */
 
 /* Job sequencing problem

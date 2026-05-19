@@ -715,3 +715,30 @@ class Solution {
     }
 } 
  */
+
+/* lc 2540 - min common value easy onee
+
+3 approaches hoskti h: n^2 ka ek ek element leke linear search yaa fir orr best set me daldo nums2 ke elements now tc:0(n+m) but sc 0(n)
+2nd approach ye hoskti h : now as it is sorted to equal elements b hosktii h toh linear search bhi kyuu kru seedha binary search maardo : 0(n*logm) and sc:0(1) yee bhi krrskte demnn
+3rd approach vahi apna 2 ptr appraoch : 0(min n,m) and sc: 0(1)
+
+class Solution {
+    public int getCommon(int[] nums1, int[] nums2) {
+        int n=nums1.length;
+        int m=nums2.length;
+        int i=0;
+        int j=0;
+
+        while(i<n && j<m){
+            if(nums1[i]==nums2[j]){
+                return nums1[i];
+            }
+            if(nums1[i]<nums2[j]) i++;
+            else j++;
+        }
+
+        return -1;
+        
+    }
+}
+ */
