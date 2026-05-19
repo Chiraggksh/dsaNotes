@@ -102,6 +102,24 @@ class Solution {
     }
 }
 
+kch extra learning:
+ab dekhh tune yee code likhaa good approach tho u can optimise itt more....ki aage check hi naa kre just use this in your loop
+for(int i=1;i<=arr[ptr] && ptr+i<arr.length;i++){
+    helper(arr, ptr+i, count+1, min);
+}
+
+now why did i sent min array and not variable?: bhaii simplee kher normal bhi chaljataa but it is used jb mjhe bhr vale variable func ki value change krni ho....variables are always sent as copy but array are not
+for eg: 
+public void fun(int x){
+    x = 10;
+}
+
+public static void main(String[] args){
+    int a = 5;
+    fun(a);
+    System.out.println(a);
+} //will output 5 kyuki function me a ni bhja gya balki uski copy bhji gyii h but array me reference se bhja jaata h so this got clear 
+
 orr striver code se bhi can be solved   
 class Solution {
 
@@ -124,6 +142,159 @@ class Solution {
 
 but here is this thing: iski tc: exponential me aegi like we dicussed tc: 0(n^n) and sc:0(n)
 and jb dp krlee then come back again and then solve thissss : so now we will solve with dfs + memoisation 
+
+
+here to reduce it to n^2 we will use 2d dp:
+okayy so better approach ye hoskti h bhaii kiii m dp ki array bnalu and then i store just ki uss index tk jane jane me mjhe kitna count lgrhaa h....it would be best and not goal tk jaane me hrr index kaa min count nikaalte rhee and then just bhaiii return krdiaa dp[n-1]
+iski tc:0(n^2) and sc:0(n)
+
+class Solution {
+     // Function to compute the minimum number of jumps to reach the last index
+    public int jump(int[] nums) {
+        int n = nums.length;
+        int[] dp = new int[n];
+
+        // Fill dp array with max value
+        Arrays.fill(dp, Integer.MAX_VALUE);
+
+        // Start index requires 0 jumps
+        dp[0] = 0;
+
+        // Traverse all indices
+        for (int i = 0; i < n; i++) {
+            for (int j = 1; j <= nums[i] && i + j < n; j++) {
+                dp[i + j] = Math.min(dp[i + j], dp[i] + 1);
+            }
+        }
+
+        // Return min jumps to reach end
+        return dp[n - 1];
+    }
+}
+
+now if i have used my previous recursion code:
+class Solution {
+
+    int dp[];
+
+    public int helper(int arr[], int ptr, int count){
+        if(ptr=arr.length-1){
+            return dp[ptr]=count;
+        }
+        if(dp[ptr]!=-1) return dp[ptr];
+        int min=Integer.MAX_VALUE;
+        for(int i=1;i<=arr[ptr] && ptr+1<arr.length;i++){
+            int ans= helper(arr,ptr+i,count+1);
+            min=Math.min(min,ans);
+        }
+        return dp[ptr]=min;
+    }
+    public int jump(int[] nums) {
+        dp=new int[nums.length];
+        Arrays.fill(dp,-1);
+        return helper(nums, 0, 0);
+        
+    }
+}
+
+isme as u can see will create inconsistencies kyuki hrr ptr me count ki value alg aa skti h right? for eg: dp[3] pe 2 values aari h but for memoisation to work uski state ki value constant rehni chahie hence remove count completely
+so we usedd different approach ki count htadiaa and rather simple normal 1d krdiaa agar uprr vali approach rkhtaa toh merko n^2 lgraaa hotaaa ho jata but 2d dp se
+now lets seee 1d dp se another approach
+did workkkk
+
+now we knew ki dfs approach itni kaam ni aegii so we did bfs approach and hmara anss agyaa tha
+class Solution {
+    public int jump(int[] nums) {
+        int n=nums.length;
+
+        Queue<Integer> q=new LinkedList<>();
+        int vis[]=new int[n];
+
+        q.add(0);
+        vis[0]=1;
+        int steps=0;
+
+        while(!q.isEmpty()){
+            int sz=q.size();
+
+            for(int k=0;k<sz;k++){ //size ka loop extra hota h
+                int a=q.poll();
+                if(a==n-1) return steps;
+                for(int i=a+1;i<=a+nums[a] && i<n ;i++){
+                    if(vis[i]!=1){
+                        q.add(i);
+                        vis[i]=1;
+                    }
+                }
+            }
+            
+            steps++;
+        }
+
+        return -1;
+        
+    }
+}
+
+iski tc: 0(n)   sc:0(2n)
+
+now we can use this bfs concept with greedy approach ki store kyu krre ho just have left and right ptr and jse hi right aata jae greedily sbse end tkk jaooo.....so
+class Solution {
+    public int jump(int[] nums) {
+        int n=nums.length;
+        if(n==1) return 0;
+        int end=0;
+        int start=0;
+        int farthest=0;
+        int count=0;
+
+
+        while(end<n){
+            for(int i=start;i<=end;i++){
+                farthest=Math.max(farthest, i+nums[i]);
+                if(farthest>=n-1) return count+1;
+            }
+            
+            count++;
+            start=end+1;
+            end=farthest;
+
+
+        }
+
+        return count;
+        
+    }
+}
+this would be our code bhamiyaa and hence tc:0(n) and sc:0(1) huihuihui
+
+and more optimised would be this same hi h bss 1ms me ajegaa ans
+public int jump(int[] nums) {
+        // Initialize jumps and range trackers
+        int jumps = 0;
+        int currentEnd = 0;
+        int farthest = 0;
+
+        // Loop through array up to second last index
+        for (int i = 0; i < nums.length - 1; i++) {
+            // Update the farthest index we can reach
+            farthest = Math.max(farthest, i + nums[i]);
+
+            // If current index reaches the end of current range
+            if (i == currentEnd) {
+                // Increment jump count
+                jumps++;
+
+                // Update range to the farthest index
+                currentEnd = farthest;
+            }
+        }
+
+        // Return the total number of jumps
+        return jumps;
+    }
+
+    bdd mee dkha same hi h huihuihui so no such big differnece we are good to do
  */
 
 /* Job sequencing problem
