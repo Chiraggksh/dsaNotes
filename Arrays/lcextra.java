@@ -839,4 +839,37 @@ class Solution {
         return result;
     }
 } ye bhi bdhiaa h bhaiii 
+
+i also did same with difference
+class Solution {
+    public int[] findThePrefixCommonArray(int[] A, int[] B) {
+        int n=A.length;
+        int ans[]=new int[n];
+
+        ans[0]= A[0]==B[0]? 1:0;
+        
+        HashSet<Integer> set=new HashSet<>();
+        set.add(A[0]);
+        set.add(B[0]);
+
+        for(int i=1;i<n;i++){
+            if(A[i]==B[i]){
+                ans[i]=ans[i-1]+1;
+            }
+            else{
+                int count=0;
+                if(set.contains(A[i])) count++;
+                if(set.contains(B[i])) count++;
+                ans[i]=ans[i-1] + count;
+            }
+            set.add(A[i]);
+            set.add(B[i]);
+        }
+
+        return ans;
+
+
+        
+    }
+}
  */
