@@ -742,3 +742,101 @@ class Solution {
     }
 }
  */
+
+/* find prefix common array of 2 array:lc 2657
+
+brute force dkho: i index tkk hrr ekkk element piche vale check kregaa tuu
+                  for every idx hum dono range me dkhtee h
+
+this is its code:
+class Solution {
+    public int[] findThePrefixCommonArray(int[] A, int[] B) {
+        int n = A.length;
+
+        int[] result = new int[n];
+
+        for(int i = 0; i < n; i++) {
+            int count = 0;
+
+            for(int x = 0; x <= i; x++) {
+                for(int y = 0; y <= i; y++) {
+                    if(B[y] == A[x]) {
+                        count++;
+                        break;
+                    }
+                }
+            }
+
+            result[i] = count;
+        }
+
+        return result;
+
+    }
+} tc:0(n^3) and sc:0(1)
+
+3rd loop me sare elements dkhre h usse behtrr usko store krloo set me yaa
+
+
+now better approach 0(n^2) and sc:0(2n) aroundd either m ek array me bhi krrskta hu yaa fir 2 array use krlowww
+arr1 present and arr2 present and then checkk loop lgadoo 1 to n
+
+class Solution {
+    public int[] findThePrefixCommonArray(int[] A, int[] B) {
+        int n = A.length;
+
+        int[] result = new int[n];
+
+        boolean[] isPresentA = new boolean[n+1];
+        boolean[] isPresentB = new boolean[n+1];
+
+        for(int i = 0; i < n; i++) {
+            isPresentA[A[i]] = true;
+            isPresentB[B[i]] = true;
+
+            int count = 0;
+            for(int num = 1; num <= n; num++) {
+                if(isPresentA[num] == true && isPresentB[num] == true) {
+                    count++;
+                }
+            }
+
+            result[i] = count;
+        }
+
+        return result;
+    }
+}
+
+
+now best approach with tc:0(n) and sc:0(n)
+
+class Solution {
+    public int[] findThePrefixCommonArray(int[] A, int[] B) {
+        int n = A.length;
+
+        int[] result = new int[n];
+
+        HashMap<Integer, Integer> mp = new HashMap();
+
+        int count = 0;
+
+        for(int i = 0; i < n; i++) {
+            mp.put(A[i], mp.getOrDefault(A[i], 0) + 1); //mp[A[i]]++ ;
+            if(mp.get(A[i]) == 2) {
+                count++;
+            }
+            
+            mp.put(B[i], mp.getOrDefault(B[i], 0) + 1); //mp[B[i]]++ ;
+            if(mp.get(B[i]) == 2) {
+                count++;
+            }
+
+            result[i] = count;
+
+        }
+
+        return result;
+    }
+} ye bhi bdhiaa h bhaiii 
+ */
