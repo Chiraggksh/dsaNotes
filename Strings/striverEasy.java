@@ -227,3 +227,82 @@ class Solution {
 
 this is strivers approach around : 0(nlogn) + 0(m) and sc:0(ans)
  */
+
+/* isomorphic string?? lc 205
+
+class Solution {
+    public boolean isIsomorphic(String s, String t) {
+        int n=s.length();
+        int m=t.length();
+
+        if(n!=m) return false;
+
+        HashMap<Character,Character> map=new HashMap<>();
+
+        for(int i=0;i<n;i++){
+            if(map.containsKey(s.charAt(i)) && map.get(s.charAt(i))!=t.charAt(i)) return false;
+            map.put(s.charAt(i),t.charAt(i));
+        }
+        return true;
+        
+    }
+}
+i thought of this approach ki bhaii jse hi map me vo element h toh m yee check krlugaa same hi value dera h na if not toh falsee.....vrna true
+but here it will fail for this badc and baba try it yourself it returns true but actual ans is false
+
+so rather than this:
+use array approach instead of mapping it stores kab last dkha gya tha elemetn
+
+//Using unordered_map
+//T.C : O(n)
+//S.C : O(1) -> size of map will not exceed 256
+public class Solution {
+    public boolean isIsomorphic(String s, String t) {
+        Map<Character, Character> mp1 = new HashMap<>();
+        Map<Character, Character> mp2 = new HashMap<>();
+        
+        int m = s.length();
+        
+        for(int i = 0; i < m; i++) {
+            
+            char ch1 = s.charAt(i);
+            char ch2 = t.charAt(i);
+            
+            if((mp1.containsKey(ch1) && mp1.get(ch1) != ch2) || 
+               (mp2.containsKey(ch2) && mp2.get(ch2) != ch1)) {
+                return false;
+            }
+            
+            mp1.put(ch1, ch2);
+            mp2.put(ch2, ch1);
+        }
+        
+        return true;
+    }
+}
+either i can use thiss approach or can use array approach ki array me daldie ascii character
+same tc and sc but more optimised
+
+class Solution {
+    public boolean isIsomorphic(String s, String t) {
+        int arr1[]=new int[256];
+        int arr2[]=new int[256];
+        Arrays.fill(arr1,-1);
+        Arrays.fill(arr2,-1);
+        int n=s.length();
+
+        for(int i=0;i<n;i++){
+            char ch1=s.charAt(i);
+            char ch2=t.charAt(i);
+
+            if((arr1[ch1]!=-1 && arr1[ch1]!=ch2) || (arr2[ch2]!=-1 && arr2[ch2]!=ch1)) return false;
+
+            arr1[ch1]=ch2;
+            arr2[ch2]=ch1;
+        }
+
+        return true;
+        
+    }
+}
+ */
