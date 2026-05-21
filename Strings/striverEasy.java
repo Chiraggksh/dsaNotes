@@ -305,4 +305,7 @@ class Solution {
         
     }
 }
+
+arrays are much better than maps bcz array me direct lookup hota h tho map me b 0(1) me hojtaaa h but vhii bhaii kii isme phle hashing hoti h fir values store hori h and then find bucket and then collision handling means overall more overhead 
+HashMap<char,char> isme char ki boxing hori h means more memoryy than arrays ...arrays contiguous hote h to aram se niklskta 
  */
