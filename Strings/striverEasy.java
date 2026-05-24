@@ -479,3 +479,89 @@ class Solution {
 }
 
  */
+
+/* 2 strings anagram of each other : lc 242
+
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        HashMap<Character, Integer> map=new HashMap<>();
+        int n=s.length();
+        int m=t.length();
+
+        if(n!=m) return false;
+
+        for(int i=0;i<n;i++){
+            char a=s.charAt(i);
+            map.put(a,map.getOrDefault(a,0)+1);
+        }
+
+        for(int i=0;i<n;i++){
+            char b=t.charAt(i); 
+            if(!map.containsKey(b)) return false;
+
+            map.put(b,map.getOrDefault(b,0)-1);
+            if(map.get(b)==0) map.remove(b);
+
+        }
+
+        return map.size()==0;
+        
+    }
+} yee thi meri approach 
+
+code story with mik approach
+
+1) sort krdoww dono ko and then check nlogn tc and sc:0(1)
+
+public class Solution {
+    public boolean isAnagram(String s, String t) {
+        char[] sChars = s.toCharArray();
+        char[] tChars = t.toCharArray();
+        
+        Arrays.sort(sChars);
+        Arrays.sort(tChars);
+        
+        return Arrays.equals(sChars, tChars);
+    }
+}
+
+2) yaa to map me rkhloww frequency ka countt but agarr sirf character hi h to array bnaloww 26 size ki 
+
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        int n=s.length();
+        int arr[]=new int[26];
+
+        if(n!=t.length()) return false;
+
+        for(int i=0;i<n;i++){
+            int idx=s.charAt(i)-'a';
+            arr[idx]++;
+           
+        }
+
+        for(int i=0;i<n;i++){
+            int idx=t.charAt(i)-'a';
+            arr[idx]--;
+            
+
+        }
+
+        // for(int i=0;i<26;i++){
+        //     if(arr[i]!=0) return false;
+        // }
+
+        // return true;
+
+        //can also be done by lambda function 
+        boolean allZeroes=Arrays.stream(arr).allMatch(el->el==0);
+
+        return allZeroes;
+    }
+}
+now follow up question what if unicode charactes hote then? toh size 0-128 tkk rkhlowww 
+
+
+
+
+ */
