@@ -283,6 +283,73 @@ class ZeroesPass2 {
 
 
 //code for rotated and sorted check : https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/
+/* yee jo mne likhaa h vo to khre optimal h code lets see orr brute approaches kon konsi hosktii h 
+
+bhaii sbse brute with tc:0(n^2) and sc:0(n) ki ek ek krkee 0 to n sare rotations check krr and then loop chlaake dkhhh see ki kyaa krr sktaa h tuu
+class Solution {
+    public boolean check(int[] nums) {
+        int n = nums.length;
+
+        int[] sorted = new int[n];
+
+        for (int r = 0; r < n; r++) {
+
+            int idx = 0;
+            for (int i = r; i < n; i++) {
+                sorted[idx] = nums[i];
+                idx++;
+            }
+
+            for (int i = 0; i < r; i++) {
+                sorted[idx] = nums[i];
+                idx++;
+            }
+
+            // check if sorted;
+            boolean isSorted = true;
+            for (int i = 0; i < n - 1; i++) {
+                if (sorted[i] > sorted[i + 1]) {
+                    isSorted = false;
+                    break;
+                }
+            }
+
+            if (isSorted) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
+approach 2: sort krlee array ko  and then isko ek base array maan and then r =0 to n again check krr ki koi element break to ni krra naa if ni krra to sorted baatcheeet h vrnaaa nii
+
+class Solution {
+    public boolean check(int[] nums) {
+        int n = nums.length;
+
+        int[] sorted = nums.clone();
+        Arrays.sort(sorted);
+
+        for (int r = 0; r < n; r++) {
+            boolean isSorted = true;
+            for (int i = 0; i < n; i++) {
+                if (sorted[i] != nums[(i + r) % n]) {
+                    isSorted = false;
+                    break;
+                }
+            }
+
+            if (isSorted) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+ */
 class SortedCheck {
    
     public boolean check(int[] nums) {
