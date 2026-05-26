@@ -81,3 +81,105 @@ class Solution {
     }
 }
  */
+
+/* roman numerals to integer: lc 13
+
+class Solution {
+    public int romanToInt(String s) {
+        HashMap<Character,Integer> map=new HashMap<>();
+        map.put('I',1);
+        map.put('V',5);
+        map.put('X',10);
+        map.put('L',50);
+        map.put('C',100);
+        map.put('D',500);
+        map.put('M',1000);
+
+        int val=0;
+        int i=0;
+        int n=s.length();
+
+        while(i<n-1){
+            char ch=s.charAt(i);
+
+            if(ch=='I'){
+                if(s.charAt(i+1)!='V' && s.charAt(i+1)!='X'){
+                    val+=map.get(ch);
+                }else{
+                    val+=map.get(s.charAt(i+1))-1;
+                    i++;
+                }
+            }
+            else if(ch=='X'){
+                if(s.charAt(i+1)!='L' && s.charAt(i+1)!='C'){
+                    val+=map.get(ch);
+                }else{
+                    val+=map.get(s.charAt(i+1))-map.get(s.charAt(i));
+                    i++;
+                }
+            }
+
+            else if(ch=='C'){
+                if(s.charAt(i+1)!='D' && s.charAt(i+1)!='M'){
+                    val+=map.get(ch);
+                }else{
+                    val+=map.get(s.charAt(i+1))-map.get(s.charAt(i));
+                    i++;
+                }
+            }
+
+            else{
+                val+=map.get(ch);
+            }
+
+            i++;
+        }
+
+        if(i==n-1){
+            val+=map.get(s.charAt(n-1));
+        }
+
+        return val;
+
+        
+    }
+} 
+
+this was my approach now
+striver: bhai observer krr shanti see dkhegaa to pta lgega jb char chotu h after the big tbhi subtractive pair lgraa h.....andd why u are having loop excessive logicc simple si baat
+us char pe value minnus krde and baad me add
+simplee hoajegaa
+
+
+class Solution {
+    public int romanToInt(String s) {
+        HashMap<Character,Integer> map=new HashMap<>();
+        map.put('I',1);
+        map.put('V',5);
+        map.put('X',10);
+        map.put('L',50);
+        map.put('C',100);
+        map.put('D',500);
+        map.put('M',1000);
+
+        int val=0;
+        int n=s.length();
+
+        for(int i=0;i<n-1;i++){
+            char ch=s.charAt(i);
+            char ch1=s.charAt(i+1);
+
+            if(map.get(ch)<map.get(ch1)){
+                val-=map.get(ch);
+            }else{
+                val+=map.get(ch);
+            }
+        }
+
+        val+=map.get(s.charAt(n-1));
+        return val;
+
+        
+    }
+}
+ */
