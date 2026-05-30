@@ -183,3 +183,81 @@ class Solution {
     }
 }
  */
+
+/* String to integer
+
+tu sochra tha for loop lgane ki but no bro isse cases handle krna tough hojata h rather choose normal while loop and jse jse question bolta jaara h vse vse complete krtaa chal 
+orr m string builder ka bhi use krra tha but turns out mjhe external ds lene ki koi zrurt ni bhaii seedha number se buildd kroww and new approach rather than using built in function
+
+////iterative approach
+
+class Solution {
+    public int myAtoi(String s) {
+        int n=s.length();
+        int i=0;
+
+        while(i<n && s.charAt(i)==' '){
+            i++;
+        }
+        int sign=1;
+        if(i<n && (s.charAt(i)=='+' || s.charAt(i)=='-')){
+            sign=(s.charAt(i)=='-') ? -1:1;
+            i++;
+        }
+
+        long ans=0;
+
+        while(i<n && Character.isDigit(s.charAt(i))){
+            int num=s.charAt(i)-'0';
+            ans=ans*10+num;
+
+            if(sign*ans<Integer.MIN_VALUE) return Integer.MIN_VALUE;
+            else if(sign*ans>Integer.MAX_VALUE) return Integer.MAX_VALUE;
+            i++;
+
+        }
+
+        return (int) (sign*ans);
+    }
+}
+
+
+///recursive appraoch
+class Solution {
+
+    public int helper(String s, int idx, int sign, long ans){
+        if(idx>=s.length() || !Character.isDigit(s.charAt(idx))){
+            return (int) (sign*ans);
+        }
+
+        int digit=s.charAt(idx)-'0';
+        ans=ans*10+digit;
+
+        if(ans*sign>Integer.MAX_VALUE) return Integer.MAX_VALUE;
+        else if(ans*sign<Integer.MIN_VALUE) return Integer.MIN_VALUE;
+
+        return helper(s,idx+1,sign,ans);
+
+
+    }
+
+    public int myAtoi(String s) {
+        int n=s.length();
+        int i=0;
+
+        while(i<n && s.charAt(i)==' '){
+            i++;
+        }
+        int sign=1;
+        if(i<n && (s.charAt(i)=='+' || s.charAt(i)=='-')){
+            sign=(s.charAt(i)=='-') ? -1:1;
+            i++;
+        }
+
+        long ans=0;
+
+        return helper(s,i,sign,ans);
+
+    }
+}
+ */
