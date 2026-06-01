@@ -790,7 +790,8 @@ class Solution {
 }
 
 optimal solution: aree bkcc mzaa agya wowww tjhe extra space ni chahiee naa what if we take row0 and col0 as marker of your 0s and it wont change your matrix -> and row0 ka [0] element ka variable bnalo taki clashes na hoee elements mein
-                  jahaa bhi zero h traverse krte vakt un col0 and row0 ko zero krdoonow hmne unko to zero krdiaa tha now next iteration me convert all the 1s to 0 who are marked and when u iterate again dont start from those numbers only kyuki bdl jaege numbers vo first start from endd 3*3 bchi hui ko mark kro and then start with row0 end se and then can traverse col0 
+                  jahaa bhi zero h traverse krte vakt un col0 and row0 ko zero krdoonow hmne unko to zero krdiaa tha now next iteration me convert all the 1s to 0 who are marked and when u iterate again dont start from those numbers only kyuki bdl jaege numbers vo first start from endd 3*3 bchi hui ko mark kro and then start with row0 end se and then can traverse col0 kyuki row 0 depends on 0,0 and col 0 depends on that variable 
+                  we dont want ki arr 0,0 change hojae phle so row0 ko change krlowwww thats itt
                   this would complete and this would be our thought process
 
 
