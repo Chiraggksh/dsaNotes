@@ -747,7 +747,7 @@ Striver matrix: 1,1,1,1
                 1,1,0,1
                 0,1,1,1
 
-Brute force: dekh saaf seedhi btt puri array me traverse kro if arr[i][j]==0 then uske rows and cols p agar 1 h toh usko -1 krdo 2 function bnao mark row(i) and mark col(j) thats itt(0 islie ni kr rhe kyuki fir aage future me confuse krdega vo ki ye question ka dia hua zero h)
+Brute force: dekh saaf seedhi btt puri array me traverse kro if arr[i][j]==0 then uske rows and cols p agar 1 h toh usko -1 krdo 2 function bnao mark row(i) and mark col(j) thats itt(0 islie ni kr rhe kyuki fir aage future me confuse krdega vo ki ye question ka dia hua zero h ya hmne zero bnaaya h)
 so we will treat it as -1 and vahi jaha jaha zero h usko krdo change and then again traverse and change all -1 to 0  saaro ko simplee
 tc: 0(n*m)* n+m (kyuki row and col mark) + 0(n*m) ==== somewhere to power cube
 
@@ -790,7 +790,7 @@ class Solution {
 }
 
 optimal solution: aree bkcc mzaa agya wowww tjhe extra space ni chahiee naa what if we take row0 and col0 as marker of your 0s and it wont change your matrix -> and row0 ka [0] element ka variable bnalo taki clashes na hoee elements mein
-                  jahaa bhi zero h traverse krte vakt un values ko zero krdoo and when u iterate again dont start from those numbers only kyuki bdl jaege first start from endd 3*3 bchi hui ko mark kro and then start with row0 end se and then can traverse col0 
+                  jahaa bhi zero h traverse krte vakt un col0 and row0 ko zero krdoonow hmne unko to zero krdiaa tha now next iteration me convert all the 1s to 0 who are marked and when u iterate again dont start from those numbers only kyuki bdl jaege numbers vo first start from endd 3*3 bchi hui ko mark kro and then start with row0 end se and then can traverse col0 
                   this would complete and this would be our thought process
 
 
