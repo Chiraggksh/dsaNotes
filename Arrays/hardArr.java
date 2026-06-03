@@ -566,6 +566,74 @@ way2: shell sort ka method h gap method vo lenge hm bhaii isme kchni krna bht py
 
       tc: gap=len/2 then /2 etc etc so log2(len) * O(n+m)
 
+ek isme ek leetcode variation h bhaiii genwinn one ki array1 me extra elements die hue h to accomodate: lc 88
+
+Example 1:
+
+Input: nums1 = [1,2,3,0,0,0], m = 3, nums2 = [2,5,6], n = 3
+Output: [1,2,2,3,5,6]
+Explanation: The arrays we are merging are [1,2,3] and [2,5,6].
+The result of the merge is [1,2,2,3,5,6] with the underlined elements coming from nums1.
+
+
+class Solution {
+    
+    public void merge(int[] nums1, int m, int[] nums2, int n) {
+        int end=m-1;
+        int start=0;
+        int idx=m;
+
+        if(m==0){
+            for(int i=0;i<n;i++){
+                nums1[i]=nums2[i];
+            }
+            
+        }
+
+        while(end>=0 && start<n){
+            if(nums1[end]>nums2[start]){
+                int temp=nums1[end];
+                nums1[end]=nums2[start];
+                nums1[idx++]=temp;     
+            }else{
+                nums1[idx++]=nums2[start];
+                
+            }
+            start++;
+            end--;
+        }
+        
+    }
+}
+
+ye theek tha butt bhaii isme mjhe again sort krna pdjaegaa hence better approach would bee this below
+
+
+
+
+yee rha examplee so i did :
+class Solution {
+    public void merge(int[] nums1, int m, int[] nums2, int n) {
+        int i=m-1;int j=n-1;int k=m+n-1;
+
+        while((i>=0) && (j>=0)){
+            if(nums1[i]>nums2[j]){
+                nums1[k--]=nums1[i--];
+            }
+            else{
+                nums1[k--]=nums2[j--];
+            }
+        }
+        while(i>=0){
+            nums1[k--]=nums1[i--];
+        }
+        while(j>=0){
+            nums1[k--]=nums2[j--];
+        }
+
+        
+    }
+} reverse merging thats good one 
 
  */
 
