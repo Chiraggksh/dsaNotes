@@ -937,3 +937,19 @@ class Solution {
     }
 }
  */
+
+/* find the duplicate number: lc 287
+
+brute approach ye hogi ki : linear search and then if count>1 then that number
+else sort krlow and if arr[i]==arr[i+1] means duplicate
+orr can do by array frequency mapping ya sets se ....
+
+one of the best optimal solution:
+u can detect duplicates byy slow and fast pointer concept as well ;)
+
+bhaii simple sii baat consider example:
+1,3,4,2,2 every idx points to other idx right? koi to hogaa jo cycle krega jse idx 3 and 4 isse loop ajaegaa and hence things will be tough uske bdd 
+
+and u can detect cycle by fast and slow pointer right
+
+ */
