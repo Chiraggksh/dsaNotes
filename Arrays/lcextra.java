@@ -873,3 +873,67 @@ class Solution {
     }
 }
  */
+
+/* earliest finish time for land and water ride 1 and 2
+
+phle toh brute approach dkhooo bhaii
+
+class Solution {
+    public int earliestFinishTime(int[] landStartTime, int[] landDuration, int[] waterStartTime, int[] waterDuration) {
+        int n=landStartTime.length;
+        int m=waterStartTime.length;
+        int min=Integer.MAX_VALUE;
+
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                int ans1=landStartTime[i]+landDuration[i];
+                ans1=Math.max(ans1,waterStartTime[j])+ waterDuration[j];
+
+                int ans2=waterStartTime[j]+waterDuration[j];
+                ans2=Math.max(ans2,landStartTime[i])+landDuration[i];
+
+                min=Math.min(min,Math.min(ans1,ans2));
+            }
+        }
+
+        return min;
+    }
+} this is our brute force approach
+
+now greedy me bhaiii bdhia sa logic btata huu best level ka simple si baat normal insaan ki trhh dkh bhaii tu yahi dkhegaa naa ki landride me kitna jldi hoparaa h vahi completion time vala logic and then tu check kregaa
+apnaa water ride me landride agar phle lera hu toh water ride me max itna lgraa h and vice versaa
+phle water ride me bethke and then uske hisaab se landridee check kregaa and jisme bhi gives min will be your ans
+this was the intuition basically
+
+
+class Solution {
+    public int earliestFinishTime(int[] landStartTime, int[] landDuration, int[] waterStartTime, int[] waterDuration) {
+        int n=landStartTime.length;
+        int m=waterStartTime.length;
+
+        int landThenWater=Integer.MAX_VALUE;
+        int waterThenLand=Integer.MAX_VALUE;
+
+        for(int i=0;i<n;i++){
+            landThenWater=Math.min(landThenWater,landStartTime[i]+landDuration[i]);
+        }
+        int minLW=Integer.MAX_VALUE;
+        for(int j=0;j<m;j++){
+            int a=Math.max(landThenWater,waterStartTime[j])+waterDuration[j];
+            minLW=Math.min(minLW,a);
+            waterThenLand=Math.min(waterThenLand,waterStartTime[j]+waterDuration[j]);
+        }
+        landThenWater=minLW;
+        int minWL=Integer.MAX_VALUE;
+
+        for(int i=0;i<n;i++){
+            int a=Math.max(waterThenLand,landStartTime[i])+landDuration[i];
+            minWL=Math.min(minWL,a);
+        }
+        waterThenLand=minWL;
+
+        return Math.min(landThenWater,waterThenLand);
+
+    }
+}
+ */
