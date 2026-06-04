@@ -952,4 +952,29 @@ bhaii simple sii baat consider example:
 
 and u can detect cycle by fast and slow pointer right
 
+class Solution {
+    public int findDuplicate(int[] nums) {
+        int n=nums.length;
+        int slow=nums[0];
+        int fast=nums[0];
+
+        do{
+            slow=nums[slow];
+            fast=nums[nums[fast]];
+        }while(slow!=fast);
+
+        fast=nums[0];
+
+        while(fast!=slow){
+            slow=nums[slow];
+            fast=nums[fast];
+        }
+        return slow;
+    }
+}
+
+yee bht hi genwin approach thi mann but thinkk whyy and how did we do this? dekh jb bhi koi question aae jisme range me tjhe numbers diee ho always think in this way okay?
+ki nums[idx] aisa kch hoskta h kya....hmne bhi vse hi socha ki agar duplicate ni honge to alg alg number point krre hongee kbhi same idx ni aegaa.....but if duplicate honge toh same idx aegaa
+we are waiting for that ....the moment yee equal hojaege means cycle exists then again we will do normal like tortoise nd hare method approach jo hme duplicate elemtn btadegiii good appraoch
+
  */
