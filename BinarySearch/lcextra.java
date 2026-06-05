@@ -154,3 +154,33 @@ class Solution {
 
 //main cheez yee seekhi jb bhi duplicates ajaee try to shrink your answer
  */
+
+/* search in sorted 2d matrix: lc 74
+
+okay so bhaii brute approach hoskti h ek which is 0(n*m)
+or u can search each row ki first and last range me h yaa ni iff h toh bs lgado uspe hoga to miljaegaa vrna false
+but isme tc: 0(nlogm)
+
+but to reduce it further more we will do like this: treat whole 2d matrix as 1d and then apply binary search it will be much easier 
+
+class Solution {
+    public boolean searchMatrix(int[][] matrix, int target) {
+        int n=matrix.length;
+        int m=matrix[0].length;
+        int left=0;
+        int right=n*m-1;
+
+        while(left<=right){
+            int mid=left+(right-left)/2;
+            int row=mid/m;
+            int col=mid%m;
+
+            if(matrix[row][col]==target) return true;
+            else if(matrix[row][col]>target) right=mid-1;
+            else left=mid+1;
+        }
+
+        return false;
+    }
+}
+ */
