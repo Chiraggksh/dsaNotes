@@ -138,3 +138,36 @@ tc: 0(n)* log base 10 (num)
 
 now approach 2: baaki recursion and dp se hi hojaegaa
  */
+
+/* lc 50: pow(x,n)
+
+bhai isme vahi brute approach lgaegaaa to iterative tarike se o(n) tk jaegaa teraa
+
+better do this: pow(x,n) hojaegaa around pow(x*x,n/2) recursion me and odd hojaega x*pow(x*x,n/2); this will be much helpful
+
+class Solution {
+
+    public double pow(double x, long n){
+        if(n==0) return 1.0;
+        if(n%2==0) return pow(x*x,n/2);
+        else return x*pow(x*x,(n-1)/2);
+    }
+    public double myPow(double x, int n) {
+        long n1=1L*n;
+
+        if(n1<0){
+            x=1/x;
+            n1=-n1;
+        }
+
+        return pow(x,n1);
+    }
+}
+
+now question: why did we convert into long the ans iss integer overflow:
+
+32 bit integer me value -2^31 negative and  2^31-1 positive hoti h as one is zero
+toh jb hum -2^31 ko positive me change krege toh it will overflow hence we dont want it to overflow islie hmne n ko long me convert kiaa and rest was easy and cake walk
+
+THIS whole process is called binary exponentiation....
+ */
