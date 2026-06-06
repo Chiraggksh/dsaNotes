@@ -978,3 +978,48 @@ ki nums[idx] aisa kch hoskta h kya....hmne bhi vse hi socha ki agar duplicate ni
 we are waiting for that ....the moment yee equal hojaege means cycle exists then again we will do normal like tortoise nd hare method approach jo hme duplicate elemtn btadegiii good appraoch
 
  */
+
+/* unique paths: lc 62
+
+okay bhaii next level question tho not that difficult but ek brr toh m bhi pglaa gya....arrays ka question dkkhkee thought in that direction only but it was not: normal si btt h yrrr na graphs kaa tha, na array ka
+terpee 2 option h right? so what will u do
+
+recursion code would be this: 
+
+class Solution {
+
+    public int func(int m,int n,int i,int j, int dp[][]){
+        if(i>=m || j>=n) return 0;
+        if(i==m-1 && j==n-1) return 1;
+
+
+        return func(m,n,i,j+1,dp)+func(m,n,i+1,j,dp);
+    }
+    public int uniquePaths(int m, int n) {
+       
+        return func(m,n,0,0);
+        
+    }
+}
+
+
+bhaii mnee kiaa memoisation and dp array leli and stored its ans ki kya kya hoga so it resulted in this:
+class Solution {
+
+    public int func(int m,int n,int i,int j, int dp[][]){
+        if(i>=m || j>=n) return 0;
+        if(i==m-1 && j==n-1) return 1;
+        if(dp[i][j]!=0) return dp[i][j];
+
+        return dp[i][j]=func(m,n,i,j+1,dp)+func(m,n,i+1,j,dp);
+    }
+    public int uniquePaths(int m, int n) {
+        int dp[][]=new int[m][n];
+        return func(m,n,0,0,dp);
+        
+    }
+}
+demn good appraoch
+
+now what if we wanted to use  tabulation so next 
+ */
