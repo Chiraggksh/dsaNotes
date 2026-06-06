@@ -78,7 +78,7 @@ class Pascals {
     }
 }
 
-//chinti start
+
 //majority element >n/3
 /*
 arr di hogi: [1,1,1,3,3,2,2,2] vo vo element dede jo n/3 se zyada are h here [1,2] ans
@@ -107,6 +107,11 @@ optimal: vahi h yrr moores voting algo but just with little checks so that dikkt
          and thats how we do and just check if aage tum new element1 ya element 2 lete ho toh check krlena ki vo element alternate element me na hoee
 
          and at the end just do a manual check ki vo element h bhi ya niii
+
+         okay so revision krte vakt: i had a question like why are we -- from both whenever other element comes....now i got the intuition i was thinking in wrong direction but now i got it clear sbse pehele think for n/2
+         in n/2 case bhai: jb bhi hum kehrhe h ek element will be greater than n/2 means uskaa count hmesha greater hoga than other element so we just do cutting numbers and seeing ki konsa esa element h jo bchrha h at the end and then we verify
+         similarly like this in n/3: hmne dkha ki koi bhi size ki array ho n/3 greater than dkhna h toh means 2 hi element hoga jiska count greater than n/3 and baaki rest elements count would always be less than n/3 toh hum jse hi dusra element aata h toh sbme se kaat dete h and if ni aata toh ++ krdete h uss element se
+         by this way we are able to find the 2 major elements bs dhyaan rhe dono element must be different vrna pura logic khrbb hojaegaa
 
          tc:0(2n) lgegi isme 0(n) for checking as well islie
 */
