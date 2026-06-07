@@ -699,6 +699,25 @@ BEtter way: bhai ye bhi tarika acha h sort krlow array ko for eg: arr=[100,102,1
         
     }
 } tc:0(nlogn) + 0(n) 
+ if ye smjh ni aaya toh yee code dkh simple and sober
+
+ public static int func(int arr[]){
+        Arrays.sort(arr);
+        int count=1;
+        int longest=1;
+        for(int i=0;i<arr.length-1;i++){
+            if(arr[i+1]==arr[i]) continue;
+            if(arr[i+1]==arr[i]+1){
+                count++;
+                longest=Math.max(longest,count);
+                
+            }else{
+                count=1;
+            }
+        }
+        return longest;
+        
+    }
 
 
 Optimal: bhaiii ye bhi tarikaa accha h ki set me daldo phle elements for(i=0 to n check kro) if arr[i]-1 exists means optimal phle milega so leaveee and jse hi ni hota then aage check krte jao and count++ krte jao and then longest me add thats itt
