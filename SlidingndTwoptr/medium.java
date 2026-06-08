@@ -117,6 +117,8 @@ public int lengthOfLongestSubstring(String s) {
         return maxLen;
     } o(n^2) karib tc kchhh sc:0(256)
 
+    
+yahaa see optimal approaches start h bhaiiiji abhi tkk tha brute one: 
 yee tha mera approach 2 ptrr one:
 class Solution {
     public int lengthOfLongestSubstring(String s) {
@@ -138,6 +140,7 @@ class Solution {
     }
 }
 
+//upar vali meri approach thi bhaii 2 pass solution these 2 are one pass solution so more effective ;)
 with using hashmap?
 public int lengthOfLongestSubstring(String s) {
         HashMap<Character, Integer> map = new HashMap<>();
@@ -150,7 +153,7 @@ public int lengthOfLongestSubstring(String s) {
 
             // If duplicate found → move left pointer
             if (map.containsKey(ch)) {
-                left = Math.max(left, map.get(ch) + 1);
+                left = Math.max(left, map.get(ch) + 1); //good corner case that take left max kahi phle hi aage na agyaa ho
             }
 
             map.put(ch, right); // update latest index
