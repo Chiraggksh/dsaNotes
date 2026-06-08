@@ -382,6 +382,8 @@ better b yehi tha now what will be optimal?
 
 optimal best way h vahi hashing ka tarika lgaoo bhai: jse usme prefix sum rkhrhe the isme tjhe prefix xor rkhna h and now think for eg 0 to n tk xor h xr and hme dkhna h ki konsa subarray ka xor k h
 so we can do xr^k and if koi milta h means vo subarray possible h
+bhaiii bhtt easy h are lala jse prefix sum lera thaa naa vse hi tunee xor lena h hrr array kaa now tu 0 se ek position k tk phochgyaa uske sare elements ka xor hoga lets say xr= x (first element) ^ k(all elements except first in that subarray) manta h?
+okay soo jse hi tune ye kiaa double ^k and ^k krdee so u can do xr^k and if yee hashmap me miljataa h means kaam bngyaa mkccc terko tera element milgyaa ni?
 
 why xr^k because we know x(subarray start) ^k (if exists)=xr so XOR k both sides ---> x^k^k=xr^k -----> x=xr^k thats whyy
 
