@@ -751,7 +751,7 @@ naive solution: length nikaalke n/2+1 yee krr skte h hummm
         int mid = (len / 2)+1;
         temp = head;
 
-        for (int i = 0; i < mid; i++) {
+        for (int i = 0; i < mid-1; i++) {
             temp = temp.next;
         }
 
