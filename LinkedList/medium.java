@@ -296,7 +296,7 @@ class RemoventhNode {
 /* Reversing a linked list (iterative and recursive)
  
 how can we?
-naive mee vahi ki data change krloww traverse krkee stack mee add and apnaa again traverse and change the data thats itt
+naive mee vahi ki data change krloww traverse krkee stack mee add (i could have used array list and usko reverse krke krr skta tha yaa fir last se loop start krdeta simplee) and apnaa again traverse and change the data thats itt
 
 public ListNode reverseList(ListNode head) {
         if (head == null) return null;
@@ -321,6 +321,36 @@ public ListNode reverseList(ListNode head) {
     }
 
     tc:0(2n) sc:0(n)
+    this was just data change if question aae ki new linked list generate kroww toh i could have used this one:
+    import java.util.Stack;
+
+class Solution {
+    public ListNode reverseList(ListNode head) {
+
+        if(head == null) return null;
+
+        Stack<ListNode> st = new Stack<>();
+
+        ListNode temp = head;
+
+        while(temp != null){
+            st.push(temp);
+            temp = temp.next;
+        }
+
+        ListNode newHead = st.pop();
+        temp = newHead;
+
+        while(!st.isEmpty()){
+            temp.next = st.pop();
+            temp = temp.next;
+        }
+
+        temp.next = null;
+
+        return newHead;
+    }
+}
 
     so optimising space complexity: so play around with linksss 
 
