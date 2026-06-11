@@ -12,4 +12,7 @@ pseudo code:
 f(a,b): int half=findpow(a,b/2) nikaalo then half*half and then if even toh return ans else a se multiplyy
 base case if b==0 return 1 thats itt
 hence log(b) with base 2
+
+this is recursive so iterative b hoskta h
+extra knowledge: numbers k sath modulo krlena and then modulo krlena jaha jaha multiplyy krdoww
  */
