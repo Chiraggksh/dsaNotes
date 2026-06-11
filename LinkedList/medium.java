@@ -596,6 +596,10 @@ class RecursiveAddOne {
 
 /* find the intersection point of y in linked list 
 
+
+orr ek self approach: just reverse the lists and start from end if ni huii same then return null and jb tk same h tb tk traverse krega and prev null rhega aisaa kchh
+broooooo this will faill good learning today : next ek hi ko pointt krr skta h phle question me next ek ko hi point krr rha tha but now jse hi tune reverse krdiaa ab next 2 ko point krra h are bhomsdi tune pura structure hi change krdiaa hence it is not that worth it
+
 ki 2 linked list h tjhe btana h are they colliding and whats their first intersection node vo return krdo vrna null return krdo
 
 dekh basic way kya hoga 2 ll h na: ek ko hashmap me store krlo (not values but whole nodes) firr apna dusra traverse kroww and check kroww ki jse hi equal aajata h then return simplee
@@ -675,9 +679,6 @@ class Solution {
         return null; // no intersection
     }
 }
-
-orr ek self approach: just reverse the lists and start from end if ni huii same then return null and jb tk same h tb tk traverse krega and prev null rhega aisaa kchh
-broooooo this will faill good learning today : next ek hi ko pointt krr skta h phle question me next ek ko hi point krr rha tha but now jse hi tune reverse krdiaa ab next 2 ko point krra h are bhomsdi tune pura structure hi change krdiaa hence it is not that worth it
 
 optimal approach?
 
