@@ -1302,3 +1302,64 @@ class Solution {
 
 by recursion
  */
+
+/* lc 25 reverse nodes in k group
+
+question thoda sa chatpata tha butt we are cheeta...normal logic bhaii yahi h ki reverse logic u knoww ....just find kth node uska next store krke null krdo and then reverse and then prev rkho for previous list se linking and next rkho for going to next
+thats itt
+and head if new h to update krdoww thats itt
+
+
+class Solution {
+
+    public ListNode findkthNode(ListNode temp,int k){
+        while(k-->1){
+            if(temp==null) return null;
+            temp=temp.next;
+            
+        }
+        return temp;
+    }
+
+    public ListNode reverseList(ListNode head){
+        if(head==null || head.next==null) return head;
+        ListNode curr=head;
+        ListNode prev=null;
+        ListNode post;
+
+        while(curr!=null){
+            post=curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr=post;
+        }
+        return prev;
+    }
+
+    public ListNode reverseKGroup(ListNode head, int k) {
+        ListNode temp=head;
+        ListNode prev=null;
+
+        while(temp!=null){
+            ListNode kNode=findkthNode(temp,k);
+            if(kNode==null){
+                prev.next=temp;
+                break;
+            }
+            ListNode post=kNode.next;
+            kNode.next=null;
+            ListNode newHead=reverseList(temp);
+            if(temp==head) head=newHead;
+            if(prev!=null) prev.next=newHead;
+            prev=temp;
+            temp=post;
+
+        }
+
+        return head;
+        
+    }
+}
+
+thats the approaach
+ */
