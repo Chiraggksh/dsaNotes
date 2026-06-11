@@ -138,8 +138,58 @@ and vice versaaa
 areee mori maiyaa veryyy easy bhaii ab tk tu krra tha number total/2 right? are vahi to huaa 2^d/2= 2^d-1 thats itt
 now power function:
 
-learn binary exponentiation key: maths concept 
+learn binary exponentiation key: maths concept check maths concept:
+done with thiss now next ans nikl aega
+so tc: pura iterate ni krre 0(n) as worst case me sare nodes iterate krne pdree h + binary log(d-1)
+and space complexity hogi 0(v+e)
 
+class Solution {
+    long modulo=(long) 1e9+7;
+
+    public long power(long base,long exp){
+        if(exp==0) return 1;
+
+        long ans=power(base,exp/2);
+        ans=(ans*ans)%modulo;
+        if(exp%2!=0){
+            ans=(ans*base)%modulo;
+        }
+
+        return ans;
+
+    }
+
+    public int findDepth(List<List<Integer>> list, int node, int parent){
+        int max=0;
+        for(Integer a: list.get(node)){
+            if(a==parent) continue;
+            int ans=1+ findDepth(list,a,node);
+            max=Math.max(max,ans);
+        }
+        return max;
+
+    }
+
+    public int assignEdgeWeights(int[][] edges) {
+        int n=edges.length;
+        List<List<Integer>> list=new ArrayList<>();
+
+        for(int i=0;i<n+2;i++){
+            list.add(new ArrayList<>());
+        }
+
+        for(int i=0;i<edges.length;i++){
+            list.get(edges[i][0]).add(edges[i][1]);
+            list.get(edges[i][1]).add(edges[i][0]);
+        }
+
+        int maxDepth=findDepth(list,1,-1);
+
+        return (int) power(2,maxDepth-1);
+    }
+}
+
+hence this will be our final code and sortedd one
 
  */
 
