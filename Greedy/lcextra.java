@@ -695,3 +695,85 @@ bss yehi ki map ko remove krdogee tohh tmhara kaam asan hojaegaaa
 vseee toh tc: 0(n^2) aatiii butt map.remove krnee ke baad hmarii tc:0(n) hogyii kyuki every element was processed just once 
 
  */
+
+
+/* max total values of covered indices: lc 3952 contest q3
+
+bhaii hmne phle approach lgaii greedy one
+class Solution {
+    public long maxTotal(int[] nums, String s) {
+        int n=nums.length;
+        int sum=0;
+        int vis[]=new int[n];
+        if(s.charAt(0)=='1'){
+            sum+=nums[0];
+            vis[0]=1;
+        }
+
+        for(int i=1;i<n;i++){
+            if(s.charAt(i)=='1'){
+                if(vis[i-1]!=1 && nums[i-1]>nums[i]){
+                    vis[i-1]=1;
+                    sum+=nums[i-1];
+                    
+                }else{
+                    sum+=nums[i];
+                    vis[i]=1;
+                }
+
+            }
+        }
+
+        return sum;
+    }
+}
+
+this was our approach but the thing is it is failing for [11,11,14,10] output coming is 35 and it is 36 so this means greedy ni we have to go with dp
+
+now: bhaii greedy hi chl jaegaaa but next level approachhh seekhi ki aree dkhh agar sirf ek 1 ho side me 0 ho toh hum normal max lelega right?
+but if continuous 1 h means for eg 0111 to it can be 1011, 1101, 1110, orr many such means continuous ones me choti value ni lege hum kyuki koi ek value discard krni h henceee good appraoch
+
+
+so bhaii done and dustedd
+
+class Solution {
+
+    public long findMin(int nums[],int start,int end){
+        int start1=start;
+        if(start<0) start1=0;
+        int min=Integer.MAX_VALUE;
+        long sum=0;
+        for(int i=start1;i<=end;i++){
+            sum+=(long) nums[i];
+            min=Math.min(min,nums[i]);
+
+        }
+
+        return start<0? sum: sum-(long)min;
+    }
+
+    public long maxTotal(int[] nums, String s) {
+        int n=nums.length;
+        long sum=0;
+
+        int i=0;
+
+        while(i<n){
+            if(s.charAt(i)=='1'){
+                int start=i-1;
+                int end=i;
+                while(i<n && s.charAt(i)=='1'){
+                    end=i;
+                    i++;
+                }
+                sum+=findMin(nums,start,end);
+            }else{
+                i++;
+            }
+        }
+
+        return sum;
+    }
+} this is ourr approachh next level mkcc mst seekha 
+
+*/
