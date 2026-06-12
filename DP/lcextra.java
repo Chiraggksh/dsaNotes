@@ -50,3 +50,67 @@ class Solution {
     }
 }
  */
+
+/* value of nth value after k seconds lc 3179
+
+now here is this thing bhaii: phle u can use recursion
+
+class Solution {
+    public int func(int n,int k){
+        if(n==0) return 0;
+        else if(k==0) return 1;
+
+        return func(n-1,k)+func(n,k-1);
+
+    }
+    public int valueAfterKSeconds(int n, int k) {
+        return func(n,k);
+        
+    }
+} but ye exponential jaegaa hence tc: 2^(n+k) rightt
+
+so better hoga m dp use kruu
+either memoisation or iterative dp
+
+so memoisation code was this:
+class Solution {
+    int mod=(int) 1e9+7;
+    public int func(int n,int k,int dp[][]){
+        if(n==0) return 0;
+        else if(k==0) return 1;
+
+        if(dp[k][n]!=-1) return dp[k][n];
+
+        return dp[k][n]=(func(n-1,k,dp)+func(n,k-1,dp))%mod;
+
+    }
+    public int valueAfterKSeconds(int n, int k) {
+        int dp[][]=new int[k+1][n+1];
+        for(int[] row : dp){
+        Arrays.fill(row, -1);
+    }
+        return func(n,k,dp);
+        
+    }
+}
+
+now iterative is much better suited and fast it is so
+
+class Solution {
+    int mod=(int) 1e9+7;
+    public int valueAfterKSeconds(int n, int k) {
+        int dp[]=new int[n+1];
+        Arrays.fill(dp,1);
+
+        for(int i=1;i<=k;i++){
+            for(int j=1;j<n;j++){
+                dp[j]=(dp[j-1]+dp[j])%mod;
+            }
+
+        }
+        return dp[n-1];
+    }
+}
+
+here tc:0(n*k) and sc:0(n) thats ittt
+ */
