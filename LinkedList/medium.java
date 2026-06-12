@@ -1049,7 +1049,7 @@ class SortList {
 
 /* starting point of loop
 bhaii simple si baat h jse usme naive solution tha vse hi ismee hashing concept se automatically starting node milega terkoo if set.contains(temp) then seedha return temp thats it
-isse tc: 0(n) and sc:0(1) 
+isse tc: 0(n) and sc:0(n) 
 public static ListNode detectCycleStart(ListNode head) {
         HashSet<ListNode> set = new HashSet<>();
 
@@ -1109,12 +1109,12 @@ now, proof ki baat krlein? ki how u can be so sure ki aisa krkee tera meet bhi h
 so lets startt
 
 
-dekh bhaii we start from head to starting pt : hum ye kehte h ki agar slow ne itna distance cover kia h which is l1 toh fast ne distance kitna kia hga? l2 okayy donee
-means dist be slow and fast at the moment of slow reaching starting node is of l okayyy sorted
+dekh bhaii we start from head to starting pt : hum ye kehte h ki agar slow ne itna distance cover kia h which is l1 toh fast ne distance kitna kia hga? 2*l1 okayy donee
+means dist be slow and fast at the moment of slow reaching starting node is of l1 okayyy sorted
 now think ki jb hm uska proof krre the we assumed the distance between fast and slow to be d? right so kya hum kehskte h ki bhaiii whole length of our loop now is l1+ d
 abb jsee hi hum apne collision pointt prr aae h means slow collision point prr aane ke lie after this moment or even from starting +1 distance se chlra h
 
-so we can say to reach together slow covers d step and fast covers 2d step where they meet which is collision point noww
+so we can say to reach together slow covers d step and fast covers 2d step where they meet which is collision point noww (net distance covered is d)
 we knww ki abb distance bcha h to reach starting point from this is l1 right? and l1 toh distance bw head and starting bhi h
 so hum dono ptr chlate h and jse hi vo milege vahi hmara starting point hogaa simplee donee and dusted huihuihui
 
