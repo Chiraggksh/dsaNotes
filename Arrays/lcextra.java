@@ -1023,3 +1023,16 @@ demn good appraoch
 
 now what if we wanted to use  tabulation so next 
  */
+
+/* partition array acc to given pivot: lc 2161:
+
+normal beginner friendly brute kya rhegi teen vector bnao less than , equal, greater than dalte jao and then iteratively u can make another next loop andd usse apna work simplee 
+tc: 0(2n) and sc:0(n)
+
+interviewer: can we avoid taking 3 vectors?
+hann simple si baat h jo hum sochrhe thee ki count lelo less, greater and equal and index maintain krlowww i,j,k-> i=0 j=countless and k hoga teraa countless+counteql
+and bss again iterate kroww and dalte jao but isme bhi same tc and sc lgegiii
+
+but not best but other way of solving?
+i=0 se krow and j end se and ek ek krke new result me dalte jaoo then jb tk j!=i pivot dalte jaooo 
+ */
