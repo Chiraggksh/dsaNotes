@@ -1035,4 +1035,35 @@ and bss again iterate kroww and dalte jao but isme bhi same tc and sc lgegiii
 
 but not best but other way of solving?
 i=0 se krow and j end se and ek ek krke new result me dalte jaoo then jb tk j!=i pivot dalte jaooo 
+
+class Solution {
+    public int[] pivotArray(int[] nums, int pivot) {
+        int n=nums.length;
+        int res[]=new int[n];
+
+        int i=0;
+        int j=n-1;
+        int k=0;
+        int l=n-1;
+
+        while(i<n && j>=0){
+            if(nums[i]<pivot){
+                res[k]=nums[i];
+                k++;
+            }
+            if(nums[j]>pivot){
+                res[l]=nums[j];
+                l--;
+            }
+            i++;
+            j--;
+
+        }
+
+        for(int m=k;m<=l;m++){
+            res[m]=pivot;
+        }
+        return res;
+    }
+}
  */
