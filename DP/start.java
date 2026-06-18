@@ -80,7 +80,7 @@ class Solution {
 }
 approach: okayyy m jo sochrah thaa iss upr vale me its still greedy hi main eg: zruri ni ki bdi value ko ignore hi krdoge its just jo mathematical approach tu sochrha h it doesnot suits well here kyuki bhaii seedhi btt for eg 25/3 zruri ni terko 8 hi count chahiee ho aisa bhi hoskta h tjhee 2-3 chahiee ho and rest answer kisi orr jagah se heinaa
 so this is a pattern of infinite supplies orr dhyaan rkhioo bhaiii ki tu idx-1 ni jaegaa u will be there at that particular idx onlyy and keep on checkingg
-so there might be 2 options: particular idx check krna h yaa ni if ni toh f(idx-1.amount) hojaegaa ki piche check krloww else yaa fir sameee idx p hoke if amount<=coins[i] to f(idx,t-coins[i]) thats itt
+so there might be 2 options: particular idx check krna h yaa ni if ni toh not take= f(idx-1.amount) hojaegaa ki piche check krloww else yaa fir sameee idx p hoke if amount<=coins[i] to take= f(idx,t-coins[i]) thats itt
 so isse to infiite loop ajaegii? well actually no bhaiii teraa kaam ajaegaa and all problems hojaegii and then u take min of take and not take 
 
 what will be its base case now:
@@ -92,5 +92,155 @@ iski tc >>0(2^n) kyuki yahaa tu ye ni h ki same idx p jaara h yaa ni jara no iss
 and sc: 0(n)? no bhaii isse b zyada hoskta h recursion stack space coz u are at same idx 
 
 so noww dp approach 
+memoisation me we see which parameters are changing here idx, and amount right? to dp array lele dp[idx][target+1] and then vahi same return me add and if value h to check krloww
+so time complexity?: o(n*t) and sc: 0(n*t) and 0(t) auxi stack space
+
+so to reduce more space complexity tabulation is the other way: so we do 
+memoisation to tabulation kaa way yee h: write base case, which parameters are changing , copy the elements
+
+toh jo tu tabulation approach lgaegaa vo partially accepted hogii so u need to do it more space optimisedd how will you....
+tabulation mee 2 state array lgaa skta h so noww all codes here in thisss:
+
+
+//main recursion codeeee with tc: 0(2^n) and sc:0(2^n)
+class Solution {
+
+    public int helper(int idx, int amount, int coins[]){
+        if(idx==0){
+            if(amount%coins[idx]==0) {return amount/coins[0];}
+            else {return (int)1e9;}
+        }
+        int notTake=0+helper(idx-1,amount,coins);
+        int take=Integer.MAX_VALUE;
+        if(coins[idx]<=amount){
+            take=1+helper(idx,amount-coins[idx],coins);
+        }
+        return Math.min(take,notTake);
+
+    }
+    public int coinChange(int[] coins, int amount) {
+        int n=coins.length;
+        int ans=helper(n-1,amount,coins);
+
+        if(ans>=1e9){
+            ans=-1;
+        }
+        return ans;
+        
+    }
+}
+
+//memoisation approach with tc:0(n*m) and sc:0(n*m) with recursion stack space and tc not necessarily n*m tuu hrr points p jake ni dkhraa bhaii
+tuuu apnaa sirf jaha jaha zrurt h compute krnee ki vahaa dkhrha h thats itt 
+
+class Solution {
+
+    public int helper(int idx, int amount, int coins[], int dp[][]){
+        if(idx==0){
+            if(amount%coins[idx]==0) {return dp[0][amount]=amount/coins[0];}
+            else {return dp[0][amount]=(int)1e9;}
+        }
+
+        if(dp[idx][amount]!=-1) return dp[idx][amount];
+        int notTake=0+helper(idx-1,amount,coins,dp);
+        int take=Integer.MAX_VALUE;
+        if(coins[idx]<=amount){
+            take=1+helper(idx,amount-coins[idx],coins,dp);
+        }
+        return dp[idx][amount]=Math.min(take,notTake);
+
+    }
+    public int coinChange(int[] coins, int amount) {
+        int n=coins.length;
+        int dp[][]=new int[n][amount+1];
+        for(int[] row : dp){
+            Arrays.fill(row, -1);
+        }
+        int ans=helper(n-1,amount,coins,dp);
+
+        if(ans>=1e9){
+            ans=-1;
+        }
+        return ans;
+        
+    }
+}
+
+//tabulation optimised approach with tc: 0(n*amount) and sc:0(n*amount) no recursion stack space
+
+class Solution {
+    public int coinChange(int[] coins, int amount) {
+        int n=coins.length;
+        int dp[][]=new int[n][amount+1];
+
+        for(int i=0;i<=amount;i++){
+            if(i%coins[0]==0) {dp[0][i]=i/coins[0];}
+            else {dp[0][i]=(int)1e9;}
+
+        }
+
+        for(int idx=1;idx<n;idx++){
+            for(int target=0;target<=amount;target++){
+                int notTake=0+dp[idx-1][target];
+                int take=Integer.MAX_VALUE;
+                if(coins[idx]<=target){
+                    take=1+dp[idx][target-coins[idx]];
+                }
+                dp[idx][target]=Math.min(take,notTake);
+
+            }
+        }
+
+        int ans=dp[n-1][amount];
+
+        if(ans>=1e9){
+            ans=-1;
+        }
+        return ans;
+        
+    }
+}
+
+//now more space optimised thing: bhaii iskaa logic yee h ki jb hum tabulation see bnaree h table to hmee ek too idx-1 ki zrurt h and same array ki zrurt h heina? then why are we using whole array and not just 2 arrays jo ki current and prev kaa dhyaan rkhegaa
+can we? lets tryyy
+
+class Solution {
+    public int coinChange(int[] coins, int amount) {
+        int n=coins.length;
+        int prev[]=new int[amount+1];
+        int curr[]=new int[amount+1];
+
+        for(int i=0;i<=amount;i++){
+            if(i%coins[0]==0) {prev[i]=i/coins[0];}
+            else {prev[i]=(int)1e9;}
+
+        }
+
+        for(int idx=1;idx<n;idx++){
+            for(int target=0;target<=amount;target++){
+                int notTake=0+prev[target];
+                int take=Integer.MAX_VALUE;
+                if(coins[idx]<=target){
+                    take=1+curr[target-coins[idx]];
+                }
+                curr[target]=Math.min(take,notTake);
+
+            }
+            prev=curr;
+        }
+
+        int ans=prev[amount];
+
+        if(ans>=1e9){
+            ans=-1;
+        }
+        return ans;
+        
+    }
+}
+and this worked huihuihui good approach bhaii good goingg mza agyaaa 
+
+
+
 
  */
