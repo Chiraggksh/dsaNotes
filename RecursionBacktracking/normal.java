@@ -173,6 +173,41 @@ class Solution {
 
  */
 
+// all concepts related to combination
+/*
+
+combination 1 lc 39 : bhai simple si baat h terko array di hui h ur work is to find those subsets or those elements jisse target bnjae 
+agarrr m sirf ek brr lee skta element to brr brr aage jaata but heree u can take any time jitna chahtee hoii.....toh usi idx p rhega in take just sum change hojaegaaa
+
+recursive method approach : tc: 2^k*k (*k kyukii isme same idx p jaraa hu ds me store bhi horii h)
+sc: depnds on no of combination k*x  
+
+class Solution {
+
+    public void helper(List<List<Integer>> ans, List<Integer> curr, int candidates[],int sum, int idx){
+        if(idx==candidates.length){
+            if(sum==0) ans.add(new ArrayList<>(curr));
+            return;
+        }
+        helper(ans,curr,candidates,sum,idx+1);
+        if(candidates[idx]<=sum){
+            curr.add(candidates[idx]);
+            helper(ans,curr,candidates,sum-candidates[idx],idx);
+            curr.remove(curr.size()-1);
+        }
+    }
+    public List<List<Integer>> combinationSum(int[] candidates, int target) {
+        List<List<Integer>> ans=new ArrayList<>();
+        List<Integer> curr=new ArrayList<>();
+
+        helper(ans,curr,candidates,target,0);
+        return ans;
+    }
+}
+
+this is the code
+
+ */
 
 //All concepts related to permutation: 
 
