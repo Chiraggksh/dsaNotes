@@ -39,6 +39,140 @@ class Complexity {
     }
 }
 
+//all concepts related to subsets (subset 1 and subset 2)
+
+/* subset 1 bolta h ki array die honge find sum of all subsets in ascending order lets tryy 
+
+
+finding subsets of array and listing all:
+leetcode 78: 
+
+ye toh tha mera previous code:
+class Solution {
+
+    public static void func(List<Integer>curr,int nums[],List<List<Integer>> result, int i){
+            if(i==nums.length){
+                result.add(new ArrayList<>(curr));
+                return;
+            }
+            func(curr,nums,result,i+1);
+            curr.add(nums[i]);
+            func(curr,nums,result,i+1);
+            curr.remove(curr.size()-1);
+            }
+
+
+  
+    public List<List<Integer>> subsets(int[] nums) {
+        List<List<Integer>> result=new ArrayList<>();
+        List<Integer> curr=new ArrayList<>();
+        func(curr,nums,result,0);
+        return result;
+        
+    }
+}
+
+
+array di hui h mjheee uske subsets ka sum nikaalkee detaa h to iski tc dkhege abhi but yee to pkka h sc 0(n) ni hogii it would be around 2^n
+ekk brute tarikaa hota h power set kaa jisme meri tc:0(2^n*n) means extra space orr add up horaa h sooo our main work iss ki extra space naa hoeee
+hence we useee recursion....
+
+recursion approach:
+class Solution {
+    // Helper function to recursively find subset sums
+    public void findSums(int index, int currentSum, int[] arr, List<Integer> sums) {
+        if (index == arr.length) {
+            sums.add(currentSum);
+            return;
+        }
+
+        // Include current element
+        findSums(index + 1, currentSum + arr[index], arr, sums);
+
+        // Exclude current element
+        findSums(index + 1, currentSum, arr, sums);
+    }
+
+    public List<Integer> subsetSums(int[] arr) {
+        List<Integer> sums = new ArrayList<>();
+        findSums(0, 0, arr, sums);
+        Collections.sort(sums);
+        return sums;
+    }
+}
+
+isme dp lgg to skta h but koi fydaa ni hogaa bhaiii as same kbhi hoga hi ni 
+
+SUBSET 2: nums array di hui h but usme duplicate elements h our work iss ki duplicate subsets naa aee so how can we lets see
+
+pick and non pick 2^n subsets and set me daldooo but isme tc orr jaegii 2^mlog2^m extraa heinaa
+so how can we optimise it?
+
+phle set vala tarikaaa
+class Solution {
+    // Recursive helper to find all subsets
+    public void findSubsets(int ind, int[] nums, List<Integer> ds, Set<List<Integer>> result) {
+        // Base case: if all elements are considered, add the subset to the result set
+        if (ind == nums.length) {
+            result.add(new ArrayList<>(ds));
+            return;
+        }
+
+        // Choice 1: Include the current element
+        ds.add(nums[ind]);
+        findSubsets(ind + 1, nums, ds, result);
+        // Backtrack by removing the element to explore the other path
+        ds.remove(ds.size() - 1);
+
+        // Choice 2: Do not include the current element
+        findSubsets(ind + 1, nums, ds, result);
+    }
+
+    // Main function to get all unique subsets
+    public List<List<Integer>> subsetsWithDup(int[] nums) {
+        Set<List<Integer>> result = new HashSet<>();
+        // Sort the array to handle duplicates consistently
+        Arrays.sort(nums);
+        findSubsets(0, nums, new ArrayList<>(), result);
+        
+        // Convert the set to a list for the final output
+        return new ArrayList<>(result);
+    }
+}
+
+iski tc: n^2 * 2^n kyuki recursive calls ke sath sathh set me b dalree h
+
+now optimal way: bhaii simplee si btt h apni array lee jse 1,2,2,2,3,3 toh jb recursive call chlegii to check ki 1 size ki list bnara hu to 1 hgya h? ni hua to krow call else no....2 ek brr call hgyi to brr brr krne ki zrurt ni h
+ek hi brr chlega hencee kch aisa way sochnaa h
+ek size ki list bnaree h to 1,2,3 and then 1,2 to 1,2 dusra koi ni leeskte hum so every level will make sure 0,1,2,size elements bnree h butt isme bhi not duplicate
+like for eg: 1,2,2,2,3,3 aisa hoga to phlee first element p jaegaa and iske sare subsets generate krega bhaii 1..1,2..1,2,3.. and over kyuki ye duplicates element p continue krra h simple andd 
+tc: worst case ki sare subsets bnjaegeee so 0(2^n) and sorting +nlogn
+
+so we can say in other terms this is other way of finding subsets than take and non take method one
+class Solution {
+
+    public void helper(List<List<Integer>> ans, List<Integer> curr, int idx, int nums[]){
+        ans.add(new ArrayList<>(curr));
+        for(int i=idx;i<nums.length;i++){
+            if(i!=idx && nums[i]==nums[i-1]) continue;
+            curr.add(nums[i]);
+            helper(ans,curr,i+1,nums);
+            curr.remove(curr.size()-1);
+        }
+
+    }
+
+    public List<List<Integer>> subsetsWithDup(int[] nums) {
+        Arrays.sort(nums);
+        List<List<Integer>> ans=new ArrayList<>();
+        List<Integer> curr=new ArrayList<>();
+        helper(ans,curr,0,nums);
+        return ans;
+    }
+}
+
+ */
+
 
 //All concepts related to permutation: 
 
@@ -129,31 +263,5 @@ class Permutations2 {
     }
 }
 
-/* finding subsets of array and listing all:
-leetcode 78: 
-
-ye toh tha mera previous code:
-class Solution {
-
-    public static void func(List<Integer>curr,int nums[],List<List<Integer>> result, int i){
-            if(i==nums.length){
-                result.add(new ArrayList<>(curr));
-                return;
-            }
-            func(curr,nums,result,i+1);
-            curr.add(nums[i]);
-            func(curr,nums,result,i+1);
-            curr.remove(curr.size()-1);
-            }
-
-
-  
-    public List<List<Integer>> subsets(int[] nums) {
-        List<List<Integer>> result=new ArrayList<>();
-        List<Integer> curr=new ArrayList<>();
-        func(curr,nums,result,0);
-        return result;
-        
-    }
-}
+/* 
  */
