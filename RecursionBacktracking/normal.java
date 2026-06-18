@@ -331,5 +331,58 @@ class Permutations2 {
     }
 }
 
-/* 
+/* palindrome partitioning lc 131
+
+string di hui h return all possible palindromes jo vo bnaaskta h partition krnaa h bhaiii ki sare palindorm hoe
+eg deta hu jse string hoe aabb --> to anss honge 
+a,a,b,b
+aa,b,b
+a,a,bb
+aa,bb 
+these will be valid 
+toh agar hum approach dkhein to yahi h first element k bdd partition ya aage elements if and only if they are palindrome tbhi and then we can call for function againn
+kch aisaa sochnaa h 
+
+so bss bhaii i can use substring concept and can check if vo substring palindrome bnri h tbhi separation hoga vrna ni
+
+this will be recursion
+class Solution {
+
+    public boolean isPalindrome(String s, int start, int end){
+        while(start<=end){
+            if(s.charAt(start)!=s.charAt(end)) return false;
+            start++;
+            end--;
+        }
+        return true;
+
+    }
+
+    public void helper(List<List<String>> ans, List<String> curr, String s, int idx){
+        if(idx==s.length()){
+            ans.add(new ArrayList<>(curr));
+            return;
+        }
+        for(int i=idx;i<s.length();i++){
+            if(isPalindrome(s,idx,i)){
+                curr.add(s.substring(idx,i+1));
+                helper(ans,curr,s,i+1);
+                curr.remove(curr.size()-1);
+
+            }
+        }
+    }
+    public List<List<String>> partition(String s) {
+        List<List<String>> ans=new ArrayList<>();
+        List<String> curr=new ArrayList<>();
+        helper(ans,curr,s,0);
+        return ans;
+        
+    }
+}
+
+i could have used dp here (dp on strings) but lets keep it for recursion as of noww and it worked well ;)
+tc around: 0(2*n) not n^n kyuki tu hrr idx p 2 choice krra h cutt krna h yaa ni krna h 
+
+
  */
