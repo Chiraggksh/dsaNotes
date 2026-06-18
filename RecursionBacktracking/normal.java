@@ -205,8 +205,41 @@ class Solution {
     }
 }
 
-this is the code
+this is the code:
+now combination2 kyaa bolrhaa h lc 40 : array di hui h and ek target dia hua h find all unique combinations in candidates and each number would be used once and main catch ki lexographical order me store hone chahiee ki 1,1,1,2,2 h and target is 4 toh just 2 1,1,2 and 2,2 anss hogaa 1,2,1 ni hoskta as vsa sorted form me h
 
+how will you?
+brute force me 2 changes: jisme same idx p jare ho uski jagah just do idx+1 and apna hashset me store kroww sort krkeee thats it
+tc: 2^n * k * log set sizee thatsss itt
+
+so modify recursion
+
+class Solution {
+
+    public void helper(List<List<Integer>> ans, List<Integer> curr, int candidates[], int target, int idx){
+        if(target==0){
+            ans.add(new ArrayList<>(curr));
+            return;
+        }
+
+        for(int i=idx;i<candidates.length;i++){
+            if(i>idx && candidates[i]==candidates[i-1]) continue;
+            if(candidates[i]>target) break;
+            curr.add(candidates[i]);
+            helper(ans,curr,candidates,target-candidates[i],i+1);
+            curr.remove(curr.size()-1);
+        }
+
+    }
+    public List<List<Integer>> combinationSum2(int[] candidates, int target) {
+        List<List<Integer>> ans=new ArrayList<>();
+        List<Integer> curr=new ArrayList<>();
+        Arrays.sort(candidates);
+        helper(ans,curr,candidates,target,0);
+        return ans;
+    }
+}
+this will be our sorted codee huihuihui thats itt same subset vala approach and we are good to go ;) tc 2^n * k and sc depends on combinations number
  */
 
 //All concepts related to permutation: 
