@@ -534,3 +534,70 @@ class Solution {
 
 iski tc: 0(9^(n^2)) hogi and sc 0(1) as same board p changes krre hum
  */
+
+/* n queens:
+
+bhaii n*n chess board h and queens is tarah se place krni h ki hrr row me ek queen, hrr col me ek and also diagonal me b ki queen 8 directions me naa kaatri ho 
+so simple apprach apni ki col 1 to n queen place krta reh and jse hi ek p queen place row+1 p jake function lga and is safe mee sari jagah check ni krni as y are building iteratively
+just check upper left and right diagonal and upper column thats itt
+
+class Solution {
+
+    public boolean isSafe(char board[][],int row, int col, int n){
+        for(int i=0;i<row;i++){
+            if(board[i][col]=='Q') return false;
+        }
+
+        int i=row-1;
+        int j=col-1;
+
+        while(i>=0 && j>=0){
+            if(board[i][j]=='Q') return false;
+            i--;
+            j--;
+        }
+
+        i=row-1;
+        j=col+1;
+        while(i>=0 && j<n){
+            if(board[i][j]=='Q') return false;
+            i--;
+            j++;
+        }
+
+        return true;
+    }
+
+    public void helper(char board[][],int row,List<List<String>> ans,int n){
+        if(row==n){
+            List<String> temp=new ArrayList<>();
+            for(int i=0;i<n;i++){
+                temp.add(new String(board[i]));
+            }
+            ans.add(temp);
+            return;
+        }
+
+        for(int col=0;col<n;col++){
+            if(isSafe(board,row,col,n)){
+                board[row][col]='Q';
+                helper(board,row+1,ans,n);
+                board[row][col]='.';
+            }
+        }
+    }
+
+    public List<List<String>> solveNQueens(int n) {
+        char board[][]=new char[n][n];
+        for(char[] row:board){
+            Arrays.fill(row,'.');
+        }
+        List<List<String>> ans=new ArrayList<>();
+        helper(board,0,ans,n);
+
+        return ans;
+    }
+}
+
+this will be our approach bhaiii
+ */
