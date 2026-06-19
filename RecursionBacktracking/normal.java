@@ -386,3 +386,98 @@ tc around: 0(2*n) not n^n kyuki tu hrr idx p 2 choice krra h cutt krna h yaa ni 
 
 
  */
+
+/* kth permutation sequence:
+
+first way kya hogaa yahi bhaiii brute force use recursion to generate all permutation sequences and then get the number
+u knw both waysss
+
+n*n! hogaa and then when u sort 
+or either i could have used next permutation concept like this :
+
+class Solution {
+
+    public void swap(int arr[], int i, int j){
+        int temp=arr[i];
+        arr[i]=arr[j];
+        arr[j]=temp;
+    }
+
+    public void reverse(int arr[],int start,int end){
+        while(start<=end){
+            swap(arr,start,end);
+            start++;
+            end--;
+        }
+
+    }
+
+    public String generatePermutation(int arr[],int k){
+        int n=arr.length;
+        for(int l=0;l<k-1;l++){
+            int i=n-1;
+            while(i>0 && arr[i]<arr[i-1]){i--;}
+            if(i==0){
+                Arrays.sort(arr);
+                continue;
+            }
+            i--;
+            int j=n-1;
+            while(j>=0 && arr[j]<arr[i]){j--;}
+            swap(arr,i,j);
+            reverse(arr,i+1,n-1);
+        }
+
+        StringBuilder sb=new StringBuilder();
+        for(Integer a:arr){
+            sb.append(a);
+        }
+        return sb.toString();
+        
+
+
+    }
+    public String getPermutation(int n, int k) {
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++){
+            arr[i]=i+1;
+        }
+        String s=generatePermutation(arr,k);
+        
+        return s;
+        
+    }
+}
+
+but optimal appraoch: isse iski tc:0(n for numbers me work)*n(for erasing) and sc:0(n)
+jo m code btaugaa
+
+
+class Solution {
+    public String getPermutation(int n, int k) {
+        List<Integer> numbers=new ArrayList<>();
+        int fact=1;
+        for(int i=1;i<n;i++){
+            fact=fact*i;
+            numbers.add(i);
+        }
+        numbers.add(n);
+        k=k-1;
+        StringBuilder sb=new StringBuilder();
+
+        while(true){
+            int needed=k/fact;
+            sb.append(numbers.get(needed));
+            numbers.remove(needed);
+            if(numbers.size()==0) break;
+            k=k%fact;
+            fact=fact/numbers.size();
+
+
+        }
+
+        return sb.toString();
+    }
+}
+
+ */
