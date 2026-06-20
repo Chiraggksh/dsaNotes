@@ -114,3 +114,72 @@ class Solution {
 
 here tc:0(n*k) and sc:0(n) thats ittt
  */
+
+/* word break lc 139 and 140
+
+class Solution {
+    HashSet<String> set=new HashSet<>();
+    int n;
+
+    public boolean helper(String s, int idx){
+        if(idx==n) return true;
+        if(set.contains(s.substring(idx,n))) return true;
+
+        for(int i=idx;i<n;i++){
+            if(set.contains(s.substring(idx,i+1)) && helper(s,i+1)) return true;
+        }
+        return false;
+    }
+
+    public boolean wordBreak(String s, List<String> wordDict) {
+        n=s.length();
+        for(String word: wordDict){
+            set.add(word);
+        }
+
+        if(helper(s,0)) return true;
+        return false;
+        
+    }
+}
+
+this is the recursion code now memoising and tabulation
+
+memoisation:
+bhaii idx p change hora h heina and my main work iss ki yee dkhu ki for eg ek call aai or usne 4 idx p check krliaa now if other call aai orr dobara 4 idx p jari h to brr br compute na krna pde
+seedha vo memoise krkek btadee ki janaaab 4 idx k bdd apko ans true milega yaa false milegaaa as overlapping problem h same string hi to h ...usi ke same index honge and ek idx k bare m pta lggya hme to easyy peasyyy 
+class Solution {
+    HashSet<String> set=new HashSet<>();
+    int n;
+    Boolean dp[];
+
+    public boolean helper(String s, int idx){
+        if(idx==n) return dp[idx]=true;
+        if(set.contains(s.substring(idx,n))) return dp[idx]=true;
+        if(dp[idx]!=null) return dp[idx];
+
+
+        for(int i=idx;i<n;i++){
+            if(set.contains(s.substring(idx,i+1)) && helper(s,i+1)) return dp[idx]=true;
+        }
+        return dp[idx]=false;
+    }
+
+    public boolean wordBreak(String s, List<String> wordDict) {
+        n=s.length();
+        for(String word: wordDict){
+            set.add(word);
+        }
+        dp=new Boolean[n+1];
+        
+
+        if(helper(s,0)) return true;
+        return false;
+        
+    }
+}
+
+bss yee chnage kia ki boolean ki jagah Boolean use kia thats itt isse null bhi dkhskta hu m and tc: ek to idx check krrskta hu m 0(n) and yee hrr call me kr rha hu so 0(n*n)
+and hrr idx ko solve krne ke lieee we needed 0(n) isiliee n*n means n^2 hgyaa yee and with this substring b lgri to overall 0(n^3)
+
+ */
