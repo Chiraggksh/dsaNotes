@@ -601,3 +601,51 @@ class Solution {
 
 this will be our approach bhaiii
  */
+
+/* m coloring problem
+
+bhaii terko graph diaa hua h and m colors you need to fill with atmost m colors bss adjacent same ni hone chahiee yee h problem
+iski tc: (n^m) as there are m options sc: 0(n) and stack space(0(n)) 
+
+
+class Solution {
+    
+    public boolean isSafe(int node, int edges[][], int i, int color[]){
+        for(int k=0;k<edges.length;k++){
+            int firstEl=edges[k][0];
+            int secondEl=edges[k][1];
+            
+            if(firstEl==node && color[secondEl]==i) return false;
+            else if(secondEl==node && color[firstEl]==i) return false;
+        }
+        
+        return true;
+    }
+    
+    public boolean helper(int node, int edges[][], int v, int m,int color[]){
+        if(node==v) return true;
+        
+        for(int i=1;i<=m;i++){
+            if(isSafe(node,edges,i,color)){
+                color[node]=i;
+                if(helper(node+1,edges,v,m,color)) return true;
+                color[node]=0;
+            }
+        }
+        
+        return false;
+    }
+    
+    boolean graphColoring(int v, int[][] edges, int m) {
+        // code here
+        int color[]=new int[v];
+        Arrays.fill(color,0);
+        
+        if(helper(0,edges,v,m,color)) return true;
+        return false;
+        
+    }
+}
+this will be the code
+
+ */
