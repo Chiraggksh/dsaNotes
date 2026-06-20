@@ -649,3 +649,60 @@ class Solution {
 this will be the code
 
  */
+
+/* rat in a mazee
+
+abe bhaii simple si btt h terkoo grid di hui h and if blocked ni h path too n-1,n-1 tk phochna h and if phoch jata h toh string me daldee thats itt....orr kchniii
+normal graphs ki trh traversal tha bhaiii
+
+class Solution {
+    
+    public boolean isSafe(int maze[][],int vis[][], int n, int row, int col){
+        return (row>=0 && row<n && col>=0 && col<n && maze[row][col]==1 && vis[row][col]==0);
+    }
+    
+    public void helper(int [][] maze, int vis[][], int n, ArrayList<String> ans, String s, int row, int col){
+        if(row==n-1 && col==n-1){
+            ans.add(s);
+            return;
+        }
+        
+        vis[row][col]=1;
+        
+        
+        if(isSafe(maze,vis,n,row+1,col)){
+            helper(maze,vis,n,ans,s+"D",row+1,col);
+        }
+        if(isSafe(maze,vis,n,row,col-1)){
+            helper(maze,vis,n,ans,s+"L",row,col-1);
+        }
+        if(isSafe(maze,vis,n,row,col+1)){
+            helper(maze,vis,n,ans,s+"R",row,col+1);
+        }
+        if(isSafe(maze,vis,n,row-1,col)){
+            helper(maze,vis,n,ans,s+"U",row-1,col);
+        }
+        
+        
+        
+        vis[row][col]=0;
+        
+    }
+    
+    
+    public ArrayList<String> ratInMaze(int[][] maze) {
+        // code here
+        int n=maze.length;
+        
+        int vis[][]=new int[n][n];
+        ArrayList<String> ans=new ArrayList<>();
+        if(maze[0][0]==0) return ans;
+        
+        helper(maze,vis,n,ans,"",0,0);
+        return ans;
+    }
+}
+
+this is the logic: rather than looping tu u,d,l,r khud lgalee kyuki strings me b changes krne h and vis ek hi brr 1 krrr thats itt
+and apna maze[0][0]==0 ho to return krde empty ye logic b add krdiooo and also lexographically me nikaalnaa h vo bhi dhyaan rkhio thats itt baaki cheeze going good acha tha question
+ */
