@@ -706,3 +706,66 @@ class Solution {
 this is the logic: rather than looping tu u,d,l,r khud lgalee kyuki strings me b changes krne h and vis ek hi brr 1 krrr thats itt
 and apna maze[0][0]==0 ho to return krde empty ye logic b add krdiooo and also lexographically me nikaalnaa h vo bhi dhyaan rkhio thats itt baaki cheeze going good acha tha question
  */
+
+/* word break lc 139 and 140
+
+okayyy bhaiii toh m socha ki iterative tarike se krtee h but the thing iss
+class Solution {
+    public boolean wordBreak(String s, List<String> wordDict) {
+        HashMap<String,Integer> map=new HashMap<>();
+        for(String word: wordDict){
+            map.put(word,-1);
+        }
+
+        StringBuilder sb=new StringBuilder();
+        for(int i=0;i<s.length();i++){
+            sb.append(s.charAt(i));
+            if(map.containsKey(sb.toString())){
+                map.put(sb.toString(),1);
+                sb.setLength(0);
+            }
+
+        }
+
+        for(String word:map.keySet()){
+            if(map.get(word)==-1) return false;
+        }
+        return true;
+    }
+}
+
+isme mjhe sirf ek brr hi todna h and usko check krna h ki vo element h bhi yaa ni
+to intuition aari h ki brute approach apni recursion se horii h thatss itt
+iski recursion ki tc : 0(2^n) kyuki hrr idx p 2 option yaa todo yaa naa todo thats itt
+
+recursion code:
+class Solution {
+    HashSet<String> set=new HashSet<>();
+    int n;
+
+    public boolean helper(String s, int idx){
+        if(idx==n) return true;
+        if(set.contains(s.substring(idx,n))) return true;
+
+        for(int i=idx;i<n;i++){
+            if(set.contains(s.substring(idx,i+1)) && helper(s,i+1)) return true;
+        }
+        return false;
+    }
+
+    public boolean wordBreak(String s, List<String> wordDict) {
+        n=s.length();
+        for(String word: wordDict){
+            set.add(word);
+        }
+
+        if(helper(s,0)) return true;
+        return false;
+        
+    }
+}
+
+now lets see memoisation and tabulation approach in dp section
+
+
+*/
