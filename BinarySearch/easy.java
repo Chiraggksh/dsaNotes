@@ -229,7 +229,46 @@ class Solution {
 
 my question iss why my previous approach wont work?: kyuki bhaii meri previous appraoch me finding the sorted half was crucial but the thing iss jse hi duplicates ajaegeee how would i know ki sorted half konsa h for eg: if mid bhi 3 h low bhi 3 and high bhi 3 h
 toh tu compare kse krega?? orr kse btaegaa ki left jaa yaa rightt jaa smjhraa?....jse btaegaa ki iss half me h tera ans yaa dusre half me h 
-hence try to trimm down....problem arr[low]=arr[mid]==arr[high]
+hence try to trimm down....problem arr[low]=arr[mid]==arr[high] it will boil donw to 0(n)
+
+but if i have to reduce tc more i can do tc0(n/2) by just one condition now this but if arr[mid]==arr[low]==arr[high] tb m left++ and right-- kruga and then continue krugaa thats itt bhaiii
+
+class Solution {
+    public boolean search(int[] nums, int target) {
+        
+        int n=nums.length;
+        int left=0;
+        int right=n-1;
+    
+
+        while(left<=right){
+            // while(left<right && nums[left]==nums[left+1]){
+            //     left++;
+            // }
+            // while(left<right && nums[right]==nums[right-1]){
+            //     right--;
+            // }
+            int mid=left+(right-left)/2;
+            if(nums[mid]==target) return true;
+            if(nums[mid]==nums[left] && nums[mid]==nums[right]){
+                left++;
+                right--;
+                continue;
+
+            }
+            if(nums[left]<=nums[mid]){
+                if(target<nums[mid] && target>=nums[left]) right=mid-1;
+                else left=mid+1;
+            }else{
+                if(target>nums[mid] && target<=nums[right]) left=mid+1;
+                else right=mid-1;
+            }
+
+        }
+
+        return false;
+    }
+}
 
 
  */
