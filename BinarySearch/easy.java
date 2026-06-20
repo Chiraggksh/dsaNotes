@@ -165,3 +165,71 @@ class Solution {
 thats ittt
 
  */
+
+/* search in rotated and sorted array 1 and 2 lc 33 and lc 81
+
+lc 33:
+class Solution {
+    public int search(int[] nums, int target) {
+        int n=nums.length;
+        int left=0;
+        int right=n-1;
+
+        while(left<=right){
+            int mid=left+(right-left)/2;
+            if(nums[mid]==target) return mid;
+            if(nums[left]<=nums[mid]){
+                if(target<nums[mid] && target>=nums[left]) right=mid-1;
+                else left=mid+1;
+            }else{
+                if(target>nums[mid] && target<=nums[right]) left=mid+1;
+                else right=right-1;
+            }
+
+        }
+
+        return -1;
+        
+    }
+}
+core logic: ek part to partition k bdd sorted hoga bss uspe binary search lgaoo bhaii thatss itt
+
+secdon part bhaii isme sb same bss duplicates agye h and not distinct nowww so we will apply same logic: if same elements h tooo shrink krtee rhoww thats it
+
+class Solution {
+    public boolean search(int[] nums, int target) {
+        
+        int n=nums.length;
+        int left=0;
+        int right=n-1;
+    
+
+        while(left<=right){
+            while(left<right && nums[left]==nums[left+1]){
+                left++;
+            }
+            while(left<right && nums[right]==nums[right-1]){
+                right--;
+            }
+            int mid=left+(right-left)/2;
+            if(nums[mid]==target) return true;
+            if(nums[left]<=nums[mid]){
+                if(target<nums[mid] && target>=nums[left]) right=mid-1;
+                else left=mid+1;
+            }else{
+                if(target>nums[mid] && target<=nums[right]) left=mid+1;
+                else right=mid-1;
+            }
+
+        }
+
+        return false;
+    }
+}
+
+my question iss why my previous approach wont work?: kyuki bhaii meri previous appraoch me finding the sorted half was crucial but the thing iss jse hi duplicates ajaegeee how would i know ki sorted half konsa h for eg: if mid bhi 3 h low bhi 3 and high bhi 3 h
+toh tu compare kse krega?? orr kse btaegaa ki left jaa yaa rightt jaa smjhraa?....jse btaegaa ki iss half me h tera ans yaa dusre half me h 
+hence try to trimm down....problem arr[low]=arr[mid]==arr[high]
+
+
+ */
