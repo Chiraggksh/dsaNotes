@@ -119,3 +119,49 @@ class Solution {
 
 good question it was taught me how to handle 0, and how to handle floor one it was lc 69
  */
+
+/* single element in sorted array 
+mtlb sorted array h mjhe vo element dkhnaa h jo sirf ek brr aegaa baaki sare duplicate h 
+
+n^2 approach and n approach hashmap vali and also xor approach with 0(1) sc se hojaegaa and also 0(n) me m neighbours ko check krta krtaa return krduu aisa bhi hoskta h separate check for first and last el and baaki ke lie aage and piche check and also if size ==1 return that element simpleee
+nowww ourr rest work: 
+
+mne binary search lgane ki sochi but problem ki bhaiii m kis basis p low and high chlauga kis basis p mid ko aage piche krugaaa....dikkt aegii hence what i did was a simple observation
+breakpoint dkhh and uske left half dkhhh uska first instance number ka is even and second is odd and on right half it is ulta....
+to m bss isko check krkee dkh skta hu breakpoint ke left side hu yaa right side and can modify my breaking logic no?
+
+but one more thing check jse hi m left and right multiple cases hote h toh try to eliminate those conditional casess usse fydaa hogaa
+henceee we wrill start with low=1 and high=n-2 and first, last and single element ki check phle hi 
+
+toh basically summarise kruu to first and last separate check and portion elimination by odd even way thats itt as simple as that bhaiii
+
+class Solution {
+    public int singleNonDuplicate(int[] nums) {
+        int n=nums.length;
+        if(n==1) return nums[0];
+        else if(nums[0]!=nums[1]) return nums[0];
+        else if(nums[n-1]!=nums[n-2]) return nums[n-1];
+
+        int low=1;
+        int high=n-2;
+
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if(nums[mid]!=nums[mid-1] && nums[mid]!=nums[mid+1]) return nums[mid];
+
+            if((mid%2==0 && nums[mid+1]==nums[mid]) || (mid%2==1 && nums[mid-1]==nums[mid])){
+                low=mid+1;
+            }else{
+                high=mid-1;
+            }
+
+        }
+
+        return -1;
+
+        
+    }
+}
+thats ittt
+
+ */
