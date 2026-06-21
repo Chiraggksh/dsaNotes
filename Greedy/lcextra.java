@@ -777,3 +777,101 @@ class Solution {
 } this is ourr approachh next level mkcc mst seekha 
 
 */
+
+
+/* max ice cream bars: lc 1833
+
+approach 1: greedy se sort and then apply logic
+
+approach 2: counting sort:
+
+
+
+appraoch 3: recursion bhi lggskta h with dp:
+class Solution {
+
+    public int helper(int count[], int coins, int idx){
+        if(idx==count.length){
+            return 0;
+        }
+        int notTake=helper(count,coins,idx+1);
+        int take=Integer.MIN_VALUE;
+
+        if(count[idx]<=coins){
+            take=1+helper(count,coins-count[idx],idx+1);
+        }
+
+        return Math.max(take,notTake);
+    }
+    public int maxIceCream(int[] costs, int coins) {
+        return helper(costs,coins,0);
+        
+    }
+}
+
+this was recursion code now memoisation code
+class Solution {
+    int dp[][];
+
+    public int helper(int count[], int coins, int idx){
+        if(idx==count.length){
+            return dp[coins][idx]=0;
+        }
+
+        if(dp[coins][idx]!=-1){
+            return dp[coins][idx];
+        }
+        int notTake=helper(count,coins,idx+1);
+        int take=Integer.MIN_VALUE;
+        if(count[idx]<=coins){
+            take=1+helper(count,coins-count[idx],idx+1);
+        }
+
+        return dp[coins][idx]=Math.max(take,notTake);
+    }
+    public int maxIceCream(int[] costs, int coins) {
+        dp=new int[coins+1][costs.length+1];
+        for(int[] row : dp){
+    Arrays.fill(row,-1);
+}
+        return helper(costs,coins,0);
+        
+    }
+}
+
+bhaii mza agya tabulation approach now:
+class Solution {
+
+    public int maxIceCream(int[] costs, int coins) {
+
+        int n = costs.length;
+
+        int[][] dp = new int[coins + 1][n + 1];
+
+        // Base Case:
+        // dp[c][n] = 0 for all c
+        for(int c = 0; c <= coins; c++) {
+            dp[c][n] = 0;
+        }
+
+        for(int c = 0; c <= coins; c++) {
+
+            for(int idx = n-1; idx>=0; idx--) {
+
+                int notTake = dp[c][idx + 1];
+
+                int take = 0;
+
+                if(costs[idx] <= c) {
+                    take = 1 + dp[c - costs[idx]][idx + 1];
+                }
+
+                dp[c][idx] = Math.max(take, notTake);
+            }
+        }
+
+        return dp[coins][0];
+    }
+}
+
+ */

@@ -1,3 +1,4 @@
+
 //SDE sheet questions challenge
 
 /* nth root of a number btana h hmee
@@ -271,4 +272,21 @@ class Solution {
 }
 
 
+ */
+
+/* median of row wise sorted array
+
+bhai simple si baat h : row sorted h terko array di hui h 2d noww u have to find median in all the elements and yes it is given that n and m would be odd so n*m would also be odd so good baat
+brute appraoch hoga: 1d me store krow and then sort and then apply binary search middle value nikaal
+n*m + n*mlog(n*m) + 
+
+orr i can do like merge function and count++ krrkee....and like thoda sa complex lgega but uss direction me b soch skte h 
+
+or rather sorted array h think in terms of binary search: so mne search space dkhaaa min to max ke beech hi hoga el heina?
+search space se midd element dkhaa and usse sare chote check krlieee and also equal to bhi kyuki kya ptaa mid ke duplicates hoo.....
+
+bhaii kch kch smjh ayaa u have n*m elements to ye to pakka h n*m/2 +1 median element hogaaa and one thing abhi dkhii ki eg total 15 elements hoe toh m unme se mid nikaaluga and here is 8 means 7 left me honge and
+7 right me honge heina?....toh m ye dkhrha hu number of el <=median would be greater than 7 heina? manta h yaa ni tohh m bsss 
+
+find the first occurence jiski <= value more than 7 hoee thats itt 
  */

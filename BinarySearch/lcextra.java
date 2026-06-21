@@ -1,4 +1,4 @@
-package dsaNotes.BinarySearch;
+
 
 /* lc: 1665 hard questions: min intial energy to finish tasks
 
