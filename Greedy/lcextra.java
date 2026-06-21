@@ -875,3 +875,49 @@ class Solution {
 }
 
  */
+
+/* count sort: lc 2037
+
+bhaiii m sochrha thaa ki hrr element dkhnaa pdegaa and then solve krna pdega but turns out ki bhaii meree recursion kyu usee krna h ....rather just sort both of them and jse hi sort krlegaa baaki cheeze sorted
+tjhee bss pss pss hi bethana h logo ko tochahee kaisa bhi ho sbse phle ko sabse phle bithadeeee
+
+sort kse kroge: nlogn lgega vse but agar numbers 1-100 diaa hua h bhaii constraints me tohh bss jse hi values ajati h simple apna values daalo andd jse hi both i and j 1 to freq ka abs nikaaldo thats itt
+isse hme nlogn me sort krne ki zrurt ni pdegi seedha 0(n) me hojaega workk
+
+isse tc:0(n+n+n) thats itt
+
+class Solution {
+    public int minMovesToSeat(int[] seats, int[] students) {
+        int n=seats.length;
+        int seatsFreq[]=new int[101];
+        int studentsFreq[]=new int[101];
+
+        for(Integer a:seats){
+            seatsFreq[a]++;
+        }
+        for(Integer a: students){
+            studentsFreq[a]++;
+        }
+
+        int i=0;
+        int j=0;
+        int minMoves=0;
+
+        while(i<101 && j<101){
+            if(seatsFreq[i]>=1 && studentsFreq[j]>=1){
+                minMoves+=Math.abs(j-i);
+                seatsFreq[i]--;
+                studentsFreq[j]--;
+            }
+
+            i=seatsFreq[i]>=1? i:i+1;
+            j=studentsFreq[j]>=1? j:j+1;
+        }
+
+        return minMoves;
+        
+    }
+}
+
+kch choti moti gltiyaa huiii jse finding absolute, i and j kaa seekha kya return krra h thats itt 
+ */
