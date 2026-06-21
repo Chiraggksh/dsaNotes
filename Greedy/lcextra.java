@@ -783,7 +783,33 @@ class Solution {
 
 approach 1: greedy se sort and then apply logic
 
-approach 2: counting sort:
+approach 2: counting sort: just work on frequency thats itt main logic yehi hota h bhaiii:
+
+class Solution {
+    public int maxIceCream(int[] costs, int coins) {
+        int max=Arrays.stream(costs).max().getAsInt();
+        int freq[]=new int[max+1];
+
+        for(Integer a: costs){
+            freq[a]++;
+        }
+        int ans=0;
+
+        for(int i=0;i<=max;i++){
+            if(freq[i]==0) continue;
+
+            if(coins<i) break;
+
+            int possibleBuys=Math.min(freq[i],coins/i);
+            ans+=possibleBuys;
+            coins-=possibleBuys*i;
+        }
+
+        return ans;
+
+        
+    }
+}
 
 
 
