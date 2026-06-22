@@ -767,5 +767,51 @@ class Solution {
 
 now lets see memoisation and tabulation approach in dp section
 
+word break 2: simple backtracking lgegiii bhaijaan 
+
+first approach jo tere mind me aai haa vahi lgegi bss problem ye thi strings ko kse store and prev me krege to uska tarika dkha and baaki sorted hi kaam tha and space kaa dkhaa ksee add krskte h thats itt bhaii
+
+class Solution {
+    HashSet<String> set;
+    int n;
+    List<String> ans;
+
+    public void helper(String s, int idx, String buildingString){
+        if(idx==n){
+            ans.add(buildingString);
+            return;
+        }
+
+        for(int i=idx;i<n;i++){
+            if(set.contains(s.substring(idx,i+1))){
+                String prevString=buildingString;
+                if(buildingString.length()!=0){
+                    buildingString+=" ";
+                }
+                buildingString+=s.substring(idx,i+1);
+                helper(s,i+1,buildingString);
+                buildingString=prevString;
+
+                
+            }
+        }
+    }
+    public List<String> wordBreak(String s, List<String> wordDict) {
+        n=s.length();
+        ans=new ArrayList<>();
+        set=new HashSet<>();
+        for(String st:wordDict){
+            set.add(st);
+        }
+
+        helper(s,0,"");
+        return ans;
+        
+    }
+}
+
+this is the codee
+
+approach 2:
 
 */
