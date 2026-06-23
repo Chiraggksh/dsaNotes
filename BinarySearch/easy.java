@@ -93,7 +93,7 @@ class Solution {
 
 tc: 0(n (multiply function) * logm*10^d --- d based on number of decimal places if .1 check krre yaa 6 decimal krre aisa kchh) hogaa and also
 
-class Solution {
+lc 69 --> class Solution {
     public int mySqrt(int x) {
 
         int low=0;
@@ -289,4 +289,67 @@ bhaii kch kch smjh ayaa u have n*m elements to ye to pakka h n*m/2 +1 median ele
 7 right me honge heina?....toh m ye dkhrha hu number of el <=median would be greater than 7 heina? manta h yaa ni tohh m bsss 
 
 find the first occurence jiski <= value more than 7 hoee thats itt 
+
+dekhh puri optimal approach terko summarise krke btaraa hu:
+mjhe pta h mere pss n*m elements h odd one....mjhe yee bhi pta h middle element inme se koi hoga to mne kyaa kiaa col[0] se to min element leliaa and col[n-1] se max element leliaa as i knoww in me se hii hogaa hmaraaa element
+firr mneee binary search lgaii and usme se middle element kaa count check krrliaa ki <= elements kitne h uskee....mjhee is count ka first occurence dkhna h kyuki median element vahi occurence hoga first jiska <= numbers ka count around n*m/2 se zyadaa hi hogaa heinaa....
+
+
+so code ki tc: 0(log(n*m)*0(n*logm))
+
+class Solution {
+    
+    public int boundedBinarySearch(int arr[],int target){
+        int low=0;
+        int high=arr.length-1;
+        
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if(arr[mid]<=target){
+                low=mid+1;
+            }else{
+                high=mid-1;
+            }
+        }
+        
+        return low;
+        
+    }
+    
+    public int countLessEqual(int mat[][],int mid,int n){
+        int count=0;
+        for(int i=0;i<n;i++){
+            count+=boundedBinarySearch(mat[i],mid);
+        }
+        return count;
+    }
+    
+    
+    public int median(int[][] mat) {
+        // code here
+        int m=mat[0].length;
+        int n=mat.length;
+        
+        int low=mat[0][0];
+        int high=mat[0][m-1];
+        
+        for(int i=0;i<n;i++){
+            low=Math.min(low,mat[i][0]);
+            high=Math.max(high,mat[i][m-1]);
+        }
+        
+        int req=(n*m/2)+1;
+        
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if(countLessEqual(mat,mid,n)<req){
+                low=mid+1;
+            }else{
+                high=mid-1;
+            }
+        }
+        
+        return low;
+    }
+}
  */
