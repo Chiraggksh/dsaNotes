@@ -458,3 +458,81 @@ public int kthElement(int[] a, int[] b, int k) {
 
 this will be code 
  */
+
+/* aggressive cows problem
+new pattern where it is asked min(max) or max(min) till now we did normal 1d bs or bs on answers 
+bhaii question yee h terko number of cows di hui h and for every to settle u are given 1d array jisme tjhe esee place krnaa h such that min distance bw any 2 cows is always maxx
+ek aisi position dhundniii h 
+
+so how can we?
+we will just need consequtive as min chahiee hme....so phlee sort krdoww
+tohhh mnee kya kiaa mne dkhaa ki bhaii min distance 1,2,3,4,5 ese iteratively chcek krta rhugaa ki if i maintain this much minimum distance to kya possible h yaa ni
+and same jaha tk possible hora vaha tk kroww and fir sort hojaegaa
+
+agar linear search se dkhega to for i=1 to max-min ....if(canbePlaced) to continue else return i-1;
+iski tc: range*0(n) and sc:0(1)
+
+now we will move to binary search solution:
+vahi bhaii jo tu range vala check krra h kyu na simple usi me binary searach lgadee and can be placed ka function algg h hii....
+isse tc: log(range)*0(n)
+
+one polarity method: low is good pt, high is not suitable pt so high comes to good pt viable one and low goes to impossible point hence return high
+
+so code:
+
+class Solution {
+    // Function to check if cows can be placed with distance d
+    public boolean canPlace(int[] stalls, int cows, int d) {
+        // Place first cow at first stall
+        int count = 1;
+        int lastPos = stalls[0];
+
+        // Loop through stalls
+        for (int i = 1; i < stalls.length; i++) {
+            // If stall is at least d away from last placed cow
+            if (stalls[i] - lastPos >= d) {
+                // Place cow here
+                count++;
+                // Update last position
+                lastPos = stalls[i];
+            }
+            // If all cows are placed successfully
+            if (count >= cows) return true;
+        }
+        // Could not place all cows
+        return false;
+    }
+
+    // Function to maximize minimum distance
+    public int aggressiveCows(int[] stalls, int cows) {
+        // Sort stalls
+        Arrays.sort(stalls);
+
+        // Define search space
+        int low = 1;
+        int high = stalls[stalls.length - 1] - stalls[0];
+        int ans = 0;
+
+        // Binary search
+        while (low <= high) {
+            // Find mid distance
+            int mid = low + (high - low) / 2;
+
+            // If placement possible
+            if (canPlace(stalls, cows, mid)) {
+                // Store answer
+                ans = mid;
+                // Try bigger distance
+                low = mid + 1;
+            }
+            else {
+                // Try smaller distance
+                high = mid - 1;
+            }
+        }
+        // Return result
+        return ans; // or can return high by polarity method as well
+    }
+}
+
+ */
