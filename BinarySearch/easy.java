@@ -353,3 +353,68 @@ class Solution {
     }
 }
  */
+
+/* median of 2 sorted array:
+
+purana matrix vala fails bcz of: even indices and violates 0(log(m+n)) tc 
+
+dekhh brute approaches will take 0(n1+n2) but usme b tle aara tha and likee hme means log ya sqrt appraoch dkhni h heinaaa
+soo....sorted h to logg krkee dkhowww....
+
+phle even ka case seekhte h : bhaiii soch there are 10 elements to obv 5 left me honge and 5 right me and then we will find median heina....so mneee main work yehi krna h i have to formulate the left half
+orr vo kseee ki arr1 and arr2 me dkhoww kon konse elements left me aege and kon kon se right mee orrr uk what sirf ek hi valid option hogaaa jisme x number of arr 1 aege and y number of arr 2 aegee orr koi ni hoskta, hme bss yahi dkhna h ki n/2 elements kon konse
+aaskte h so that there is left half created
+
+now how will i check? simple bhaiii arr i tk lekrr gyaa to arr2 i+1 element must be smaller than that and same arr 2 and arr 1 me comparison krogee to get the element
+orr apnaaa hoga median max(l1,l2) and min(r1,r2) thatss itt
+
+soo bss arr 1 kaa dkhloww arr 2 ka to minus krke hojaegaaa agar linear kia to linear complexity hojaegii hence isme binary search lgegaa but elimination logic kse lgauga?
+bhaii good logic building hojaegii simplee vahi cross check if l1>r2 tooo high=mid-1 and if l2>r1 low=mid+1 yee aisa logic rkhna h
+
+apply bs onn mini size array taki more less tc....
+and what iff odd hota to? to bss symmetric max in left half and then apnaa max(l1,l2) krlowww
+
+code for thsi:
+
+
+class Solution {
+    public double findMedianSortedArrays(int[] nums1, int[] nums2) {
+        int n1=nums1.length;
+        int n2=nums2.length;
+        int n=n1+n2;
+
+        if(n1>n2) return findMedianSortedArrays(nums2,nums1);
+        int half=(n1+n2+1)/2;
+
+        int low=0;
+        int high=Math.min(half,n1);
+
+        while(low<=high){
+            int mid1=low+(high-low)/2;
+            int mid2=half-mid1;
+
+            int l1=Integer.MIN_VALUE;
+            int l2=Integer.MIN_VALUE;
+            int r1=Integer.MAX_VALUE;
+            int r2=Integer.MAX_VALUE;
+
+            if(mid1<n1) r1=nums1[mid1];
+            if(mid2<n2) r2=nums2[mid2];
+            if(mid1>0) l1=nums1[mid1-1];
+            if(mid2>0) l2=nums2[mid2-1];
+
+            if(l1<=r2 && l2<=r1){
+                if(n%2==1){
+                    return (double) Math.max(l1,l2);
+                }else{
+                    return (double) (Math.max(l1,l2)+Math.min(r1,r2))/2.0;
+                }
+            }
+            if(l1>r2) high=mid1-1;
+            else low=mid1+1;
+        }
+
+        return 0.0;
+    }
+}
+ */
