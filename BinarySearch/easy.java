@@ -509,7 +509,7 @@ class Solution {
         Arrays.sort(stalls);
 
         // Define search space
-        int low = 1;
+        int low = 1; //or can also min(all diff array me check krkee)
         int high = stalls[stalls.length - 1] - stalls[0];
         int ans = 0;
 
@@ -534,5 +534,58 @@ class Solution {
         return ans; // or can return high by polarity method as well
     }
 }
+
+ */
+
+/* allocate min number of pages: one of the hard questionss
+
+bhaii terko pages ki array di hui h ki uss book me itne pages h, ye sare ki sare m students me deni h st every student has atleast 1, sbko baantni h ek book to each and in contiguous manner
+find min of maxi pages a student can get
+
+edge case if size<m to -1 return...ab hm agar normal linear way me soche ki ans 1 se lekee aage tk jara h tu yee bta do u need 1?
+yaa fir shdn't we start from min in all the arrays kyuki sbko milegi to hmara ans vaha se shuru hoga but waitt bhaii u are wrong tera actual anss h max dhundnaa and alr bht sare max honge hi so your ans shd start from max of all array taki ye rheeee ki ye possible solution hoskta h
+and max? --> bhaii jo tu sliding wali approach sochra h usme time jaega why not just take summation of the whole array?
+
+so linear search low to high and then apna count students and if count==n hgya to we can say return pages and func jo studnets count kregaaa
+so bhaii meree ye to normal binary search se bhi hojaegaaa no?
+
+public class Solution {
+    public static int countStudents(ArrayList<Integer> arr, int pages) {
+        int n = arr.size(); // size of array
+        int students = 1; //Students are initially 1
+        long pagesStudent = 0;
+        for (int i = 0; i < n; i++) {
+            if (pagesStudent + arr.get(i) <= pages) {
+                // add pages to current student
+                pagesStudent += arr.get(i);
+            } else {
+                // add pages to next student
+                students++;
+                pagesStudent = arr.get(i);
+            }
+        }
+        return students;
+    }
+
+    public static int findPages(ArrayList<Integer> arr, int n, int m) {
+        // book allocation impossible
+        if (m > n)
+            return -1;
+
+        int low = Collections.max(arr);
+        int high = arr.stream().mapToInt(Integer::intValue).sum();
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            int students = countStudents(arr, mid);
+            if (students > m) {
+                low = mid + 1;  //Trim down the left part of the arry
+            } else {
+                high = mid - 1; //Trim down the right part of the array
+            }
+        }
+        return low;
+    }
+
+    hmne equal islie ni kia kyuki bhai its possible left array me min pagee orr arraa hooo heinaa hosktaa h so sorted yee b
 
  */
