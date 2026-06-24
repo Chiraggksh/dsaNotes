@@ -1,3 +1,123 @@
+
+/* implement stack and queues using arrays:
+
+very easy btt isme mjheee sb edge cases b dkhne pdege ki kitne elements leskta hu and kitne nii
+
+class myStack {
+    int arr[];
+    int k;
+    int size;
+
+    public myStack(int n) {
+        // Define Data Structures
+        size=n;
+        arr=new int[n];
+        k=-1;
+    }
+
+    public boolean isEmpty() {
+        // check if the stack is empty
+        if(k==-1) return true;
+        return false;
+    }
+
+    public boolean isFull() {
+        // check if the stack is full
+        if(k+1==size) return true;
+        return false;
+    }
+
+    public void push(int x) {
+        // Inserts x at the top of the stack
+        if(isFull()) return;
+        arr[++k]=x;
+    }
+
+    public void pop() {
+        // Removes an element from the top of the stack
+        if(isEmpty()) return;
+        k--;
+    }
+
+    public int peek() {
+        // Returns the top element of the stack
+        if(k==-1) return -1;
+        return arr[k];
+    }
+}
+    
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//QUEUE:
+array me add same, just top and rear
+
+class myQueue {
+    int arr[];
+    int capacity;
+    int start;
+    int end;
+
+    // Constructor
+    public myQueue(int n) {
+        // Define Data Structures
+        arr=new int[n];
+        capacity=n;
+        start=-1;
+        end=-1;
+    }
+
+    public boolean isEmpty() {
+        // Check if queue is empty
+        if(start==-1 && end==-1 ) return true;
+        return false;
+    }
+
+    public boolean isFull() {
+        // Check if queue is full
+        if(((end+1)%capacity)==start) return true;
+        return false;
+    }
+
+    public void enqueue(int x) {
+        // Enqueue
+        if(isFull()) return;
+        end=(end+1)%capacity;
+        arr[end]=x;
+        if(start==-1){
+            start=0;
+        }
+    }
+
+    public void dequeue() {
+        // Dequeue
+        if(isEmpty()) return;
+        
+        if(start==end){
+            start=-1;
+            end=-1;
+            return;
+        }
+       
+        start=(start+1)%capacity;
+    }
+
+    public int getFront() {
+        // Get front element
+        if(start==-1) return -1;
+        return arr[start];
+    }
+
+    public int getRear() {
+        // Get last element
+        if(end==-1) return -1;
+        return arr[end];
+    }
+}
+
+ab basic glti meri ye thi: remove vali functionality ni aari thi smjh but then approach ai ki bhaii jse hi start==end h means ek hi element bcha and if pop ara h to dono ko -1 set krdoo...isse simple hojaegaa isEmpty function b 
+ */
+
+
 /* Implement stack using queues:
 
 i was thinking reverse logic lgaauu but vmro u only need to do by queues onlyy nothing else: 
