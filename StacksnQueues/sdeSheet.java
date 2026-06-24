@@ -123,3 +123,69 @@ class MyStack {
 
 more simpler appraoch vaii
  */
+
+/* QUEUE using Stack
+
+simple same hi approach bhaii ab m 1 stack se to krr hi skta bcz stack khudme add ni krrskta rear me and fyda ni hence 2 stack lgege
+
+class MyQueue {
+    Stack<Integer> s1;
+    Stack<Integer> s2;
+
+    public MyQueue() {
+        s1=new Stack<>();
+        s2=new Stack<>();
+        
+    }
+
+    public void reverse(Stack<Integer> s1, Stack<Integer>s2){
+        if(!s1.isEmpty()){
+            while(!s1.isEmpty()){
+                s2.push(s1.pop());
+            }
+        }else{
+            while(!s2.isEmpty()){
+                s1.push(s2.pop());
+            }
+        }
+    }
+    
+    public void push(int x) {
+        reverse(s1,s2);
+        if(!s1.isEmpty()){
+            s1.push(x);
+            while(!s1.isEmpty()){
+                s2.push(s1.pop());
+            }
+        }else{
+            s2.push(x);
+            while(!s2.isEmpty()){
+                s1.push(s2.pop());
+            }
+        }
+
+    }
+    
+    public int pop() {
+        if(!s1.isEmpty()) return s1.pop();
+        else if(!s2.isEmpty()) return s2.pop();
+        return -1;
+        
+    }
+    
+    public int peek() {
+        if(!s1.isEmpty()) return s1.peek();
+        else if(!s2.isEmpty()) return s2.peek();
+        return -1;
+
+        
+    }
+    
+    public boolean empty() {
+        return s1.size()==0 && s2.size()==0;
+        
+    }
+}
+this was my approach
+m dusri appraoch b use krskta tha where push me 0(1) and baaki 0(n) tc lera hoo aisa kchh
+ */
