@@ -1099,3 +1099,26 @@ class Solution {
 
 dekh yee to optimal h with tc: 0(3n) and sc:0(2n)
  */
+
+/* number of zig zag arrays: lc 3699
+
+bhaii sirf count se farqq h hmee heina....and bss range dkhni h l to r ke beech me array honi chahiee so rather l and r ko 1 to n bnado (n=l-r+1) tjhe to bss count chahiee heinaa
+bss aisa pattern bnana h <><><><><><> aisaa kchhh--> xig zag jb b aae pattern dhyaan rkhnaa: increasing then decreasing ...increasing then decreasing ese toggle krke krkek
+
+overall means 10,15 l r ho to 1,2,3,4,5,6 bnaa skta hu same hi cheezz as i dont want array phle main func me arr[0] me sari values ja skti h from l to r and usme dono cases increasing+decreasing
+bhaii simple recursion jaegaa yee to based on increasing and decreasing, solve func(idx,prevEl,increasing(true/false))
+aisa islie kyuki ek increasing gya, to dusra decreasing jaega and ese hi toggle kregaa hmara function and base case me if idx==n then return 1
+
+we can memoise: changing para-> idx, prev, bool -> 3d vector [2001][2001][2] but my question is do i really need overlapping subintervals?: any edge case smjhgya bhaii shuru ke alg alg numbers ka permutation hoskta h and end me tere same idx, same prev el and same boolean condition aaskti h
+
+//reason why we normalised from range 1 to n?:  as bottom up mee help hogyi direct
+
+overall tc: N*M*2*M(as loop bhi chlaarhe h) so n*m^2 hori h tc
+but isme bhi tle aegiii janaaab
+
+lets try bottom up approach inspite of memoisation:
+solve function mee b dp array lgadowww and then apna againn.....result me add krtee rhoww
+but tle tb bhi aegii huihuihuihuih
+
+as 0(n*m*m)
+ */
