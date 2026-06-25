@@ -1121,4 +1121,46 @@ solve function mee b dp array lgadowww and then apna againn.....result me add kr
 but tle tb bhi aegii huihuihuihuih
 
 as 0(n*m*m)
+
+
+//basic recursion approach
+
+class Solution {
+    int m;
+    int end;
+    int MOD=(int) 1e9+7;
+
+    public int zigZagArrays(int n, int l, int r) {
+        m=r-l+1;
+        end=n; //if n use krta to this.n
+        long result=0;
+
+        for(int i=1;i<=m;i++){
+            result=(result+solve(1,i,1))%MOD;
+            result=(result+solve(1,i,0))%MOD;
+        }
+        
+        return (int) result;
+    }
+
+    public int solve(int idx, int prevEl, int inc){
+        if(idx==end){
+            return 1;
+        }
+
+        int result=0;
+
+        if(inc==1){
+            for(int i=prevEl+1;i<=m;i++){
+                result=(result+solve(idx+1,i,0))%MOD;
+            }
+        }else{
+            for(int i=1;i<prevEl;i++){
+                result=(result+solve(idx+1,i,1))%MOD;
+            }
+        }
+
+        return result;
+    }
+}
  */
