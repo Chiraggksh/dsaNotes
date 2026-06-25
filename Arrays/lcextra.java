@@ -1163,4 +1163,148 @@ class Solution {
         return result;
     }
 }
+
+//memoised version:
+
+class Solution {
+    int m;
+    int end;
+    int dp[][][];
+    int MOD=(int) 1e9+7;
+
+    public int zigZagArrays(int n, int l, int r) {
+        m=r-l+1;
+        end=n; //if n use krta to this.n
+
+        dp=new int[end+1][m+1][2];
+        for(int [][] a: dp){
+            for(int [] b: a){
+                Arrays.fill(b,-1);
+            }
+        }
+        long result=0;
+
+        for(int i=1;i<=m;i++){
+            result=(result+solve(1,i,1))%MOD;
+            result=(result+solve(1,i,0))%MOD;
+        }
+        
+        return (int) result;
+    }
+
+    public int solve(int idx, int prevEl, int inc){
+        if(idx==end){
+            return dp[end][prevEl][inc]=1;
+        }
+
+        if(dp[idx][prevEl][inc]!=-1){
+            return dp[idx][prevEl][inc];
+        }
+        int result=0;
+
+        if(inc==1){
+            for(int i=prevEl+1;i<=m;i++){
+                result=(result+solve(idx+1,i,0))%MOD;
+            }
+        }else{
+            for(int i=1;i<prevEl;i++){
+                result=(result+solve(idx+1,i,1))%MOD;
+            }
+        }
+
+        return dp[idx][prevEl][inc]=result;
+    }
+}
+
+//tabulation approach
+
+class Solution {
+    int m;
+    int end;
+    int dp[][][];
+    int MOD=(int) 1e9+7;
+
+    public int zigZagArrays(int n, int l, int r) {
+        m=r-l+1;
+        end=n; //if n use krta to this.n
+
+        dp=new int[end+1][m+1][2];
+        
+        for(int i=1;i<=m;i++){
+            dp[end][i][0]=1;
+            dp[end][i][1]=1;
+        }
+
+        for(int i=end-1;i>=0;i--){
+            for(int j=1;j<=m;j++){
+                for(int k=1;k<j;k++){
+                    dp[i][j][0]=(dp[i][j][0]+dp[i+1][k][1])%MOD;
+                }
+                for(int k=j+1;k<=m;k++){
+                    dp[i][j][1]=(dp[i][j][1]+dp[i+1][k][0])%MOD;
+                }
+            }
+        }
+
+        long result=0;
+
+        for(int i=1;i<=m;i++){
+            result=(result+dp[1][i][0])%MOD;
+            result=(result+dp[1][i][1])%MOD;
+        }
+
+        return (int) result;
+
+
+    }
+}
+
+now enhanced version jisse ye problem actually solve hoegiii: bhaii simple si btt h tabulation approach me first loop to chlana hi pdegaa and apna 1 to m tk to jana hi pdegaa ab btt ati h ki mjhee abb 
+third loop h jisme m subarray ka sum dkhrha hu why not just use cumulative sum array bhaii dont u think isse tc bht easyy hojaegii....apna kaam easy hojaegaaa
+
+class Solution {
+    int m;
+    int end;
+    long dp[][][];
+    int MOD=(int) 1e9+7;
+
+    public int zigZagArrays(int n, int l, int r) {
+        m=r-l+1;
+        end=n; //if n use krta to this.n
+
+        dp=new long[end+1][m+1][2];
+        
+        for(int i=1;i<=m;i++){
+            dp[end][i][0]=1;
+            dp[end][i][1]=1;
+        }
+
+        for(int i=end-1;i>=0;i--){
+            long curr0[]=new long[m+1];
+            long curr1[]=new long[m+1];
+            for(int j=1;j<=m;j++){
+                curr0[j]=(curr0[j-1]+dp[i+1][j][0])%MOD;
+                curr1[j]=(curr1[j-1]+dp[i+1][j][1])%MOD;
+            }
+
+            for(int j=1;j<=m;j++){
+                dp[i][j][0]=curr1[j-1];
+                dp[i][j][1]=(curr0[m]-curr0[j]+MOD)%MOD;
+            }
+        }
+
+        long result=0;
+
+        for(int i=1;i<=m;i++){
+            result=(result+dp[1][i][0])%MOD;
+            result=(result+dp[1][i][1])%MOD;
+        }
+
+        return (int) result;
+
+
+    }
+}
+this will be its solut
+
  */
