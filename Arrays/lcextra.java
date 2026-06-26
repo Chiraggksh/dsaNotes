@@ -1308,3 +1308,40 @@ class Solution {
 this will be its solut with tc 0(n*m)
 
  */
+
+/* lc 3737 and 3739 : count subarrays with majority element 1 and 2
+
+dkh seedhaa m brute forcee lgaaskta hu...either 0(n^3) yaa 0(n^2)
+
+n^3 tc mee tle dedega k loop lgaataa and m apna and phle target ke count nikaal leta and if after k loop count> j-i+1 toh m apnaa ans me ++ krdeta but here it wont work that simply
+so n^2 solution would be this but isme part 1 solve hojaega and apna part 2 ni hoga 
+
+niche vala optimised h orr either in j loop i could have made count++ and then in j loop i could have checked count> j-i+1/2
+class Solution {
+    public int countMajoritySubarrays(int[] nums, int target) {
+        int n=nums.length;
+        int ans=0;
+
+        for(int i=0;i<n;i++){
+            int count=0;
+            for(int j=i;j<n;j++){
+                if(nums[j]==target){count++;}
+                else{count--;}
+
+                if(count>0){
+                    ans++;
+                }
+            }
+        }
+
+        return ans;
+        
+    }
+}
+
+2nd approach: based on this prev approach i can transform my array jaha target h vaha 1 and jaha ni h vaha -1...and then cumulative sum nikaaldo and then check krowww ki 
+cumsum[j]-cumsum[i-1] if less than 0 tooo dikkt h nii h yeeee and ans++ main bss ye ki cumulative sum picture mee ksee ayaa yee dkhnaa h hmee...
+code it yourself
+
+
+ */
