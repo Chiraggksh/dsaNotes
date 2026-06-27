@@ -376,7 +376,120 @@ class Solution {
     }
 }
 
-now NGE 2:
+now NGE 2: bhaii re yee mne khudki approach lgaii 
+
+but first brute force appraoch yee hogi:
+
+class Solution {
+
+    // Function to find the next greater element for each element in the circular array
+    public int[] nextGreaterElements(int[] arr) {
+        int n = arr.length;
+
+        // To store the next greater elements
+        int[] ans = new int[n];
+        Arrays.fill(ans, -1);
+
+        // Traverse each element to find its next greater
+        for (int i = 0; i < n; i++) {
+            int currEle = arr[i];
+
+            // Look ahead in circular manner
+            for (int j = 1; j < n; j++) {
+                int ind = (i + j) % n;
+
+                if (arr[ind] > currEle) {
+                    ans[i] = arr[ind];
+                    break;
+                }
+            }
+        }
+
+        return ans;
+    }
+}
+
+class Solution {
+    public int[] nextGreaterElements(int[] nums) {
+        int n=nums.length;
+        int ans[]=new int[n];
+        Stack<Integer> st=new Stack<>();
+        int max=nums[0];
+        int maxIdx=-1;
+
+        for(int i=0;i<n;i++){
+            if(nums[i]>=max){
+                max=nums[i];
+                maxIdx=i;
+            }
+        }
+
+        for(int i=maxIdx;i>=0;i--){
+            while(!st.isEmpty() && st.peek()<=nums[i]){
+                st.pop();
+            }
+            ans[i]=st.isEmpty()? -1:st.peek();
+            st.push(nums[i]);
+        }
+
+        for(int i=n-1;i>maxIdx;i--){
+            while(!st.isEmpty() && st.peek()<=nums[i]){
+                st.pop();
+            }
+            ans[i]=st.isEmpty()? -1:st.peek();
+            st.push(nums[i]);
+
+        }
+
+        return ans;
+
+
+        
+    }
+}
+
+mstt bdhiaa hgyaaa iski same as niche vali tc and sc 
+
+now striver's approach
+jb bhi circular aae na bhaii jst think in doubling the input direction, by that way u can think in some good approach 
+
+
+// Function to find the next greater element for each element in the array
+    public int[] nextGreaterElements(int[] arr) {
+        int n = arr.length;
+
+        // To store the next greater elements
+        int[] ans = new int[n];
+
+        // Stack to help find next greater elements in reverse traversal
+        Stack<Integer> st = new Stack<>();
+
+        // Traverse the array twice in reverse to simulate circular array
+        for (int i = 2 * n - 1; i >= 0; i--) {
+            int ind = i % n;
+            int currEle = arr[ind];
+
+            // Pop all elements from stack that are less than or equal to current
+            while (!st.isEmpty() && st.peek() <= currEle) {
+                st.pop();
+            }
+
+            // Only fill result in the first pass (i < n)
+            if (i < n) {
+                if (st.isEmpty()) {
+                    ans[ind] = -1;
+                } else {
+                    ans[ind] = st.peek();
+                }
+            }
+
+            // Push current element to stack
+            st.push(currEle);
+        }
+
+        return ans;
+    }
+bhai re ye b good approach 0(4n) and sc0(2n) 
 
 
  */
