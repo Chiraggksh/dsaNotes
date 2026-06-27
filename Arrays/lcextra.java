@@ -1397,4 +1397,32 @@ class Solution {
 
 this is the hashmap approach
 arr usee krskte but usme bht dimaag lgega: size would be 2n+1 (-n to n) size hoga so we can do that 
+
+class Solution {
+    public long countMajoritySubarrays(int[] nums, int target) {
+        int n=nums.length; 
+        int arr[]=new int[2*n+1]; //max length curr sum ki -n to n jaa skti h na islieee
+        
+        int offSet=n; //as array dont have negative idxes
+        arr[0+offSet]=1;
+        long currSum=0;
+        long result=0;
+        long validLeft=0;
+
+        for(Integer a:nums){
+            if(a==target){
+                currSum++;
+                validLeft+=(long)arr[(int)currSum-1+offSet];
+            }else{
+                currSum--;
+                validLeft-=(long)arr[(int)currSum+offSet];
+            }
+
+            arr[(int)currSum+offSet]+=1;;
+            result+=validLeft;
+        }
+
+        return result;
+    }
+}
  */
