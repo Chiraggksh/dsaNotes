@@ -309,3 +309,74 @@ class MyQueue {
 this was my approach
 m dusri appraoch b use krskta tha where push me 0(1) and baaki 0(n) tc lera hoo aisa kchh
  */
+
+/* next greater el 1 and 2 lc 496 and 503
+
+jb bhi hm stack ya queue me order wise dalte h el toh we can say it is monotonic in nature
+
+brute me tc: n^2 and sc 0(n) 
+
+abee bhaii very puddu approach thi yee to....thoda sa sochta to hojata yee bta tjhe el ke right me dkhna h heina...right mee nearest vala dkhna h jo ki bda ho heina?
+why not just piche se traverse krow and store in stack (lifo)? bhaii kitna ezzz hojaegaa....just stack me store krte chloww orr jo us el se chota h to pop krdoo (dont worry aage kbhi kaam ni aee yee) and jo bda h uska return krdoo thats it
+so this is one such eg of monotonic stack--> kyuki isme el decreasing order me store kie jaree h toh jb tu apne right me dkhegaa to terko inc order me el dikhege where first inc one would be your anss itni ezz approach thi iski bhaii
+0(2n) tc hogii and then 0(2n) for stack and array hogi sc
+
+main approach to yee thi now jo hmara ques h 496 that is somewhat diff
+class Solution {
+    public int[] nextGreaterElement(int[] nums1, int[] nums2) {
+        int arr2[]=new int[nums2.length];
+        Stack<Integer> st=new Stack<>();
+
+        for(int i=nums2.length-1;i>=0;i--){
+            while(!st.isEmpty() && st.peek()<=nums2[i]){
+                st.pop();
+            }
+            arr2[i]=st.isEmpty()? -1: st.peek();
+            st.push(nums2[i]);
+        }
+
+        int arr1[]=new int[nums1.length];
+
+        for(int i=0;i<nums1.length;i++){
+            for(int j=0;j<nums2.length;j++){
+                if(nums1[i]==nums2[j]){
+                    arr1[i]=arr2[j];
+                }
+            }
+        }
+
+        return arr1;
+        
+    }
+}
+
+bhaii yee theek h smjhaa mnee dkhaa but isse behtrrr cant we just use hashmap ya array to just solve that,...hashmap me nge store krlee yaa fir 
+
+class Solution {
+    public int[] nextGreaterElement(int[] nums1, int[] nums2) {
+        int ans[]=new int[10001];
+        Stack<Integer> st=new Stack<>();
+
+        for(int i=nums2.length-1;i>=0;i--){
+            while(!st.isEmpty() && st.peek()<=nums2[i]){
+                st.pop();
+            }
+            ans[nums2[i]]=st.isEmpty()? -1: st.peek();
+            st.push(nums2[i]);
+        }
+
+        int arr1[]=new int[nums1.length];
+
+        for(int i=0;i<nums1.length;i++){
+            arr1[i]=ans[nums1[i]];
+        }
+
+        return arr1;
+        
+    }
+}
+
+now NGE 2:
+
+
+ */
