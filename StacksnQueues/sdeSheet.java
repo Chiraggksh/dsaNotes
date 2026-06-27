@@ -493,3 +493,34 @@ bhai re ye b good approach 0(4n) and sc0(2n)
 
 
  */
+
+/* sort a stack:
+
+stack me elements die hue h decreasing order me krdow such that top element hmara greatest el ho
+
+class Solution {
+    // Function to insert element in sorted order
+    public void insert(Stack<Integer> stack, int temp) {
+        if (stack.isEmpty() || stack.peek() <= temp) {
+            stack.push(temp);
+            return;
+        }
+
+        // Pop the top element and recursively insert
+        int val = stack.pop();
+        insert(stack, temp);
+
+        // Push the popped element back
+        stack.push(val);
+    }
+
+    // Function to sort the stack
+    public void sortStack(Stack<Integer> stack) {
+        if (!stack.isEmpty()) {
+            int temp = stack.pop();
+            sortStack(stack);
+            insert(stack, temp);
+        }
+    }
+
+ */
