@@ -1343,5 +1343,58 @@ class Solution {
 cumsum[j]-cumsum[i-1] if less than 0 tooo dikkt h nii h yeeee and ans++ main bss ye ki cumulative sum picture mee ksee ayaa yee dkhnaa h hmee...
 code it yourself
 
+class Solution {
+    public int countMajoritySubarrays(int[] nums, int target) {
+        int n = nums.length;
+        for (int i = 0; i < n; i++) {
+            if (nums[i] == target)
+                nums[i] = 1;
+            else
+                nums[i] = -1;
+        }
+        for (int i = 1; i < n; i++) {
+            nums[i] += nums[i - 1];
+        }
+        long ans = 0;
+        for (int l = 0; l < n; l++) {
+            for (int r = l; r < n; r++) {
+                int sum = nums[r] - ((l > 0) ? nums[l - 1] : 0);
+                if (sum > 0)
+                    ans++;
+            }
+        }
+        return (int) ans;
+    }
+}
 
+3rd approach: dekh basically upr vali approach se hmne yee dkhaa in cumulative sum approach i just need to see...ki us cumulative sum se chote kon konseee h kin kin indexes prr choti sum ari h so that i can just count,....or rather i can have count of cumulative sum heina??
+thats the thing we store in hashmap
+
+class Solution {
+    public long countMajoritySubarrays(int[] nums, int target) {
+        HashMap<Long,Long> map=new HashMap<>();
+        map.put(1L*0,1L*1);
+        long currSum=0;
+        long result=0;
+        long validLeft=0;
+
+        for(Integer a:nums){
+            if(a==target){
+                currSum++;
+                validLeft+=map.getOrDefault(currSum-1,1L*0);
+            }else{
+                currSum--;
+                validLeft-=map.getOrDefault(currSum,1L*0);
+            }
+
+            map.put(currSum,map.getOrDefault(currSum,1L*0)+1);
+            result+=validLeft;
+        }
+
+        return result;
+    }
+}
+
+this is the hashmap approach
+arr usee krskte but usme bht dimaag lgega: size would be 2n+1 (-n to n) size hoga so we can do that 
  */
