@@ -1426,3 +1426,104 @@ class Solution {
     }
 }
  */
+
+/* lc 3020 max number of el in subset:
+
+class Solution {
+
+    public int func(int num, int pow){
+        if(pow==2) return (int)Math.pow(num,2);
+        else return (int) Math.sqrt(num);
+    }
+    public int maximumLength(int[] nums) {
+        int maxPossible=Arrays.stream(nums).max().getAsInt();
+
+        int arr[]=new int[maxPossible+1];
+
+        for(Integer a: nums){
+            arr[a]++;
+        }
+
+        int max=1;
+        int n=arr.length;
+        for(int i=0;i<n;i++){
+            if(arr[i]>=2){
+                int count=1;
+                int num=i;
+                boolean notBreak=true;
+                int val=func(num,2);
+
+                if(val<n && arr[val]==1){
+                    count++;
+                    num=val;
+                }
+
+                while(num!=i){
+                    int sq=func(num,2);
+                    int sqrt=func(num,1/2);
+                    boolean inc=true;
+                    if(sq<n && inc && arr[sq]>=1){
+                        count++;
+                        num=sq;
+                    }else if(arr[sqrt]>=1){
+                        inc=false;
+                        count++;
+                        num=sqrt;
+                    }else{
+                        notBreak=false;
+                        break;
+                    }
+                }
+
+                if(notBreak){
+                    max=Math.max(max,count);
+                }
+            }
+
+        }
+
+        return max;
+        
+    }
+}
+
+i thought of this but niii work ni kregaa same idx p more count b hoskte h then how will you find more such occurence? it will fail for [14,14,196,196,38416,38416]
+bhaii re same hi appraoch thii its just tjhe inc decreasing rkhne ki zrurt hi ni thii.....
+simpleee max height tk jaa and +2, +2 krta jaa simple ..so either i can use hashmap or array (array ni chlegi as bht traverse krna pdraa so tle aara)
+hashmap hi use krlee bhaiii 
+
+class Solution {
+    public int maximumLength(int[] nums) {
+        HashMap<Long,Integer> map=new HashMap<>();
+
+        for(Integer a: nums){
+            map.merge(1L*a,1,Integer::sum);
+        }
+
+        int ones=map.getOrDefault(1L*1,0);
+        if(ones%2==0){
+            ones=ones-1;
+        }
+        int max=ones;
+
+        for(Long a:map.keySet()){
+            if(a==1L*1) continue;
+
+            int len=0;
+            long val=a;
+            while(map.getOrDefault(val,0)>1){
+                len+=2;
+                val=val*val;
+            }
+
+            len+=map.getOrDefault(val,0)==1? 1: -1;
+
+            max=Math.max(max,len);
+        }
+
+        return max;
+        
+    }
+}
+
+ */
