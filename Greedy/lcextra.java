@@ -947,3 +947,76 @@ class Solution {
 
 kch choti moti gltiyaa huiii jse finding absolute, i and j kaa seekha kya return krra h thats itt 
  */
+
+/* lc 1846 greedy approach
+
+class Solution {
+    public int maximumElementAfterDecrementingAndRearranging(int[] arr) {
+        int maxPossible=Arrays.stream(arr).max().getAsInt();
+        long freq[]=new long[maxPossible+1];
+
+        for(Integer a:arr){
+            freq[a]++;
+        }
+
+        int idx=1;
+        int n=freq.length;
+        for(int i=1;i<n;i++){
+            if(freq[i]>(long)0){
+                if(i>idx) idx+=freq[i];
+                else idx++;
+            }
+        }
+
+        return idx-1;
+
+
+    }
+}
+this is what i thought bki freq leke sort hojaegaa and then m apnaa check krta rhu by idx butt memory limit error
+lets tryy mik approach
+bhaii simple si btt h terko 10^5 derkhaa h so u can sort my boiii simpleee
+
+class Solution {
+    public int maximumElementAfterDecrementingAndRearranging(int[] arr) {
+        Arrays.sort(arr);
+
+        int el=1;
+        int maxEl=1;
+        int n=arr.length;
+
+        for(int i=1;i<n;i++){
+            if(Math.abs(arr[i]-el)>1){
+                maxEl=el+1;
+                el=maxEl;
+            }else{
+                el=arr[i];
+                maxEl=el;
+            }
+        }
+        return maxEl;
+        
+    }
+}
+
+ye thi meri approach after sorting
+
+public int maximumElementAfterDecrementingAndRearranging(int[] arr) {
+        Arrays.sort(arr);
+
+        int n = arr.length;
+        int maxEl = 1;
+
+        for (int i = 0; i < n; i++) {
+            if (i == 0) {
+                arr[i] = 1;
+            } else if (arr[i] - arr[i - 1] > 1) {
+                arr[i] = arr[i - 1] + 1;
+            }
+
+            maxEl = Math.max(maxEl, arr[i]);
+        }
+
+        return maxEl;
+    } nd this was mik bhaiyas approach mza agyaa woww
+ */
