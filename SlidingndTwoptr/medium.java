@@ -457,7 +457,8 @@ optimisee?
 broo one of the besttt wayy now yee tu forward way se bhi krr skta h and backward way se bhi krr skta h: mjhe kya chahiee ek string h naa toh uske ki minimum windoww possible kitni h and agar vo h toh usse aage/piche ki bhi count hogi hi right?
 
 for eg:
-bbacba : take character c we can see ki minimum possible substring will be bac and bbac hence idx+1 count hojaegaaa
+bbacba : take character c we can see ki minimum possible substring will be bac and bbac hence minidx(of a,b,c)+1 count hojaegaaa
+yee islie main appraoch yehi thi bhaii ki hmne sbse pehle min possible window dkhi means usse phle jitni b hogi sari valid hi hogii to bss count++ krdia as simple as that 
 tohh bss bhaii ese hi hrr character kaa check krte jaegee from left to right 
 map me value update : if map me -1 h toh ni krege vrnaaa apnaa value update hoti rhegi and usme count hojaegaa minidx+1 hota rhegaa
 
