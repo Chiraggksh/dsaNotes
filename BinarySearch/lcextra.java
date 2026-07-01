@@ -184,3 +184,176 @@ class Solution {
     }
 }
  */
+
+/* find the safest path in grid: 2812
+
+mne normally socha dfs lgane kaa but tle agya
+
+class Solution {
+    int n;
+    int vis[][];
+    int directions[][];
+
+    public int dfs(int r, int c, List<List<Integer>> grid, List<Integer[]> storedOnes,int minDist){
+        if(r==n-1 && c==n-1){
+            return Math.min(minDist,findMinDist(r,c,storedOnes));
+        }
+
+        vis[r][c]=1;
+        int currentDist=findMinDist(r,c,storedOnes);
+        if(currentDist<minDist){
+            minDist=currentDist;
+        }
+
+        int max=Integer.MIN_VALUE;
+        for(int i=0;i<directions.length;i++){
+            int newRow=r+directions[i][0];
+            int newCol=c+directions[i][1];
+
+            if(newRow>=0 && newRow<n && newCol>=0 && newCol<n && vis[newRow][newCol]!=1){
+                max=Math.max(max,dfs(newRow,newCol,grid,storedOnes,minDist));
+            }
+        }
+        vis[r][c]=0;
+        return max;
+    }
+
+    public int findMinDist(int r, int c, List<Integer[]> storedOnes){
+        int min=Integer.MAX_VALUE;
+        for(Integer[] a:storedOnes){
+            int row=a[0];
+            int col=a[1];
+            int dist= Math.abs(row-r)+ Math.abs(col-c);
+
+            min=Math.min(min,dist);
+        }
+
+        return min;
+    }
+
+    public int maximumSafenessFactor(List<List<Integer>> grid) {
+        int max=Integer.MIN_VALUE;
+        n=grid.size();
+        List<Integer[]> storedOnes=new ArrayList<>();
+
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                if(grid.get(i).get(j)==1){
+                    storedOnes.add(new Integer[]{i,j});
+                }
+            }
+        }
+
+        vis=new int[n][n];
+        directions=new int[][]{{0,-1},{-1,0},{0,1},{1,0}};
+        int ans=dfs(0,0,grid,storedOnes,Integer.MAX_VALUE);
+
+        return ans;
+        
+    }
+}
+
+mik bhaiya approach : aree bhaii mere cant we do like thiss ki hum 0,0 se chlre h ek ek krke check krege phle 1 safeness factorpossible h? orr then 2,3,4 ese esee isse hmari tc km aegii
+and thenn safenesss factor kyuki fixed range h cant we do binary search here?
+heinaa so yee direction hui puri nowww distance theif se kse calculate kroge?
+
+if u thinking ki bfs lgaduga and jse hi 1 miljaega m ans return krdugaa so u are wrong bhaii mere n*m*bfs tc lgjaegiii would be costly think for other approach
+bhaii next level ki theif se bfs lgaado andd pss vale pointss dhundloo isse hrr cell p ni lgana pdegaa hrr theif simultaenously, at the same timee apna kaam krege vo orr ek hi baari me hojaegaaaa bhaii brr brr krne ki need ni hogii
+prepopulate krdia hmneee
+
+class Solution {
+    int n;
+    int manhattanDist[][];
+    int directions[][];
+
+    class Pair{
+        int r;
+        int c;
+        public Pair(int r,int c){
+            this.r=r;
+            this.c=c;
+        }
+    }
+
+    public void prepopulate(List<List<Integer>> grid){
+        Queue<Pair> q=new LinkedList<>();
+        int vis[][]=new int[n][n];
+
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                if(grid.get(i).get(j)==1){
+                    q.add(new Pair(i,j));
+                    vis[i][j]=1;
+                }
+            }
+        }
+
+        int counter=-1;
+        while(!q.isEmpty()){
+            int sz=q.size();
+            counter+=1;
+            for(int i=0;i<sz;i++){
+                Pair p=q.poll();
+                int r=p.r;
+                int c=p.c;
+
+                manhattanDist[r][c]=counter;
+
+                for(int j=0;j<directions.length;j++){
+                    int newRow=r+directions[j][0];
+                    int newCol=c+directions[j][1];
+
+                    if(newRow>=0 && newRow<n && newCol>=0 && newCol<n && vis[newRow][newCol]!=1){
+                        vis[newRow][newCol]=1;
+                        q.add(new Pair(newRow,newCol));
+                    }
+                }
+
+            }
+        }
+    }
+
+    public boolean isPossible(int dist,int row,int col,int vis[][]){
+        if(row==n-1 && col==n-1) return true;
+        vis[row][col]=1;
+        for(int i=0;i<directions.length;i++){
+            int newRow=row+directions[i][0];
+            int newCol=col+directions[i][1];
+
+            if(newRow>=0 && newRow<n && newCol>=0 && newCol<n && manhattanDist[newRow][newCol]>=dist && vis[newRow][newCol]!=1){
+                 if(isPossible(dist,newRow,newCol,vis)) return true;
+            }
+        }
+
+        return false;
+
+    }
+
+    public int maximumSafenessFactor(List<List<Integer>> grid) {
+        n=grid.size();
+        manhattanDist=new int[n][n];
+        directions=new int[][]{{0,-1},{-1,0},{0,1},{1,0}};
+        
+
+        prepopulate(grid);
+
+        int low=0;
+        int high=800;
+
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            int vis[][]=new int[n][n];
+            if(manhattanDist[0][0]>=mid && isPossible(mid,0,0,vis)){
+                low=mid+1;
+            }else{
+                high=mid-1;
+            }
+        }
+
+        return high;
+
+    }
+} 
+
+this is our code bhaijiii
+ */
