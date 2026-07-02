@@ -11,6 +11,38 @@ good approach it is but the thing is isme time limit exceed hogyiii
 why? kyuki pq me peek 0(1) me ajaegaa and also add option bhi 0(k) tc lega but here remove option bhtt dikkt krdegaa bhaiii --> sbse phle vo search krege and then search krne kee baad vo delete krke heap maintain krega hence 0(n+logk)
 ab hr window me add bhi hora h pq me and remove b hora h so overall we can say 0(n*k) worst case toh isme to aegi hi tc exceed
 
+sbse khrbb brute forceee is this:
+
+class Solution {
+    public int[] maxSlidingWindow(int[] nums, int k) {
+        int n=nums.length;
+        PriorityQueue<Integer> pq=new PriorityQueue<>((a,b)->b-a);
+        for(int i=0;i<k;i++){
+            pq.add(nums[i]);
+        }
+        int ans[]=new int[n-k+1];
+        int idx=0;
+        ans[idx++]=pq.peek();
+
+        int right=k;
+        int left=0;
+
+        while(right<n){
+            pq.add(nums[right]);
+            right++;
+            pq.remove(nums[left]);
+            left++;
+
+            ans[idx++]=pq.peek();
+        }
+        
+        return ans;
+
+
+
+    }
+}
+
 
 now we have 2 more option:
 
@@ -44,6 +76,43 @@ class Solution {
 
         return result;
     }
+}
+
+iski simplified approach is this:
+    class Solution {
+        public int[] maxSlidingWindow(int[] nums, int k) {
+            int n=nums.length;
+            PriorityQueue<Integer> pq=new PriorityQueue<>((a,b)->b-a);
+            for(int i=0;i<k;i++){
+                pq.add(nums[i]);
+            }
+            int ans[]=new int[n-k+1];
+            int idx=0;
+            ans[idx++]=pq.peek();
+
+            int right=k;
+            int left=0;
+            HashMap<Integer,Integer> map=new HashMap<>();
+
+            while(right<n){
+                pq.add(nums[right]);
+                right++;
+                map.merge(nums[left],1,Integer::sum);
+                left++;
+
+                while(!pq.isEmpty() && map.getOrDefault(pq.peek(),0)>0){
+                    int a=pq.peek();
+                    pq.poll();
+                    map.merge(a,-1,Integer::sum);
+                }
+                ans[idx++]=pq.peek();
+            }
+            
+            return ans;
+
+
+
+        }
 }
 
 bht bdhiaa approach wowww: isse meri tc hojaegii 0(nlogn)
@@ -90,9 +159,6 @@ class Solution {
 } likee thiss same thing but different codeee 
 
 now one of the best optimal solution : using deque
-bhaii ab ek btt btaa merko chahiee uss window me maximum element right? ab ek btt btaa if im thinking ki window me maxx hoee to kyu na m deque use krlu jisse max element se phle sare element mere httrheee h 
-isse ye hoga ki element hmesha max rhegaa orr chal ek btt bta for eg: 1,3,2,5 h array tohh 1,3,2 me max 3 h toh 1 htadoo kyuki ab naa to is window me kaam aega, naa agli me, naa kisimee
-soo ye approach is much good -- apna bhaii max se phle sare delete krdo and queue ka 0 element btadenaa simple as that
 
 bht imp concept
 monotonic increasing/decreasing stack, queue, dequeu etc
@@ -118,6 +184,12 @@ so mere laaadle bhai whole story is like this:
 2) then apnaa nums [i] se chote jbtk h tb tkk pop krdoww
 3) push that element in deque
 4) then if i>=k-1 then means valid window h tohh frontleloo thats itt bhaii mere
+
+bhaii ab ek btt btaa merko chahiee uss window me maximum element right? ab ek btt btaa if im thinking ki window me maxx hoee to kyu na m deque use krlu jisse max element se phle sare element mere httrheee h 
+isse ye hoga ki element hmesha max rhegaa orr chal ek btt bta for eg: 1,3,2,5 h array tohh 1,3,2 me max 3 h toh 1 htadoo kyuki ab naa to is window me kaam aega, naa agli me, naa kisimee
+soo ye approach is much good -- apna bhaii max se phle sare delete krdo and queue ka 0 element btadenaa simple as that
+
+
 
 why not queue?
 ??????????    If someone is wondering why I didn't use a simple queue    ???????
