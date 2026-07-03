@@ -53,7 +53,7 @@ class LRUCache {
 so thiss was our brute approach summary: kch ni kiaa h jo approach tere dimaag me aai h naa bss vahi implement kiaa h bss queue ki jagah normal list leli hmne usse indexing easy horiii thi bs thats it 
 
 optimall approach?:
-bhaii saaf seedhi btt m btata hu dekhhh jse m dkh para hu meraa na deletion around 0(n) timee lera h ek delete hua to baakiyo ko shift krne me utna time lgjaegaa heina....orr we can do one thing ki deletion krni hi h naa
+bhaii saaf seedhi btt m btata hu dekhhh jse m dkh para hu meraa na deletion around 0(n^2) timee lera h ek delete hua to baakiyo ko shift krne me utna time lgjaegaa heina....orr we can do one thing ki deletion krni hi h naa
 toh 0(1) me kse krugz bhaii think in terms on linked list ki aisa way ki m udhr tk phoch jau or bss link change krkeee krdu hence i would need doubly linked list and apnaa map b chahie hoga us list p phochne ke liee
 
 
@@ -164,4 +164,19 @@ class LRUCache {
         }
     }
 }
+
+mik bhiayaa approach
+
+add front krdooo and normal dll class use krlo standard library
+LinkedList<Integer> list=new Linkedlist<>();
+
+list.addFirst() --> for front
+list.add --> to add at end
+list.addLast
+list.removeFirst
+list.removeLast
+list.getFirst
+list.getLast
+
+
  */
