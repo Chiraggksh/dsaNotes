@@ -178,5 +178,134 @@ list.removeLast
 list.getFirst
 list.getLast
 
+but khudsee hi krna and the only change iss ki usne start me add kiaa or apne end mee bssss nothing else baaki sb same h
+ */
 
+/* now lets talk about lfu cache
+
+counter chahiee to kyu na counterr hashmap me store krloww and apna linked list doublyy value hongii and ordered rkhlo taki start se hi lelooo and apnaa ek or map jo ki key and adress node dkhrha hoo
+bhaiiii good smjh agya tha bss implementation mee time lggyaaa
+
+here is the code full
+
+class LFUCache {
+
+    class Node{
+        int key;
+        int val;
+        int ctr;
+        Node next;
+        Node prev;
+        public Node(int key, int val, int ctr){
+            this.key=key;
+            this.val=val;
+            this.ctr=ctr;
+        }
+    }
+
+    class List{
+        Node head;
+        Node tail;
+        int size;
+
+        public List(){
+            head=new Node(0,0,0);
+            tail=new Node(0,0,0);
+            head.next=tail;
+            tail.prev=head;
+            size=0;
+        }
+
+        public void addFront(Node n){
+            Node temp=head.next;
+            temp.prev=n;
+            n.next=temp;
+            head.next=n;
+            n.prev=head;
+            size++;
+
+        }
+
+        public void deleteNode(Node n){
+            Node prevNode=n.prev;
+            Node nextNode=n.next;
+            prevNode.next=nextNode;
+            nextNode.prev=prevNode;
+            size--;
+        }
+    }
+
+    int n;
+    int sz;
+    int minFreq;
+    HashMap<Integer,Node> keyMap;
+    HashMap<Integer,List> ctrMap;
+
+    public LFUCache(int capacity) {
+        n=capacity;
+        minFreq=0;
+        sz=0;
+        keyMap=new HashMap<>();
+        ctrMap=new HashMap<>();
+    }
+
+    public void update(Node n){
+        keyMap.remove(n.key);
+        ctrMap.get(n.ctr).deleteNode(n);
+        if(minFreq==n.ctr && ctrMap.get(minFreq).size==0){
+            minFreq++;
+        }
+        n.ctr=n.ctr+1;
+        List newList=new List();
+        if(ctrMap.containsKey(n.ctr)){
+            newList=ctrMap.get(n.ctr);
+        }
+        newList.addFront(n);
+        keyMap.put(n.key,n);
+        ctrMap.put(n.ctr,newList);
+    }
+
+    public int get(int key) {
+        if(!keyMap.containsKey(key)) return -1;
+        Node temp=keyMap.get(key);
+        int val=temp.val;
+        update(temp);
+
+        return val;
+        
+    }
+    
+    public void put(int key, int value) {
+        if(n==0) return;
+        if(keyMap.containsKey(key)){
+            Node temp=keyMap.get(key);
+            temp.val=value;
+            update(temp);
+        }else{
+            if(sz==n){
+                List list=ctrMap.get(minFreq);
+                keyMap.remove(list.tail.prev.key);
+                list.deleteNode(list.tail.prev);
+                if(ctrMap.get(minFreq).size==0){
+                    ctrMap.remove(minFreq);
+                }
+                
+                sz--;
+            }
+            sz++;
+            minFreq=1;
+            List newList=new List();
+            if(ctrMap.containsKey(minFreq)){
+                newList=ctrMap.get(minFreq);
+            }
+            Node newNode=new Node(key,value,1);
+            newList.addFront(newNode);
+            ctrMap.put(minFreq,newList);
+            keyMap.put(newNode.key,newNode);
+
+        }
+        
+    }
+}
+ 
  */
