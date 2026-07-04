@@ -187,6 +187,30 @@ counter chahiee to kyu na counterr hashmap me store krloww and apna linked list 
 bhaiiii good smjh agya tha bss implementation mee time lggyaaa
 
 here is the code full
+basically node liaa jisme sare key value and ctr stored h and next prev vgra null sb h
+list class bnai jisme head and tail dummy node bnae h and size and head or tail adjacent bnadie constructor me
+
+function bnae 2--> addFront jisme head and head.next k beech me daldiaa and delete (node) jisme prev and next node krkee krdia hmne  
+
+lfu cache me 2 hashmaps, size, n, and minFreq
+constructor me sb 0, capacity set and hashmap set
+
+get me same if not then -1, else keymap se get node-> return val-> updateFreq func
+
+updateFreqfunc (node):: keymap se remove, freqlist se remove node, if node.cnt==minFreq && size of list=0 to hmari min freq++....
+then freqlist me contains krti h cnt+1 to vo list bnjaegi else new List()...node cnt +1 kia and then new list me add kia, freq map me add kia, keymap me add kia
+
+ab btt ati h put funct: key,value
+if map me h : node
+if capacity is 0 to return
+else node me exist to node.value=value and apna updatefreq list krdow node ki
+else if size equal
+
+list se nikaali minFreq and then keymap se remove ki last el and freqmap and curr size --
+
+then currsize++
+minFreq=1
+then again list dkho h yaa ni and front me add and key node and freq node ko update
 
 class LFUCache {
 
