@@ -333,3 +333,112 @@ class LFUCache {
 }
  
  */
+
+/* design minStack
+
+bhaiii sb changa tha main btt ye thi ki minElement ko ksee stored rkhoge orr agar delete hgya to ksee aage kaam me laoge
+
+first approach would be ki jb jb push krre ho uss time p jo min el tha vo b daldo pair me that would be easeier and stack ko implement krdoww via linked list
+now this will take all tc in 0(1) and sc would be in 0(2n)
+
+code: now its in your decision ki arraylist rkhni h yaa linked list rkhni h main thing is min el store krna tha vo hmne at that point of time pair me store krliaa mst
+class MinStack {
+    List<int []> list;
+
+    public MinStack() {
+        list=new ArrayList<>();
+    }
+    
+    public void push(int value) {
+        if(list.size()==0) list.add(new int[]{value,value});
+        else{
+            int temp[]=list.get(list.size()-1);
+            int el=temp[1];
+            if(value<el){
+                list.add(new int[]{value,value});
+            }else{
+                list.add(new int[]{value,el});
+            }
+        }
+        
+    }
+    
+    public void pop() {
+        list.remove(list.size()-1);
+
+    }
+    
+    public int top() {
+        int temp[]=list.get(list.size()-1);
+        return temp[0];
+        
+    }
+    
+    public int getMin() {
+        int temp[]=list.get(list.size()-1);
+        return temp[1];
+        
+    }
+}
+
+
+how to optimise space complexity? KI 0(N) ME AJAEEE
+bhaii approach yee btaii bhaii nee ki jse normal push, pop, top krra thaa vse krr and min el bnaa the moment minel update hora hoga to vo el push mtt krr balki 2*currentMin-previousminEl dalde stack mee and minel krde 10
+ab kbhi getMin agya to 10 and peek agya to b min value if it is modified and pop hua to previous min bhi nikal aegaa by 2*value-currentMin bss simpleeee
+
+how?:
+10<12 so 10 is smaller min
+
+val-min(previous)<0
+means val+val-min<val
+newVal<val hmeshaaa bss yehi check krna h and isi ke basis p decision hoga...as simple as thattt
+
+so code:
+class MinStack {
+    List<Long> list;
+    long minEl;
+
+    public MinStack() {
+        list=new ArrayList<>();    
+    }
+    
+    public void push(int value) {
+        if(list.size()==0){
+            list.add(1L* value);
+            minEl=1L*value;
+            return;
+        }
+        if(value>=minEl){
+            list.add((long) value);
+        }else{
+            list.add(2L*value-minEl);
+            minEl=1L*value;
+        }
+        
+    }
+    
+    public void pop() {
+        long el=list.get(list.size()-1);
+        if(el<minEl){
+            minEl=2*minEl-el;
+        }
+        list.remove(list.size()-1);   
+    }
+    
+    public int top() {
+        long el=list.get(list.size()-1);
+        if(el<minEl){
+            return (int)minEl;
+        }else{
+            return (int)el;
+        } 
+    }
+    
+    public int getMin() {
+        return (int)minEl;
+        
+    }
+}
+
+
+ */
