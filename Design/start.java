@@ -442,3 +442,69 @@ class MinStack {
 
 one more option i can do just minval ka ek stack or bnalu and add krtaa rhu good approach
  */
+
+/* stock span problem lc 901 
+
+brute force hogi ki array me back traverse kroww and 0(n) hojaegaa tc
+class StockSpanner {
+    List<Integer> list;
+
+    public StockSpanner() {
+        list=new ArrayList<>();
+    }
+    
+    public int next(int price) {
+        list.add(price);
+        int i=list.size()-1;
+        int count=0;
+        while(i>=0 && list.get(i)<=price){
+            i--;
+            count++;
+        }
+
+        return count;
+        
+    }
+}
+every next function is 0(n^2) as every next is counting for number of days
+
+better approach use monotonic stack 
+class StockSpanner {
+    class Pair{
+        int el;
+        int idx;
+
+        public Pair(int el,int idx){
+            this.el=el;
+            this.idx=idx;
+        }
+    }
+    Stack<Pair> st;
+    int idxCtr;
+
+    public StockSpanner() {
+        st=new Stack<>();
+        idxCtr=0;
+    }
+    
+    public int next(int price) {
+     
+        while(!st.isEmpty() && st.peek().el<=price){
+            st.pop();
+        }
+        int val;
+        if(st.isEmpty()){
+            val=idxCtr+1;
+        }else{
+            val=idxCtr-st.peek().idx;
+        }
+        
+        st.push(new Pair(price,idxCtr++));
+        return val;
+   
+    }
+}
+
+tc: 0(2n) ek hi brr push horaa and ek hi baar pop horaa bhaijiii
+
+ */
