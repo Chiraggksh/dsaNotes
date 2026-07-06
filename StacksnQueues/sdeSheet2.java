@@ -130,3 +130,78 @@ class Solution {
     }
 } this will be code 
  */
+
+/* rotten oranges:
+normal bfs lgegii
+this is my first time code:
+
+class Solution {
+    class Pair{
+        int row;
+        int col;
+        int ctr;
+
+        public Pair(int row, int col, int ctr){
+            this.row=row;
+            this.col=col;
+            this.ctr=ctr;
+
+        }
+    }
+
+    public int orangesRotting(int[][] grid) {
+        int n=grid.length;
+        int dx[]=new int[]{-1,0,1,0};
+        int dy[]=new int[]{0,1,0,-1};
+        int total=0;
+        int count=0;
+
+        int m=grid[0].length;
+        Queue<Pair> q=new LinkedList<>();
+        int ans[][]=new int[n][m];
+
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                ans[i][j]=grid[i][j];
+                if(grid[i][j]==1){
+                    count++;
+                }
+                if(grid[i][j]==2){
+                    q.add(new Pair(i,j,0));
+                }
+                
+            }
+        }
+
+        int min=0;
+        while(!q.isEmpty()){
+            Pair p=q.remove();
+            int r=p.row;
+            int c=p.col;
+            int ctr=p.ctr;
+            min=Math.max(min,ctr);
+
+            for(int i=0;i<dx.length;i++){
+                int nrow=r+dx[i];
+                int ncol=c+dy[i];
+
+                if(nrow>=0 && nrow<n && ncol>=0 && ncol<m && ans[nrow][ncol]==1){
+                    ans[nrow][ncol]=2;
+                    total++;
+                    
+                    q.add(new Pair(nrow,ncol,ctr+1));
+                }
+            }
+        }
+
+        if(total<count) return -1;
+
+        return min;
+
+        
+    }
+}
+
+and tuf me b same hi mne change abhi ye kiaa ki last ek or loop lgane ki zroort ni h bhaii rather count phle hi rkhlowww as simple as thatt sb hojaegaa
+
+ */

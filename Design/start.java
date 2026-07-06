@@ -440,5 +440,5 @@ class MinStack {
     }
 }
 
-
+one more option i can do just minval ka ek stack or bnalu and add krtaa rhu good approach
  */
