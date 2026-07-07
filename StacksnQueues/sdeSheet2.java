@@ -205,3 +205,81 @@ class Solution {
 and tuf me b same hi mne change abhi ye kiaa ki last ek or loop lgane ki zroort ni h bhaii rather count phle hi rkhlowww as simple as thatt sb hojaegaa
 
  */
+
+/* celebrity problem
+https://www.geeksforgeeks.org/problems/the-celebrity-problem/1
+
+bhaiii normal brute force to yee hogi
+
+class Solution {
+    int n; 
+  
+    public int celebrity(int mat[][]) {
+        // code here
+        n=mat.length;
+        
+        for(int i=0;i<n;i++){
+            boolean celebrity=true;
+            for(int j=0;j<n;j++){
+                if(mat[j][i]==0){
+                    celebrity=false;
+                    break;
+                }
+            }
+            if(!celebrity) continue;
+            
+            for(int j=0;j<n;j++){
+                if(i!=j && mat[i][j]==1){
+                    celebrity=false;
+                    break;
+                }
+            }
+            
+            if(celebrity){
+                return i;
+            }
+        }
+        
+        
+        return -1;
+    }
+}
+
+striver ki brute approach bhi sahi thi pura traverse kroww : if (i,j)==1 tb 2 array hongi know me and i know: value dalte jaoo if knowme==n-1 and iknow==0 vahi hmara anss hogaaa
+
+there can be only one anss kyuki n-1 log jante hogee kisi na kisiko so only 1 celebrity so either 0 or 1
+iski tc thodi kamm and sc thodi zyadaa
+
+okay optimal approach kyaa kehrii h bhaii simple si btt h --> mjhe pta h celebrity 0 to n-1 me se hi hoga heinaa and ek hi hoskta h 
+so simple top rkhege 0 p and bottom rkhege n-1 row p and then check if top knows bottom if yes then top cant be a celebrity so top++ and bottom b check does bottom knows top if yes then -- krdoww
+jse hi top==bottom then check horizontal and vertical ki schme vahi h naa
+
+so tc: 0(2n) and sc: 0(1) as simple as that
+
+code:
+class Solution {
+    int n; 
+  
+    public int celebrity(int mat[][]) {
+        // code here
+        n=mat.length;
+        int top=0;
+        int bottom=n-1;
+        
+        while(top<bottom){
+            if(mat[top][bottom]==1) top++;
+            else bottom--;
+            
+        }
+        
+        for(int i=0;i<n;i++){
+            if((i!=top && mat[top][i]==1) || (i!=top && mat[i][top]==0)) return -1;
+        }
+        return top;
+        
+        
+    }
+} 
+
+else bottm -- islie kyuki if top valid h to baki ni hoskte hence seedha bottom -- krdo
+ */
