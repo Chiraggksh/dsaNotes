@@ -283,3 +283,64 @@ class Solution {
 
 else bottm -- islie kyuki if top valid h to baki ni hoskte hence seedha bottom -- krdo
  */
+
+/* maximum of minimum of every window size
+
+bhaiii ek to normal brute approach lga skte h n^3 or n^2 approach mee yaa fir intuition dkhh janaab.....saaf seedhi btt jse jse m k size bdhata jauga
+min to min valuee ati jaegii.....dheere dheeree eg 10,20,30 in 1-1 window size kaa ans aega 10,20,30 now if i increase window size ye pakka h ki valuee bdh to skti nii....km hi hoskti h heinaaa ya equal hoskti h kyuki for each window size we will be taking minimum first bss firr
+think in this direction so overall i can conclude my ans would be like decreasing
+
+now i go with array nd m check krtaaa hu all possible sizes jisme meraa jo arr[i] h vo min h....for eg arr[0] 7 idx tk min h....to hum map me store krlegee if by any chance we get ki bhaiji 7 idx p 10 se zyada valuee ari h so we will change it as simple as that
+sari values ni milegi isse but major miljaegii...
+nd then u just do ans[i]=max(ans[i] from map ,ans[i+1]) iterating backwards kyuki ans yaa to bda hoga yaa similar to that as simple as thatt
+
+so for x el i need to check x1 and x2 where x1< x and x2<x means pse and nse nikaalnaa h good approach
+
+
+class Solution {
+    public ArrayList<Integer> maxOfMins(int[] arr) {
+        // code here
+        int n=arr.length;
+        int pse[]=new int[n];
+        int nse[]=new int[n];
+        
+        Stack<Integer> st=new Stack<>();
+        
+        for(int i=0;i<n;i++){
+            while(!st.isEmpty() && arr[st.peek()]>=arr[i]){
+                st.pop();
+            }
+            pse[i]=st.isEmpty()? -1: st.peek();
+            st.push(i);
+        }
+        
+        st.clear();
+        
+        for(int i=n-1;i>=0;i--){
+            while(!st.isEmpty() && arr[st.peek()]>=arr[i]){
+                st.pop();
+            }
+            nse[i]=st.isEmpty()? n: st.peek();
+            st.push(i);
+        }
+        
+        int ans[]=new int[n];
+        
+        for(int i=0;i<n;i++){
+            int windowSize=nse[i]-pse[i]-1;
+            ans[windowSize-1]=Math.max(ans[windowSize-1],arr[i]);
+        }
+        
+        for(int i=n-2;i>=0;i--){
+            ans[i]=Math.max(ans[i],ans[i+1]);
+        }
+        
+        ArrayList<Integer> list=new ArrayList<>();
+        for(Integer a: ans) {list.add(a);}
+        return list;
+    }
+}
+
+this willl be codee bhaijiii good learningg
+
+ */
