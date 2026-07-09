@@ -381,4 +381,68 @@ class Solution {
         return -1;
     }
 }
+
+now lc 686: again similar to this jiske lie itna sb seekha h :
+
+bss main logic iss jse hi tuu dkhleta h ki size tk to rkhni hi pdegi usme bs ye dkhle ki 0 se start hora ya mid se if mid se to ek or brr krna pdegaa elseee noo....normal utne me kaam chl jaegaa
+
+class Solution {
+
+    public boolean isEqual(String a, String b){
+        int i=0;
+        while(i<a.length()){
+            if(a.charAt(i)!=b.charAt(i)) return false;
+            i++;
+        }
+        return true;
+    }
+
+    public boolean includes(String a,String b){
+        int n=a.length();
+        int m=b.length();
+        int base=256;
+        int mod=101;
+
+        int h=1;
+        for(int i=0;i<m-1;i++){
+            h=(h*base)%mod;
+        }
+        int wh=0;
+        int ph=0;
+
+        for(int i=0;i<m;i++){
+            wh=(wh*base+a.charAt(i))%mod;
+            ph=(ph*base+b.charAt(i))%mod;
+        }
+
+        if(ph==wh && isEqual(a.substring(0,m),b)) return true;
+
+        for(int i=1;i<n-m+1;i++){
+            wh=(wh-a.charAt(i-1)*h)%mod;
+            wh=(wh*base+a.charAt(i+m-1))%mod;
+            if(wh<0) wh+=mod;
+            if(wh==ph && isEqual(a.substring(i,i+m),b)) return true;
+        }
+        return false;
+    }
+
+    public int repeatedStringMatch(String a, String b) {
+        int n=a.length();
+        String original=a;
+        int m=b.length();
+        int count=1;
+
+        if(n<m){
+            while(a.length()<b.length()){
+                a+=original;
+                count++;
+            }
+        }
+        if(includes(a,b)) return count;
+        else if(includes(a+original,b)) return count+1;
+        else return -1;
+
+    }
+}
+good appraoch janaab
  */
