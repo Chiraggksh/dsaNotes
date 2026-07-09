@@ -561,7 +561,120 @@ class Solution {
 }
 now follow up question what if unicode charactes hote then? toh size 0-128 tkk rkhlowww 
 
+ */
 
+/* lc 5: longest palindromic substring
 
+brute approach iski yee h 
+class Solution {
+    public boolean isPalindrome(String s){
+        int n=s.length();
+        int left=0;
+        int right=n-1;
 
+        while(left<right){
+            if(s.charAt(left)!=s.charAt(right)) return false;
+            else{
+                left++;
+                right--;
+            }
+        }
+        return true;
+    }
+    public String longestPalindrome(String s) {
+        int n=s.length();
+        int max=Integer.MIN_VALUE;
+        int startIdx=0;
+        int endIdx=0;
+        for(int i=0;i<n;i++){
+            for(int j=i;j<n;j++){
+                if(isPalindrome(s.substring(i,j+1)) && max<j-i+1){
+                    max=j-i+1;
+                    startIdx=i;
+                    endIdx=j;
+                }
+            }
+        }
+        return s.substring(startIdx,endIdx+1);
+
+        
+        
+    }
+}
+
+optimal approach bhaii dp legaa
+how did we find this?
+
+normal si btt bhaii palindrome ko agar recursion se dkhegaa to i,j leta h and then i+1, j-1 and then so on and jse jse tu substring leta rhega normal brute approach se chances are overlap kregee ki
+ki 1,4 me palindrome aya tha phle? if aya tha to check kyu krre h normal krlete h naa simple
+
+so normal recursion code:
+class Solution {
+    // int dp[][];
+
+    public boolean isPalindrome(String s, int i, int j){
+        if(i>=j) return true;
+        if(s.charAt(i)==s.charAt(j)){
+            return isPalindrome(s,i+1,j-1);
+        }else{
+            return false;
+        }
+    }
+    public String longestPalindrome(String s) {
+        int n=s.length();
+        int max=Integer.MIN_VALUE;
+        int startIdx=0;
+        for(int i=0;i<n;i++){
+            for(int j=i;j<n;j++){
+                if(isPalindrome(s,i,j) && max<j-i+1){
+                    max=j-i+1;
+                    startIdx=i;
+                }
+            }
+        }
+        return s.substring(startIdx,startIdx+max);
+
+        
+        
+    }
+}
+
+memoising it:
+class Solution {
+    int dp[][];
+
+    public int isPalindrome(String s, int i, int j){
+        if(i>=j) return dp[i][j]=1;
+        if(dp[i][j]!=-1) return dp[i][j];
+        if(s.charAt(i)==s.charAt(j)){
+            return dp[i][j]=isPalindrome(s,i+1,j-1);
+        }else{
+            return dp[i][j]=0;
+        }
+    }
+    public String longestPalindrome(String s) {
+        int n=s.length();
+        dp=new int[n][n];
+        for(int a[]:dp){
+            Arrays.fill(a,-1);
+        }
+        int max=Integer.MIN_VALUE;
+        int startIdx=0;
+        for(int i=0;i<n;i++){
+            for(int j=i;j<n;j++){
+                if(isPalindrome(s,i,j)==1 && max<j-i+1){
+                    max=j-i+1;
+                    startIdx=i;
+                }
+            }
+        }
+        return s.substring(startIdx,startIdx+max);
+
+        
+        
+    }
+}
+this will be memoisation bhaijii
+
+tc: 0(n*n) for memo and 0(n) ki ek brr to krna pdega full palindrome check therefore 0(n^3)
  */
