@@ -152,3 +152,78 @@ class Solution {
 
 sorteddd
  */
+
+/* lc 3532 path existence queries in graph 1 
+
+this was my naive approach jo mne khudse sochii
+class Solution {
+    public boolean canReach(int nums[], int maxDiff, int start, int end){
+        if(start>end) return canReach(nums,maxDiff,end,start);
+        if(start==end) return true;
+        while(start<nums.length-1 && start!=end){
+            if(nums[start+1]-nums[start]>maxDiff) return false;
+            start++;
+        }
+        return true;
+
+    }
+    public boolean[] pathExistenceQueries(int n, int[] nums, int maxDiff, int[][] queries) {
+        int m=queries.length;
+        boolean ans[]=new boolean[m];
+
+        for(int i=0;i<m;i++){
+            int u=queries[i][0];
+            int v=queries[i][1];
+
+            if(canReach(nums,maxDiff,u,v)) ans[i]=true;
+            else ans[i]=false;
+        }
+
+        return ans;
+    }
+}
+
+now mik approach:
+
+brute approach kya hogi: bhai simple si baat h nums ko dkhkee max diff ko dhyaan me rkhte hue phle to graph bnaloww (means adjacency list) and then queries vali jitni bhi h usme dfs/ bfs lgado u and v ki iff hopara to bdhiaa bttt vrna ni h koi node
+but iski tc q*v+e for dfs
+
+class Solution {
+    private boolean dfs(int cur, int target, Map<Integer, List<Integer>> adj, boolean[] visited) {
+        if (cur == target)
+            return true;
+
+        visited[cur] = true;
+
+        for (int ngbr : adj.getOrDefault(cur, new ArrayList<>())) {
+            if (!visited[ngbr]) {
+                if (dfs(ngbr, target, adj, visited))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    public boolean[] pathExistenceQueries(int n, int[] nums, int maxDiff, int[][] queries) {
+        Map<Integer, List<Integer>> adj = new HashMap<>();
+        for (int i = 0; i + 1 < n; i++) {
+            if (nums[i + 1] - nums[i] <= maxDiff) {
+                adj.computeIfAbsent(i, k -> new ArrayList<>()).add(i + 1);
+                adj.computeIfAbsent(i + 1, k -> new ArrayList<>()).add(i);
+            }
+        }
+
+        boolean[] result = new boolean[queries.length];
+        for (int j = 0; j < queries.length; j++) {
+            int u = queries[j][0];
+            int v = queries[j][1];
+            boolean[] visited = new boolean[n];
+            result[j] = dfs(u, v, adj, visited);
+        }
+        return result;
+    }
+}
+
+approach 2: 
+ */
