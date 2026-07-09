@@ -261,3 +261,124 @@ class Solution {
     }
 }
  */
+
+/* Robin karp algo: lc 686 repeated string match
+
+ yee algo string matching me kaam ati h: eg deta hu if string a="kunal" and string b="approv kunal rahul" isme se kunal check krna h how will u checkk
+ brute approach ye ki kunal length slide krte krtee check kroww and then check like sliding window it willl be quadratic 0(n*m)
+
+so can we optimise it? in linear time?
+bhaii simple si baat h rather than m hr window ko check krta rhu character by character why not hashcode se check krlu...if hashcode same to chances are high ki hoskta h (as collisions bhi hoskte h different strings can have same code)
+ab jse m hashcode dkhta rhugaa isse o(1) me hojaegaa and if same aae to character by character verify krlo bs thats itt it will be around 0(n+m)
+rolling hash function implement krte h humm ismee
+
+now hash code generate ksee krte h bhaii?: 
+bhai ek base hota h 256 and ek prime number lelo jse hmne lia 101 isse to hum mod krtee h valuess kaa
+
+ab jsee eg deta hu for eg if pattern is abcd-> to uski ascii valuee 97,98,99,100 to ab ese kroww bss 97*256^3 + 98*256^2 + 99*256^1 + 100*256^0 ese krkee jo value aegii uska mod krdoww simple
+abcdc hoo to ksee krogee if pattern matching is abcd?: toh simple bhaii apnaa abcd
+
+hoga a*256^3+b*256^2+c*256^1+d mod 101 tohh bsss a ki value htegi, 256 ek ek power bdhgyaa and c is new addition and new value ajaegii
+so (prev hash-text[i-1]*h)%101 and then isse remove hojaegaaa
+and then step 2-> 256 * prev hash  + text[i+m-1] %101
+all this is called rolling hash function
+
+so overall approach hash function bnao: n,m,base, mod, h value bnao 256^size ki
+and wh and ph bnaalo
+
+loop chalaalo o to i<m tk and ph=ph*base +s.charAt(i)
+
+normal derivation ki iss formula se ksee huaaa
+suppose abcd h to hme chahiee a*256^3 + b*256^2 + c*256^1 + d heinaa
+
+so i took first wh=0
+and then wh= 0* 256 + a.....iteration 2 = a*256+b....iteration 3= a*256^2 + b*256 + c and then so on and end iteration me mjhe miljaegaa jo mjhe chahie tha as simple as thatt
+and then i=1 to n-m tk krloww check if first ni milta to with the idea jo rolling hash vala btayaa tha bhaiiji
+
+
+q is lc 28: find the index of first occurence in string
+
+all approaches
+
+if function se kre to:
+class Solution {
+    public int strStr(String haystack, String needle) {
+        return haystack.indexOf(needle);  
+    }
+}
+
+// now normal brute sliding one approach
+class Solution {
+
+    public boolean isEqual(String a, String b){
+        int i=0;
+        while(i<a.length()){
+            if(a.charAt(i)!=b.charAt(i)) return false;
+            i++;
+        }
+        return true;
+    }
+
+    public int strStr(String haystack, String needle) {
+        int n=haystack.length();
+        int m=needle.length();
+
+        if(m>n) return -1;
+        for(int i=0;i<n-m+1;i++){
+            if(isEqual(haystack.substring(i,i+m),needle)) return i;
+        }
+        return -1;
+
+         
+    }
+}
+
+this will result in 0(n*m)
+
+//now robin karp algo with 0(n+m)
+class Solution {
+
+    public boolean isEqual(String a, String b){
+        int i=0;
+        while(i<a.length()){
+            if(a.charAt(i)!=b.charAt(i)) return false;
+            i++;
+        }
+        return true;
+    }
+
+    public int strStr(String haystack, String needle) {
+        int n=haystack.length();
+        int m=needle.length();
+        int mod=101;
+        int base=256;
+
+        if(m>n) return -1;
+
+        int h=1;
+        //calculating beforehand, aage kaam aegaa in rolling hash function
+        for(int i=0;i<m-1;i++){
+            h=(h*base)%mod;
+        }
+
+        //now calculating ph and wh
+        int ph=0;
+        int wh=0;
+        for(int i=0;i<m;i++){
+            ph=(ph*base+needle.charAt(i))%mod;
+            wh=(wh*base+haystack.charAt(i))%mod;
+        }
+
+        if(ph==wh && isEqual(needle, haystack.substring(0,m))) return 0;
+
+        for(int i=1;i<=n-m;i++){
+            //rolling hash function
+            wh=(wh-haystack.charAt(i-1)*h)%mod;
+            wh=(256*wh+haystack.charAt(i+m-1))%mod;
+            if(wh<0) wh+=mod;
+            if(ph==wh && isEqual(needle,haystack.substring(i,i+m))) return i;
+        }
+        return -1;
+    }
+}
+ */
