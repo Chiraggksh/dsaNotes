@@ -446,3 +446,42 @@ class Solution {
 }
 good appraoch janaab
  */
+
+/* KMP algo
+yee bhi search algo hi h bhaijii normal brute we knoww kse lgtiii h and tc 0(n*m)
+
+thought process behind this: 
+text jsee h -> abababd and pattern is-> ababd now our work iss ki bhaii ye dkho  jse jse hum i and j check krtee rhee and end me jake character mismatch agya to brute me hum dobara i and j ko shuru see krre the heinaa
+aisa mtt kroww...just findd aisi konsi length h jisme pattern ka prefix and suffix same hojaegaa : so it will help you in finding ki if suffix same h utna to utna to ho hi jaegaa and then check characters again
+
+isi ko lps pattern btatee h humm lps[j]=0 to j me longest prefix and suffix equal length h jiski
+now how to calculate lps? yee lps pattern me hi nikaalna h hmee bhaiji
+
+eg aba ka lps hoga 1 kyuki ab nd ba fully theek ni h
+ab iska fydaa kyaa hua bhaii bht sahi ni hgya ki i ko piche jana hi ni pdaa and j ko bhi bss pattern se piche ni jaana pdaa it went so smooth
+ 
+lps code ksee likhoge? 
+code se phle intuition dkhoww bhaii very clever approach h iss algo ki:
+
+assume pattern is aaacaaaa --> now lps[0] to 0 hi hogi and max too 0...then 1 p aae abhi tk max 0 pattern[max]==pattern[i] so max+1 krdow and add krdow
+then itna to h hi prefix suffix m +1 krke check kruga so pattern [1]==pattern[2] so max=2 hojaegaa 
+now pattern [2]!= pattern [3] so m abb lps[2-1] check kruga 
+
+pseudo code: len=0 lps[0]=0 then i=1 to n tk jaoo and then if(pattern[i]==pattern[len]) to len++, lps[i]=len and then i++ and if not to length ko update krow if(len!=0)length=lps[len-1] else lps[i]=0, i++ krdoww and thats itt janaab
+bss yehi chahiee jeewan me
+
+lps donee ab bss hme kmp algo krnaa h heinaa:
+if(j==m) means pattern milgya h and first idx? normal apna i-m krdooo if 1 based to +1 krdenaaa ji
+if sare occurences nikaalne h to simple apna lps[j-1] jo value h vahaa bhjdowww....
+
+i=0 and j=0 while(i<n)-> to if(a.i==b.j) to i++ and j++ and if j==m to found result me daldo...j=lps[j-1] else if pattern[j]!=text[i] then j=lps[j-1] if j!=0 else i++
+
+just one doubt: why cant we do len-- and len=lps[len-1] aisa kyu krre h humin lps function?
+We cannot use len--, we have to do len=lps[len-1].
+The logic behind this is that let's say upto some
+index i, len is 10, that means that prefix of length 10 characters is equal to the suffix (upto i) of 10 characters,
+Now let's say at the index 9(i.e length 10) if the Ips[9] is let's say 3, that means that the prefix of the length 3 is equal to suffix of length 3 (upto index 9), which in turn would mean that those same three characters will be present in the suffix of length 10 (upto i) as the whole string of length 10 (from 0) is repeated at the end as the suffix till index i, this is the most important part of this logic (remember this)
+With all this in mind if we want to find lps[i+1] and s[i+1]!=s[len], since we know that the last three characters(ie. i,i-1,i-2) are equal to the first three characters from O and also equal to the last three characters upto index 9 (from the above point marked as remember this), so if we check at index 3(i.e length 4) and it matches with s[i+1], we can have the lps[i+1]=4. This will be achieved if we set the len to lps[len-1], i.e set the length to the length of the longest prefix suffix pair, at the index len-1, then apply the basic idea of kmp.
+Also with doing len--, with duplicates present
+we can incorrectly match s[i]=s[len] at some higher len value, where prefix might not be equal to suffix.
+ */
