@@ -484,4 +484,65 @@ Now let's say at the index 9(i.e length 10) if the Ips[9] is let's say 3, that m
 With all this in mind if we want to find lps[i+1] and s[i+1]!=s[len], since we know that the last three characters(ie. i,i-1,i-2) are equal to the first three characters from O and also equal to the last three characters upto index 9 (from the above point marked as remember this), so if we check at index 3(i.e length 4) and it matches with s[i+1], we can have the lps[i+1]=4. This will be achieved if we set the len to lps[len-1], i.e set the length to the length of the longest prefix suffix pair, at the index len-1, then apply the basic idea of kmp.
 Also with doing len--, with duplicates present
 we can incorrectly match s[i]=s[len] at some higher len value, where prefix might not be equal to suffix.
+
+
+there fore code for this: tc : 0(m+n) hogiie
+
+class Solution {
+    int lps[];
+    
+    public void findLps(String pat){
+        lps[0]=0;
+        int n=pat.length();
+        int len=0;
+        int i=1;
+        while(i<n){
+            if(pat.charAt(i)==pat.charAt(len)){
+                len++;
+                lps[i]=len;
+                i++;
+            }else{
+                if(len!=0){
+                    len=lps[len-1];
+                }else{
+                    lps[i]=0;
+                    i++;
+                }
+            }
+        }
+    }
+    
+    ArrayList<Integer> search(String pat, String txt) {
+        // code here
+        int i=0;
+        int n=txt.length();
+        int j=0;
+        int m=pat.length();
+        lps=new int[m];
+        
+        findLps(pat);
+        ArrayList<Integer> ans=new ArrayList<>();
+        
+        while(i<n){
+            if(txt.charAt(i)==pat.charAt(j)){
+                i++;
+                j++;
+            }
+            
+            if(j==m){
+                ans.add(i-j);
+                j=lps[j-1];
+            }else if(i<n && txt.charAt(i)!=pat.charAt(j)){
+                if(j!=0){
+                    j=lps[j-1];
+                }else{
+                    i++;
+                }
+            }
+        }
+        
+        return ans;
+    }
+}
+
  */
