@@ -295,4 +295,29 @@ bss firr
 
 approach 4: no need to make adjacency list bhaijii jo brute tune khudse likhi thi why not usko pre compute krloww phle se hi ki pta chal jae kon konse elementss aa sktee h and then simpleee apnaa check krloww in constant time it would be veryy easyy bhaiii
 
+//code:
+class Solution {
+    public boolean[] pathExistenceQueries(int n, int[] nums, int maxDiff, int[][] queries){
+    int m=queries.length;
+    boolean ans[]=new boolean[m];
+    int component[]=new int[n];
+    int idx=0;
+
+    for(int i=1;i<n;i++){
+        if(nums[i]-nums[i-1]>maxDiff){
+            idx++;
+        }
+        component[i]=idx;
+    }
+
+    for(int i=0;i<m;i++){
+        int u=queries[i][0];
+        int v=queries[i][1];
+        ans[i]=component[u]==component[v];
+
+    }
+    return ans;
+        
+    }
+}
  */
