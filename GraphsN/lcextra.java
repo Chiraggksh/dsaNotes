@@ -225,5 +225,74 @@ class Solution {
     }
 }
 
-approach 2: 
+approach 2: bhaii list bnane k bdd dfs kyu krna? hmee to component check krna h naa ki component kaa h yaa nii sirf yehi to btanaa h naa simplee si btt normal dsu ni lgaa skte kya?
+bss fir dsu lgaoo and hudududud krlowww
+
+class Solution {
+    class DSU{
+        List<Integer> rank;
+        List<Integer> parent;
+
+        public DSU(int n){
+            rank=new ArrayList<>();
+            parent=new ArrayList<>();
+            for(int i=0;i<n;i++){
+                rank.add(0);
+                parent.add(i);
+            }
+        }
+
+        public int findParent(int node){
+            if(node==parent.get(node)) return node;
+            int ulp=findParent(parent.get(node));
+            parent.set(node,ulp);
+            return parent.get(node);
+        }
+
+        public void union(int u,int v){
+            int pu=findParent(u);
+            int pv=findParent(v);
+
+            if(pu==pv) return;
+
+            if(rank.get(pu)>rank.get(pv)){
+                parent.set(pv,pu);
+            }else if (rank.get(pv)>rank.get(pu)){
+                parent.set(pu,pv);
+            }else{
+                parent.set(pv,pu);
+                rank.set(pu,rank.get(pu)+1);
+            }
+        }
+    }
+
+    public boolean[] pathExistenceQueries(int n, int[] nums, int maxDiff, int[][] queries) {
+        int n1=nums.length;
+        DSU d=new DSU(n1);
+        for(int i=0;i+1<n1;i++){
+            if(nums[i+1]-nums[i]<=maxDiff){
+                d.union(i,i+1);
+            }
+        }
+
+        int m=queries.length;
+        boolean ans[]=new boolean[m];
+        for(int i=0;i<m;i++){
+            int u=queries[i][0];
+            int v=queries[i][1];
+
+            ans[i]=d.findParent(u)==d.findParent(v);
+
+        }
+        return ans;
+        
+    }
+}
+
+approach 3: without dsu bhi krr skte h bhaii simple si btt ki dfs hrr p mtt maar...ek array bnale and 0 to n-1 tk ki and bsss shuru se chlta jaa and jo jo unvisited h unko mark krta ja bht kam dfs lgegii and ek array bnjaegii ye btane k liee ki same component h yaa ni
+bss firr
+
+
+approach 4: no need to make adjacency list bhaijii jo brute tune khudse likhi thi why not usko pre compute krloww phle se hi ki pta chal jae kon konse elementss aa sktee h and then simpleee apnaa check krloww in constant time it would be veryy easyy bhaiii
+
  */
