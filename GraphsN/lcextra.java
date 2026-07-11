@@ -321,3 +321,83 @@ class Solution {
     }
 }
  */
+
+/* 2685: count no of complete components
+
+best optimal approach jo mne khudse krii
+
+class Solution {
+    class Pair{
+        int numComp;
+        int edgeCount;
+
+        public Pair(int numComp,int edgeCount){
+            this.numComp=numComp;
+            this.edgeCount=edgeCount;
+        }
+    }
+
+    public int countCompleteComponents(int n, int[][] edges) {
+        int comp[]=new int[n];
+        HashMap<Integer,Pair> map =new HashMap<>();
+
+        int idx=0;
+        int filledZeroes=0;
+        for(int i=0;i<edges.length;i++){
+            int u=edges[i][0];
+            int v=edges[i][1];
+            
+            if(comp[u]==0 && comp[v]==0){
+                idx++;
+                comp[u]=idx;
+                comp[v]=idx;
+                filledZeroes+=2;
+                map.put(idx, new Pair(2,1));
+            }else{
+                int cu=comp[u];
+                int cv=comp[v];
+                if(cu==cv){
+                    map.get(cu).edgeCount+=1;
+                }else if(cu!=0 && cv!=0){
+                    for(int j=0;j<n;j++){
+                        if(comp[j]==cv){
+                            comp[j]=cu;
+                        }
+                    }
+                    Pair temp1=map.getOrDefault(cu,new Pair(0,0));
+                    Pair temp2=map.getOrDefault(cv,new Pair(0,0));
+                    temp2.numComp+=temp1.numComp;
+                    temp2.edgeCount+=temp1.edgeCount+1;
+                    map.remove(cv);
+                    map.put(cu, temp2);
+                }else if(comp[u]!=0) {
+                    comp[v]=comp[u];
+                    filledZeroes+=1;
+                    map.get(cu).numComp+=1;
+                    map.get(cu).edgeCount+=1;
+                } else {
+                    filledZeroes+=1;
+                    comp[u]=comp[v];
+                    map.get(cv).numComp+=1;
+                    map.get(cv).edgeCount+=1;
+                }
+            }
+        }
+        int count=0;
+        for(Integer a:map.keySet()){
+            Pair temp=map.get(a);
+            int n1=temp.numComp;
+            int edges1=temp.edgeCount;
+            if(((n1*(n1-1))/2)==edges1){
+                count++;
+            }
+        }
+        return count+(n-filledZeroes);
+    }
+}
+ here we goo ;)
+
+all other approaches?
+
+
+ */
