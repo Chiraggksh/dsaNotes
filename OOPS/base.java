@@ -112,3 +112,32 @@ class Student {
 noww object lifecycle:
 iski bhi lifecycle hoti h new, create, then used, and then after code endds it is dead
  */
+
+/* Encapsulation in java
+
+4 pillars hote h encapsulation, inheritance, polymorphism and abstraction
+
+first is encapsulation: binds data and methods in a class...alg alg honge to no significance, sath milte hi ek identity bnjate h ek bnjatee h yee
+function:
+-> provides security
+-> hides internal implementation of code and data
+-> expose only necessary info
+
+by public, private and all
+
+ab some good learnings here on encapsulation:
+
+ye security provide kse krta h jse manlo tumnee sb kch public krdiaa to anyone can modify, anyone can change....jse balance public krdiaa account kaa to bank account me balance koi -500 krdega ya 100000 krdegaa hence no check
+so better seedha class me hi check lgaadoo balance ko private krdo and setBalance(num) ka function bnake (ye to public hogaa ziii) ap isme authorisation check lgaskte ho ki authorise h tbhi bnde ka balance dikhao vrna ni one such good example u can add logic in this and also getBalance rkhskte ho kii hrr koi access naa krr paee sirf kchh hi functions access krrsktee h so getBalance nikaaldegaaa thats itt if u want to see the balance
+private basically means not anyone can modify and change 
+
+ese hi marks me validation lgaskte ho ki 0 to 100 hi hoo kch bhi naa daalrhe ho....so ek validation function hmne seedha class me hi daldia ek jagah rather than brr brr function hrr code me dalna isse code good and apna kch bhi value ni jaegii abb
+ 
+so all this is done with access modifiers:
+public: can be called with anyone
+private: only accessible within class bhr me ni jaegaa
+protected: accessible within same class and derived class (inheritance se) thats itt
+
+perfect encapsulation: sb kch hidden h everything is private but it is difficult to hold convo then 
+private are used only with getter and setter that are publicc --> fyda yee hua ki ek aur layer add krdii either auth, yaa kch bhi jo krna ho
+ */
