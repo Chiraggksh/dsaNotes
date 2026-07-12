@@ -149,3 +149,114 @@ class Solution {
 }
 
  */
+
+/* lc 516: longest palindromic subsequence:
+
+vahi uparr vale logic se bhaii bt bs ye h sirf ek string p hora h yee 
+
+jo recursion tune likhaa vo tha same string prr heinaa....isse better u can do one thing: just create an another string s2 reverse onee and then can apply lcs as simpell as that 
+
+mere logic se jo recursion code soch paaaya:
+class Solution {
+
+    public int helper(String s, int start, int end){
+        if(start>end) return 0;
+        if(s.charAt(start)==s.charAt(end)){
+            if(start==end) return 1+helper(s,start+1,end-1);
+            else return 2+helper(s,start+1,end-1);
+        }else{
+            return Math.max(helper(s,start+1,end),helper(s,start,end-1));
+        }
+    }
+    public int longestPalindromeSubseq(String s) {
+        int n=s.length();
+        if(n==1) return 1;
+        int ans=helper(s,0,n-1);
+
+        return ans;
+    }
+}
+
+memoisation?
+class Solution {
+    int dp[][];
+
+    public int helper(String s, int start, int end){
+        if(start>end) return 0;
+        if(dp[start][end]!=-1) return dp[start][end];
+        if(s.charAt(start)==s.charAt(end)){
+            if(start==end) return dp[start][end]=1+helper(s,start+1,end-1);
+            else return dp[start][end]=2+helper(s,start+1,end-1);
+        }else{
+            return dp[start][end]=Math.max(helper(s,start+1,end),helper(s,start,end-1));
+        }
+    }
+    public int longestPalindromeSubseq(String s) {
+        int n=s.length();
+        dp=new int[n][n];
+        for(int a[]: dp){
+            Arrays.fill(a,-1);
+        }
+        if(n==1) return 1;
+        int ans=helper(s,0,n-1);
+
+        return ans;
+    }
+}
+
+tabulation?:
+class Solution {
+    int dp[][];
+
+    public int longestPalindromeSubseq(String s) {
+        int n=s.length();
+        if(n==1) return 1;
+        dp=new int[n][n];
+        for(int i=0;i<n;i++){
+            dp[i][i]=1;
+        }
+
+        for(int i=n-1;i>=0;i--){
+            for(int j=i+1;j<n;j++){
+                if(s.charAt(i)==s.charAt(j)){
+                    dp[i][j]=2+dp[i+1][j-1];
+                }else{
+                    dp[i][j]=Math.max(dp[i+1][j],dp[i][j-1]);
+                }   
+            }
+        }
+        return dp[0][n-1];
+    }
+}
+
+bhaii very nice approach tjhe base case lgane ki zrurt ni pdi as already 0 hoga and i==j hoga toh 1 value hogii and then tu normal lgaa tabulation thats itt paijii hojaegaaa
+space optimised approach with my logic:
+
+class Solution {
+    int next[];
+    int curr[];
+
+    public int longestPalindromeSubseq(String s) {
+        int n=s.length();
+        if(n==1) return 1;
+        next=new int[n];
+        curr=new int[n];
+
+        for(int i=n-1;i>=0;i--){
+            curr[i]=1;
+            for(int j=i+1;j<n;j++){
+                if(s.charAt(i)==s.charAt(j)){
+                    curr[j]=2+next[j-1];
+                }else{
+                    curr[j]=Math.max(next[j],curr[j-1]);
+                }   
+            }
+            int temp[]=next;
+            next=curr;
+            curr=temp;
+            Arrays.fill(curr,0);
+        }
+        return next[n-1];
+    }
+}
+ */
