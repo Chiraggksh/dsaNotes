@@ -1,4 +1,3 @@
-package dsaNotes.DP;
 
 /*
 0-1 knapsack 

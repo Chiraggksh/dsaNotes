@@ -546,3 +546,8 @@ class Solution {
 }
 
  */
+
+/* min insertion to make string palindrome
+
+
+ */
