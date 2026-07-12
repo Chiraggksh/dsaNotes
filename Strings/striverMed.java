@@ -610,3 +610,48 @@ class Solution {
 
 code for another approach
  */
+
+/* count and say function lc 38
+
+class Solution {
+
+    public String rle(String s){
+        StringBuilder sb=new StringBuilder();
+        char ch=s.charAt(0);
+        int count=1;
+
+        int n=s.length();
+        int i=1;
+
+        while(i<n){
+            if(s.charAt(i)==ch){
+                count++;
+                i++;
+            }else{
+                sb.append(Integer.toString(count));
+                sb.append(ch);
+                ch=s.charAt(i);
+                count=1;
+                i++;
+
+            }
+        }
+        sb.append(Integer.toString(count));
+        sb.append(ch);
+
+        return sb.toString();
+    }
+
+
+
+    public String countAndSay(int n) {
+        if(n==1){
+            return "1";
+        }
+        String s=countAndSay(n-1);
+        return rle(s);
+    }
+}
+
+tc: 0(2^n) and sc 0(2^n)
+ */
