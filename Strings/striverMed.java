@@ -548,6 +548,65 @@ class Solution {
  */
 
 /* min insertion to make string palindrome
+ see on dp on strings
+ */
 
+/* lc 165: compare version numbers:
 
+isme bhaijii ek cheez h sikhne ki: whenever u do split(".") iska ek alg meaning hota h regex me it means match every single character takes all so how can i use it for my code?
+so sbko ek separator ki trh manleta h all characters in a string so at the end u get an empty array paiji
+
+regex ke many special symbols hote h for eg: 
+.
+*
++
+?
+[
+]
+(
+)
+
+how to escape them?: for dot we do \. but isse phle \\. krna hota h kyuki java ko lgega separator hmara \. h jbki i want ki separator sirf . hoe so u send as string \\. java converts it into \. agar \\ krtaa to bhi \ ki trhh araa hotaa
+yee kaam hota h mainly  
+
+another approach: jb bhi baantna hoe to tokens mee baantdo
+import krdo import java.util.StringTokenizer;
+
+and then function me StringTokenizer=new StringTokenizer(version,"."); and isme function hota h hasMoreTokens() and tokenizer.nextToken()
+
+import java.util.StringTokenizer;
+class Solution {
+    public int compareVersion(String version1, String version2) {
+        List<String> v1 = getTokens(version1);
+        List<String> v2 = getTokens(version2);
+        
+        int m = v1.size();
+        int n = v2.size();
+        
+        int i = 0;
+        while (i < m || i < n) {
+            int a = i < m ? Integer.parseInt(v1.get(i)) : 0;
+            int b = i < n ? Integer.parseInt(v2.get(i)) : 0;
+            
+            if (a > b)
+                return 1;
+            else if (b > a)
+                return -1;
+            else
+                i++;
+        }
+        return 0;
+    }
+    
+    private List<String> getTokens(String version) {
+        StringTokenizer tokenizer = new StringTokenizer(version, ".");
+        List<String> versionTokens = new ArrayList<>();
+        while (tokenizer.hasMoreTokens()) {
+            versionTokens.add(tokenizer.nextToken());
+        }
+        return versionTokens;
+    }
+}
+
+code for another approach
  */

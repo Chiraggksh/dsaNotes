@@ -141,3 +141,6 @@ protected: accessible within same class and derived class (inheritance se) thats
 perfect encapsulation: sb kch hidden h everything is private but it is difficult to hold convo then 
 private are used only with getter and setter that are publicc --> fyda yee hua ki ek aur layer add krdii either auth, yaa kch bhi jo krna ho
  */
+
+/* all about static knowledge: 
+ */
