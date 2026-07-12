@@ -261,5 +261,88 @@ class Solution {
 }
  */
 
-/*
+/* lc 1312: min insertions to make string palindrome
+
+bhaii one of the approach jo m sochskta hu string a me reverse of a add krdee isse teraaa palindrome bnega hi bnegaa
+but here the question is ki minimum kitnaa bnegaa?
+
+class Solution {
+    public int minInsertions(String s) {
+        int n=s.length();
+        int count=0;
+        int i=0;
+        int j=n-1;
+
+        while(i<j){
+            if(s.charAt(i)==s.charAt(j)){
+                i++;
+                j--;
+            }
+            else{
+                count++;
+                i++;
+            }
+        }
+        return count;
+    }
+}
+
+i thought of this but no vmro zruri ni ki hmeshaa itna min de ans
+
+hence logic is: keep the longest palindromic seq intact jse bhi h --> basically kehrha h longest palindrome bnadoww lcs me longset and then n-that length krdena 
+ajaegaa ans tera huihuihui
+
+means iski recursion upr vale question ki hi trh kch aisii bnegi paiji
+class Solution {
+    public int helper(String s, int i, int j){
+        if(i>j) return 0;
+        if(i==j) return 1;
+
+        if(s.charAt(i)==s.charAt(j)){
+            return 2+helper(s,i+1,j-1);
+        }else{
+            return Math.max(helper(s,i+1,j),helper(s,i,j-1));
+        }
+    }
+    public int minInsertions(String s) {
+        int n=s.length();
+        return n-helper(s,0,n-1);
+    }
+}
+
+so most optimal:
+class Solution {
+
+    public int helper(String s) {
+        int n=s.length();
+        if(n==1) return 1;
+        int next[]=new int[n];
+        int curr[]=new int[n];
+
+        for(int i=n-1;i>=0;i--){
+            curr[i]=1;
+            for(int j=i+1;j<n;j++){
+                if(s.charAt(i)==s.charAt(j)){
+                    curr[j]=2+next[j-1];
+                }else{
+                    curr[j]=Math.max(next[j],curr[j-1]);
+                }   
+            }
+            int temp[]=next;
+            next=curr;
+            curr=temp;
+            Arrays.fill(curr,0);
+        }
+        return next[n-1];
+    }
+
+   
+    public int minInsertions(String s) {
+        int n=s.length();
+        return n-helper(s);
+    }
+}
+
+this is itt paijii main to apnaa lps : longest palindromic sequence concept tha vo agya to ye agya huihuihui
+
  */
