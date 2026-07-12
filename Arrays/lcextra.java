@@ -1561,3 +1561,32 @@ class Solution {
 
 greedy approach use krii
  */
+
+/* rank transform of an array
+
+class Solution {
+    public int[] arrayRankTransform(int[] arr) {
+        int n=arr.length;
+        if(n==0) return arr;
+        int newArr[]=arr.clone();
+        Arrays.sort(newArr);
+        int rank=2;
+        HashMap<Integer,Integer> map=new HashMap<>();
+        map.put(newArr[0],1);
+
+        for(int i=1;i<n;i++){
+            if(newArr[i]==newArr[i-1]) continue;
+            map.put(newArr[i],rank);
+            rank++;
+        }
+        int ans[]=new int[n];
+        for(int j=0;j<n;j++){
+            ans[j]=map.get(arr[j]);
+        }
+
+        return ans;
+    }
+}
+
+isse behtrr ek or approach thi sare elements ka deduplicated and sorted me --> by using treeset and then each assign rank by hashmap and then seedha apna arr me daldee as it is
+ */
