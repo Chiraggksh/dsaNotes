@@ -25,3 +25,90 @@ so basically hmne encapsulate krdiaa properties(data) and behaviour ko ek jagah 
  
 Integer a to Integer datatype h....Student bhi ek class h ek datatypee h isliee kaam ata h
  */
+
+/*  classes, objects, constructors, object lifecycle
+
+ class define krni ati h easyy h just public int variable name...and functions bhi bnaaskte
+ constructor bnana naa bhuljanaa janaab class me normal tune variables bnae, functions bnae and then constructor bhi bnaya so that u can put values and use it anywhere
+
+ constructor tb call hota h jb hum class ka object bnate h ...
+ types: default constructor (by default values garbage set krdeta h) if default use kroge to phle object bnaoo and thenn bdd me values bhroo majorly tb used hota h jb apko pta h ki class bnne k bdd ye ye values aegii koi user se chahie hi ni
+ a.id, a.age, a.name etccc
+ yee thoda lmba tarika hota h hence u can use parametrised constructor instead of default constructor
+
+ new class a=new class(value1, value2, value3) etc based on constructor definition
+
+ jse humne pdha default constructor, parameterised constructor ek orr hota h copy constructor:
+ suppose apne student class ka object bnaya a and u want sari values b me ajae all attributes 
+ copy kesee krege fir?
+
+ Student b=new Student(a); aisa krrskte h butt isme define krna pdegaa phle hi class me similar like other function
+ toh class me ek or constructor bnaoge Student s1 toh bss....this.id=s1.id, this.age=s1.age aise aise krtaaa jaa as simple as thatt bhaiii
+
+ u can have multiple constructors in a class:
+
+ class Student {
+    String name;
+    int age;
+
+    // 1. Default constructor
+    Student() {
+        name = "Unknown";
+        age = 0;
+    }
+
+    // 2. Parameterized constructor
+    Student(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    // 3. Copy constructor
+    Student(Student s) {
+        this.name = s.name;
+        this.age = s.age;
+    }
+
+    void display() {
+        System.out.println(name + " " + age);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student s1 = new Student();                  // Default
+        Student s2 = new Student("Chirag", 21);      // Parameterized
+        Student s3 = new Student(s2);                // Copy
+
+        s1.display(); //Unknown 0
+        s2.display(); //Chirag 21
+        s3.display(); //Chirag 21
+    }
+}
+
+also u can have multiple parametrised constructors: jse jo jo alg alg values leraa ho jsee 
+class Student {
+    String name;
+    int age;
+
+    Student() {
+    }
+
+    Student(String name) {
+        this.name = name;
+    }
+
+    Student(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    Student(Student s) {
+        this.name = s.name;
+        this.age = s.age;
+    }
+}
+
+noww object lifecycle:
+iski bhi lifecycle hoti h new, create, then used, and then after code endds it is dead
+ */
