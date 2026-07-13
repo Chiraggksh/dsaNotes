@@ -1590,3 +1590,121 @@ class Solution {
 
 isse behtrr ek or approach thi sare elements ka deduplicated and sorted me --> by using treeset and then each assign rank by hashmap and then seedha apna arr me daldee as it is
  */
+
+/* lc 1291: sequential digits:
+
+class Solution {
+
+    public int[] numDigits(int num){
+        int count=0;
+        int firstDigit=0;
+        while(num!=0){
+            firstDigit=num;
+            num=num/10;
+            count++;
+        }
+        return new int[]{count,firstDigit};
+    }
+
+    public int computeSeq(int start, int length){
+        int ans=0;
+        int ctr=start;
+        while(length!=0){
+            ans=ans*10+ctr;
+            ctr++;
+            length--;
+        }
+        return ans;
+    }
+
+    public List<Integer> sequentialDigits(int low, int high) {
+        int arr1[]=numDigits(low);
+        int n1=arr1[0];
+        int n1First=arr1[1];
+        int arr2[]=numDigits(high);
+        int n2=arr2[0];
+        int n2First=arr2[1];
+        List<Integer> ans=new ArrayList<>();
+
+        for(int i=n1;i<=n2;i++){
+            int j=(i==n1)? n1First:1;
+            while(j<=10-i){
+                int n=computeSeq(j,i);
+                if(n<low){
+                    j++;
+                    continue;
+                }
+                else if(n>high) break;
+                else{
+                    ans.add(n);
+                }
+                j++;
+            }
+        }
+        return ans;
+        
+    }
+}
+
+ye rhi meri approach
+
+another: string lelo "1 to 9" and then sliding window appraoch
+
+another respectful approach jisme numbers jaisa ho or pattern bnana ho jse phone number ya kch
+bhaiii simple queue me daldo 1-8 (9 kyuki ans ni la skta) and then 1 se 12 (based on last digit), 2 se 23 etc esee bnaaskte ho if last digit 9 to rehneedenaaa 
+iski tc 0(n) and sc0(n)
+
+public class Solution {
+    public List<Integer> sequentialDigits(int low, int high) {
+        Queue<Integer> queue = new LinkedList<>();
+        for (int i = 1; i <= 8; i++) {
+            queue.offer(i);
+        }
+
+        List<Integer> result = new ArrayList<>();
+
+        while (!queue.isEmpty()) {
+            int temp = queue.poll();
+
+            if (temp >= low && temp <= high) {
+                result.add(temp);
+            }
+
+            int lastDigit = temp % 10;
+            if (lastDigit + 1 <= 9) {
+                queue.offer(temp * 10 + (lastDigit + 1));
+            }
+        }
+
+        return result;
+    }
+}
+
+another bhai bhaii approach
+public class Solution {
+    public List<Integer> sequentialDigits(int low, int high) {
+        List<Integer> allPossible = List.of(12, 23, 34, 45, 56, 67, 78, 89,
+                                           123, 234, 345, 456, 567, 678, 789,
+                                           1234, 2345, 3456, 4567, 5678, 6789,
+                                           12345, 23456, 34567, 45678, 56789,
+                                           123456, 234567, 345678, 456789,
+                                           1234567, 2345678, 3456789,
+                                           12345678, 23456789,
+                                           123456789);
+
+        List<Integer> result = new ArrayList<>();
+
+        int n = allPossible.size();
+
+        for (int i = 0; i < n; i++) {
+            if (allPossible.get(i) < low) continue;
+
+            if (allPossible.get(i) > high) break;
+
+            result.add(allPossible.get(i));
+        }
+        return result;
+    }
+}
+
+ */
