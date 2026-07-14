@@ -182,3 +182,227 @@ bss yee chnage kia ki boolean ki jagah Boolean use kia thats itt isse null bhi d
 and hrr idx ko solve krne ke lieee we needed 0(n) isiliee n*n means n^2 hgyaa yee and with this substring b lgri to overall 0(n^3)
 
  */
+
+/* lc 3336: find number of sub with equal gcd
+
+bhaii simple si baat h terko elements yaa to seq 1 me dalne h ya seq 2 mee and yaa fir nii dalnee so 3 options h ....for every idx so jaha kahi bhi options ajaee dimaag ghum jana chahiee ki aree ye to recursion se hogaaa
+too bss teeno option krtee jao jse hi end element p ajate ho just check ki khali ni h seq1 and seq 2 and then gcd dkhlenaa ki kaisa h kaisaa ni
+
+store krne ki zrurt b ni hme to seedha gcd chahiee naa bhaiii'
+tohhh meree bhaii main approach yehi hogii: recursion lgaa normal and isko memoise bhi krrskta h tu heina 
+
+hence recursion code://
+
+class Solution {
+    public int gcd(int a, int b){
+        while(b!=0){
+            int temp=b;
+            b=a%b;
+            a=temp;
+        }
+        return a;
+    }
+
+    public int helper(int nums[],int idx, int first, int second){
+        if(idx==nums.length){
+            if(first!=0 && second!=0 && first==second){
+                return 1;
+            }else{
+                return 0;
+            }
+        }
+        int count=0;
+        count+=helper(nums,idx+1,first,second);
+        count+=helper(nums,idx+1,gcd(first,nums[idx]),second);
+        count+=helper(nums,idx+1,first,gcd(second,nums[idx]));
+        return count;
+    }
+    public int subsequencePairCount(int[] nums) {
+        return helper(nums,0,0,0);
+        
+    }
+}
+
+subseq ki btt h tooo memoise bhi krrskta h 3 cheeze change hori h:
+
+memoise:
+class Solution {
+    int dp[][][]=new int[201][201][201];
+    int mod=(int) 1e9+7;
+
+    public int gcd(int a, int b){
+        while(b!=0){
+            int temp=b;
+            b=a%b;
+            a=temp;
+        }
+        return a;
+    }
+
+    public int helper(int nums[],int idx, int first, int second){
+        if(idx==nums.length){
+            if(first!=0 && second!=0 && first==second){
+                return 1;
+            }else{
+                return 0;
+            }
+        }
+        if(dp[idx][first][second]!=-1){
+            return dp[idx][first][second];
+        }
+        int count=0;
+        count+=helper(nums,idx+1,first,second)%mod;
+        count+=helper(nums,idx+1,gcd(first,nums[idx]),second)%mod;
+        count+=helper(nums,idx+1,first,gcd(second,nums[idx]))%mod;
+        return dp[idx][first][second]=(count%mod);
+    }
+    public int subsequencePairCount(int[] nums) {
+        for(int i=0;i<dp.length;i++){
+            for(int a[]:dp[i]){
+                Arrays.fill(a,-1);
+            }
+        }
+        return helper(nums,0,0,0);
+        
+    }
+}
+
+ye tle dera tha hence optimised approach
+class Solution {
+    int dp[][][];
+    int mod=(int) 1e9+7;
+
+    public int gcd(int a, int b){
+        while(b!=0){
+            int temp=b;
+            b=a%b;
+            a=temp;
+        }
+        return a;
+    }
+
+    public int helper(int nums[],int idx, int first, int second){
+        if(idx==nums.length){
+            if(first!=0 && second!=0 && first==second){
+                return 1;
+            }else{
+                return 0;
+            }
+        }
+        if(dp[idx][first][second]!=-1){
+            return dp[idx][first][second];
+        }
+        long count=0;
+        count=(count+helper(nums,idx+1,first,second))%mod;
+        count=(count+helper(nums,idx+1,gcd(first,nums[idx]),second))%mod;
+        count=(count+helper(nums,idx+1,first,gcd(second,nums[idx])))%mod;
+        return dp[idx][first][second]=(int)count;
+    }
+    public int subsequencePairCount(int[] nums) {
+        int maxValue=Arrays.stream(nums).max().getAsInt();
+        int n=nums.length;
+        dp=new int[n+1][maxValue+1][maxValue+1];
+        for(int i=0;i<dp.length;i++){
+            for(int a[]:dp[i]){
+                Arrays.fill(a,-1);
+            }
+        }
+        return helper(nums,0,0,0);
+        
+    }
+}
+
+bottom up approach:
+ dp[n+1][maxValue+1][maxValue+1] bhi leeskte ho vaiii
+tc: n*maxEl*maxEl;
+
+class Solution {
+    int dp[][][];
+    int mod=(int) 1e9+7;
+
+    public int gcd(int a, int b){
+        while(b!=0){
+            int temp=b;
+            b=a%b;
+            a=temp;
+        }
+        return a;
+    }
+    public int subsequencePairCount(int[] nums) {
+        int maxValue=Arrays.stream(nums).max().getAsInt();
+        int n=nums.length;
+        dp=new int[n+1][maxValue+1][maxValue+1];
+        for(int i=0;i<=maxValue;i++){
+            for(int j=0;j<=maxValue;j++){
+                if(i!=0 && j!=0 && i==j) dp[n][i][j]=1;
+                else dp[n][i][j]=0;
+            }
+        }
+
+        for(int i=n-1;i>=0;i--){
+            for(int j=maxValue;j>=0;j--){
+                for(int k=maxValue;k>=0;k--){
+                    long count=0;
+                    count=(count+dp[i+1][j][k])%mod;
+                    count=(count+dp[i+1][gcd(nums[i],j)][k])%mod;
+                    count=(count+dp[i+1][j][gcd(nums[i],k)])%mod;
+                    dp[i][j][k]=(int) count;
+
+                }
+            }
+        }
+        return dp[0][0][0];
+        
+    }
+}
+
+teesra approach bhi h janaab iskaa:
+improving bottom up:
+
+jb b t[i][first][second] nikaalre hooo i+1 se to vahi space optimised approach bhaii
+
+class Solution {
+    int next[][];
+    int mod=(int) 1e9+7;
+
+    public int gcd(int a, int b){
+        while(b!=0){
+            int temp=b;
+            b=a%b;
+            a=temp;
+        }
+        return a;
+    }
+    public int subsequencePairCount(int[] nums) {
+        int maxValue=Arrays.stream(nums).max().getAsInt();
+        int n=nums.length;
+        next=new int[maxValue+1][maxValue+1];
+
+        for(int i=0;i<=maxValue;i++){
+            for(int j=0;j<=maxValue;j++){
+                if(i!=0 && j!=0 && i==j) next[i][j]=1;
+                else next[i][j]=0;
+            }
+        }
+
+        for(int i=n-1;i>=0;i--){
+            int curr[][]=new int[maxValue+1][maxValue+1];
+            for(int j=maxValue;j>=0;j--){
+                for(int k=maxValue;k>=0;k--){
+                    long count=0;
+                    count=(count+next[j][k])%mod;
+                    count=(count+next[gcd(nums[i],j)][k])%mod;
+                    count=(count+next[j][gcd(nums[i],k)])%mod;
+                    curr[j][k]=(int) count;
+
+                }
+            }
+            next=curr;
+
+
+        }
+        return next[0][0];
+        
+    }
+}
+ */
