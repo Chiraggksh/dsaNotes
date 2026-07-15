@@ -322,5 +322,42 @@ yeee sb the mode of inheritance....now seekhte h types of inheritance:
 advantage kya huaa in sbka: reusable, code modification (changes localise hoga....normal ek cheez kro baaki dikkt ni aegi), extensibility, data hiding bhi krr skte h ki inherit hi naa ho
 
 now implementing inheritance in java:
+java doesnot provide specifiers for mode of inheritance and no multiple inheritance
 
+class A extends B{} aisaa kch codeee --> keyword is "extends"
+
+java kaa hrr ek folder package hojata h -> usme alg alg classes hojate h so class bnaliaa Vehicle.java and class bnaiii
+now new class public class Car extends Vehicle{} aisa kchh bss isme new new properties rkhdoww bhaijiii
+constructor b class me bhi bnegaa bhaijiii car(name,model,tyres,doors) etcc isme kch arguments vehicle class bhi h....
+
+ab car ka constructor likhree h...(jisme new cheeze sirf no of doors, and transmission type thi) toh jo baaki values bhjre h to parent class vo kse bhjege?
+by super keyword: (refers to the instance of its immediate parent, invoke constructor of parent (method))
+
+toh constructor me super(name,model,noOfTyres); yee hochuka h constructor and then next line me this.doors and this.transmission type
+NOTE: super hmesha pehli line honi chahieee hierarchy ways mee daldoo
+
+toh super(a,b,c) aisa kch krra hu means m base class ka constructor call krra hu...nd if i do super.startEngine() means mne method invoke kia h as simple as that
+
+# java me access specifiers ka usee krrskte h hum : it is used
+
+public : if koi bhi method/ variable h to same(same class, sub class, non sub class (jse main me b to hota hi h puddu)) and diff package(sub class, non sub class) me use hoga
+private: sirf khudki class me baaki me no
+protected: sirf same package ke(class, sub class, non class me) and diff package ke (sub class me)
+default: sirff same package me use hoga (class, subclass, non class) thatss itt diff package me noo wayy
+
+dusre package me jana h to import Transport.*; aisa krna pdegaa 
+
+esehi aap types of inheritance bhi implement krskte ho using extends
+bsss multiple inheritance is doing using interface method kyuki suppose 2 func h fun, fun a and b class ke dono hi public, to c child class kiska fun uthaee...a ka ya b kaa hence vo natively jhanjhat me pdta hi ni h
+
+multiple inheritance ka workaround kch aisa h ki: class A extends B implements C, D{} extend sirf ek hi class ko krra h chupke se baaki b usee krlega huihuihui
+interface basically methods without body
+
+interface Project{
+   void TeamLead(); //bsss ese hi implemented hota h yeee sirf function dalte h interface me  
+}
+
+variable D me dalskte h  and function body bhi same child class me dalskte ho
+
+baaki ek brr check krkeee bhi dkhlegee msttt
  */
