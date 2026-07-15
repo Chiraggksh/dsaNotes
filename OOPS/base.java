@@ -1,6 +1,8 @@
 
 /* why oops?
 
+SHORT NOTES FOR PARA: functional prog: what, why bad, other way: benefit (4 pillars), overall idea of class and object
+
 bhaiii sbse phle chlti thi functional programming ki veriables and functions declare kie and then u just pass it to other functions and so on
 but lemme give u a scenario for eg u need to make a system jisme 100 ya lakhs of students ho sbki id, subjects, properties, behaviour and something to hide
 
@@ -27,6 +29,8 @@ Integer a to Integer datatype h....Student bhi ek class h ek datatypee h isliee 
  */
 
 /*  classes, objects, constructors, object lifecycle
+
+SHORT NOTES FOR PARA: implementation of class, objects, constructor, types 3, lifecycle
 
  class define krni ati h easyy h just public int variable name...and functions bhi bnaaskte
  constructor bnana naa bhuljanaa janaab class me normal tune variables bnae, functions bnae and then constructor bhi bnaya so that u can put values and use it anywhere
@@ -115,6 +119,8 @@ iski bhi lifecycle hoti h new, create, then used, and then after code endds it i
 
 /* Encapsulation in java
 
+SHORT NOTES FOR PARA: encapsulation, need, access modifiers, getters and setters
+
 4 pillars hote h encapsulation, inheritance, polymorphism and abstraction
 
 first is encapsulation: binds data and methods in a class...alg alg honge to no significance, sath milte hi ek identity bnjate h ek bnjatee h yee
@@ -143,6 +149,8 @@ private are used only with getter and setter that are publicc --> fyda yee hua k
  */
 
 /* all about static knowledge: 
+
+SHORT NOTES FOR PARA: static meaning, need, access, methods, inner class etc
 
 static basically mtlb ye h bhaiii jahaa bhi static lggya na now the member belongs to class itself not to individual objects
 are basically abhi tk tu new new individual objects bnara tha na? Student a =new Student (a,b,c) agar mne class me static string d krr rkhi hoo toh d ki new copy ni bnti 
@@ -280,6 +288,9 @@ If it's shared by every object or can work without an object, use static.
 
 /* Inheritance full
 
+SHORT NOTES FOR PARA: what, why, generalisation, specialisation, need, modes of inheritance (c++ and how in java), types of inheritance, implementation (extends),
+                      super in constructor, 
+
 meaning u inherit properties and behaviour from parents
 inheritance mtlb kch properties inherit andd kchh khudki bhi extra properties hoti h called child class, sub class
 
@@ -356,8 +367,20 @@ interface basically methods without body
 interface Project{
    void TeamLead(); //bsss ese hi implemented hota h yeee sirf function dalte h interface me  
 }
+   
+one more eg new file bnao and 
+interface Scholar{
+    public void research();
+    public void toppingexam();
+}
 
 variable D me dalskte h  and function body bhi same child class me dalskte ho
 
 baaki ek brr check krkeee bhi dkhlegee msttt
+
+check TEST.java for implementation work
+ */
+
+/* Polymorphism
+
  */
