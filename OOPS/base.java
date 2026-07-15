@@ -143,4 +143,137 @@ private are used only with getter and setter that are publicc --> fyda yee hua k
  */
 
 /* all about static knowledge: 
+
+static basically mtlb ye h bhaiii jahaa bhi static lggya na now the member belongs to class itself not to individual objects
+are basically abhi tk tu new new individual objects bnara tha na? Student a =new Student (a,b,c) agar mne class me static string d krr rkhi hoo toh d ki new copy ni bnti 
+memory me it is just refereennced everywheree so yes there is d but onlyy once hence it belongs to class and not objects
+
+fyda:
+change krdia to?: now yahi to fydaaa h bhaiji ek value change krni h bss baki khud sort hojaegiii if u do Student.college="" to hrr object ki change hojaegiii yee
+
+where it is used:
+variables, methods, nested class, blocks
+not allowed on top level class, constructors, local variables
+
+1) USING STATIC VARIABLES
+
+class Student{
+
+    String name;
+    static String college = "VIPS";
+}
+
+Student s1 = new Student();
+Student s2 = new Student();
+
+s1.name = "Rahul";
+s2.name = "Aman";
+
+System.out.println(s1.college); //VIPS
+System.out.println(s2.college); //VIPS
+
+output hmesha yee aegaa
+variables me kch use cases h : jseee eg 10 crore users h mjhe pta h company name same hi hoga sbka: to seedha static bnado usey
+okay one more ek counter bhi bnaskte jb jb object bnare h constructor me counter++ hora h by that way, jb jb object bnega same counter use hoga and we can get its value ki total kitne vo bngyeee
+hence again it doesnot belong to object rather class
+
+best way access krna ho to Student.college not s1.college tho java allow krdeta h so no issuess
+
+2) STATIC METHOD:
+bhaii methods bhi static hoskte h : just example du too jo bhi abtk tuu Arrays.sort, math.sqrt, normal krra h naa yee sare static h kyuki tjhee koi object bnane ki zrurt ni pdi seedha class se hi krlia
+kyuki koi alg data to lee ni rhaa simple si btt h ek hi cheez h jisko lkee kam krre h hum...
+
+jb object ka data chahie hi ni to waste hi heina, seedha static bnado function ko bhi
+
+can static methods access static variables?: hell yeah kyuki dono class ko hi belong krte h
+can static methods access non static variables? noooo bhaiii tjhe kse pta hoga ki jo name h vo kis student ka h hence u cant
+
+class Student{
+
+    String name;
+
+    static void display(){
+        System.out.println(name);
+    }
+}
+
+ye h na compile error dedegaa kyuki how would u knoww name kis object ka h 
+
+iska solution ye h ki object argument me bhjdo like this
+static void display(Student s){
+    System.out.println(s.name);
+}
+
+can static methods call non static methods? no again same btt konsa object call kre?
+
+can non static methods access static members? yess bhaii vo to class ke hi h vo chal jaegaa
+
+one question: why main is static: jvm jb run krta h no object exists, it just don Main.main() that itt agar yee static ni hota to ese krta jvm
+
+Main m = new Main();
+m.main();
+
+but create kaun krega object internally? aap to kroge ni heina islie main must be static 
+
+
+3) ek STATIC BLOCK naam ki cheez bhi hotii h
+it is a block that runs only once.....
+
+class Test{
+
+    static{
+
+        System.out.println("Static Block");
+    }
+
+    public static void main(String[] args){
+
+        System.out.println("Main");
+    }
+}
+
+why: static block tb execute hota h jb class load hori hoti h
+practical use: load configuration, db driver, initialise static variables, read files,
+
+4) static nested class
+
+
+class Outer{
+
+    static class Inner{
+
+    }
+}
+
+toh ab isko tu ese bnaega:
+Outer.Inner obj = new Outer.Inner();
+
+no need to Outer.Inner obj = new Outer.Inner();
+
+agar dono classes static ni hoti toh tu kch ese likhta
+
+Outer o = new Outer();
+Outer.Inner i = o.new Inner();
+
+can also be used in static imports ki Math.sqrt ki jagah sqrt krdu
+
+some counter qs: can constructors be static? no kyuki vo to object bnate h na bhaii vo ksee hoskte h
+can top level class be static? nooo konsi classs ko belong kraega?
+can local variable be static? noo kyuki unka scope locally hi hota h not for whole class islie fydaa ni
+can static method use this and super? no kyuki ye to object ko uska reference batate h na ki ye parent h ye object h how would u know
+
+Scanner sc = new Scanner(System.in);
+
+sc.nextInt(); one more eg
+
+static polymorphism: u cant override a static method kyuki unka reference class a hi hoga nd not class b
+
+A simple rule that works almost every time
+
+Ask yourself this question:
+
+"Does this piece of data or behavior belong to each individual object, or is it common to the entire class?"
+
+If it belongs to each object, don't use static.
+If it's shared by every object or can work without an object, use static.
  */
