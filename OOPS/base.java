@@ -28,7 +28,7 @@ so basically hmne encapsulate krdiaa properties(data) and behaviour ko ek jagah 
 Integer a to Integer datatype h....Student bhi ek class h ek datatypee h isliee kaam ata h
  */
 
-/*  classes, objects, constructors, object lifecycle
+/* classes, objects, constructors, object lifecycle
 
 SHORT NOTES FOR PARA: implementation of class, objects, constructor, types 3, lifecycle
 
@@ -382,5 +382,46 @@ check TEST.java for implementation work
  */
 
 /* Polymorphism
+
+basically mtlb many forms, koi bndaa husband h, beta bhi h, bccha bhi h diff forms, diff behaviour 
+naam vahi h forms alg h
+
+function that work in diff ways based on object it is acting upon ya fir actual need: ki mtlb overall work kse kregaaa
+or in other terms phenomenon that allows objects to have diff forms and behaviour
+
+2 types: run time (dynamic) and compile time (static)
+
+compile time : 2 types: method overloading, operator overloading
+
+method overloading: mtlb ek class me multiple methods but naam same h but argument count alg, argument type algg aisa hoskta h -- tb kehte h function overloading
+
+operator overloading: (c++ me user defined operator overloading allowed hoti h)...java doesnot provide this but yess internally overloads certain operator: jse + (str b concatenate krdega, int bhi , double bhi and so on)
+
+static valaa compile time pe (jb byte code bnare hoge) tbhi pta chlgya hoga ki polymorphic h
+now lets talk about run time polymorphism: (jb actual code run hora h tb ka decision)
+
+1) function overriding: jb koi subclass inherit krti h to same function hoee to @Override krkee hum krrskte h apna kaam new function lgaa skte h uski definition algg rkhskte h bss function se phle @Override krdena
+   basically function same hi h, bss body (definition) alg alggg hogyii h hence this is also a polymorphic behaviour 
+
+2) isse orr bdi cheez is dynamic method dispatch (upcasting too) jo bht jagah usee hoti h
+   suppose method bnaya doDrawing bhaii ek generic function h yee like jo lega argument me shape s and then defintion me krdega s.draw();
+   now m main function me jake call krta hu isey with c toh kyaa ye chelga? are ofc chlega yrrr subclas bhi to parent ka hi signature flw krti h so no error but function ko pta lgjaegaa bhai yee to circle draw krne ko bolraa h
+   to circle draww hoga 
+
+   to mtlb aapne upcast krdiaa basically toh function ka polymorphism hojata
+   superclass reference variable can refer to subclass object and dynamic dispatch is used to resolve the called method at runtime
+   this is called upcast kyuki circle c ab shape s me badal chuka h
+
+   toh kya hum downcast bhi krrskte h? means child ka reference is pointing to parent?
+   hoskta h but kmm use hotaaa h
+
+   code appraoch: consider shape has child circle and rectangle
+
+   genericFunction(shape s){   //if i call with genericFunction(c) to bhi chlega but circle draw hogaaa
+    s.draw();
+    Circle c=(Circle)s;
+    c.draw(); --> to bhi chljaega in downcasting but yee generic ni rhega tbbb
+   }
+
 
  */
