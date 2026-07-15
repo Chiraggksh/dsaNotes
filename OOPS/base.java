@@ -276,4 +276,51 @@ Ask yourself this question:
 
 If it belongs to each object, don't use static.
 If it's shared by every object or can work without an object, use static.
+*/
+
+/* Inheritance full
+
+meaning u inherit properties and behaviour from parents
+inheritance mtlb kch properties inherit andd kchh khudki bhi extra properties hoti h called child class, sub class
+
+when inheritance? bookish "is a relationship" jb koi family tree ki trh hierarchy hori ho then you can use inheritance
+
+ab kch tagde example deta hu when can inheritance be used?
+1) agar jse employee maangement system h jisme name, age, id h sb employee ki ab emplyee developer bhi hoskta , manager bhi and ceo bhi and unke orr bhi properties and functions hosktaa
+toh rather than duplicating of info ki brr brr same cheez isse behtrr aisa krloo naa....ki ek base parent class employee bnalo and then extend krre ho developer, manager , ceo class and unke apne new functions and properties bhi ho
+fydaa acha hojaegaa
+
+2) eg account ki basic parent class and uske more savings account ke alg functions, current ke algg and so on
+
+jahaa ap generalise krr pare ho means vo parent class h hence overall GENERALISATION and SPECIALISATION term ajatii h
+generalisation bhi abstraction hi h basically
+
+need mjhe pta h kyu h kyuki: duplication brr brr ni krni pdegi... 
+hum define bhi krr skte h kitne attributes and functions child me jane chahiee kitne ni...
+
+MODE of inheritance:
+in class diagram: + public, - private, #protected aisaa bnaskte h
+
+private variables and private sb inherit ni hotii, protected mee yes subchild leeskti h and public bhi hrr jagah used
+protected main me use ni hogaa....private ki trh hi use hogaa 
+
+protected apko encapsulation (security) bhi dedega and then inheritance bhi dedegaa....
+
+c++ specific mode of inheritance:
+base me if pvt h and mode is pvt to no, protect no, public no
+base protected pvt me pct scope, protected, public
+protected base class me pvt, protected, protected aisa hojaegaa
+
+yeee sb the mode of inheritance....now seekhte h types of inheritance:
+
+1) single level: a->b bnrraa ho
+2) multi level: a->b->c aisa kch bnra ho
+3) hierarchial : class a se class b and class c bnra ho a->b and a->c
+4) multiple : class c made from class a and class b both (java me khudse ni hoti toh hm akkal lgake bnatee h)
+5) hybrid : multiple bhi ho and hierarchical bhi ho mixture ho ki a se bnra ho b and c and b and c se milke bnra ho d aisa kchh
+
+advantage kya huaa in sbka: reusable, code modification (changes localise hoga....normal ek cheez kro baaki dikkt ni aegi), extensibility, data hiding bhi krr skte h ki inherit hi naa ho
+
+now implementing inheritance in java:
+
  */
