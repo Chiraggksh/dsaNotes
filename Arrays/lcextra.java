@@ -977,6 +977,12 @@ yee bht hi genwin approach thi mann but thinkk whyy and how did we do this? dekh
 ki nums[idx] aisa kch hoskta h kya....hmne bhi vse hi socha ki agar duplicate ni honge to alg alg number point krre hongee kbhi same idx ni aegaa.....but if duplicate honge toh same idx aegaa
 we are waiting for that ....the moment yee equal hojaege means cycle exists then again we will do normal like tortoise nd hare method approach jo hme duplicate elemtn btadegiii good appraoch
 
+more explanation: eg 1,3,4,2,2 h agar isko array ki tarah na dkhe and index pointers ki tarah dkhe to 3 also points to 2 and 4 also points to 2 heinaa so if ll ki trh imagine kre to 2-> 4 and 4-> 2 hence cycle si bnri h
+and cycle why? ek cheez pkki h (only 1 duplicates, n+1 node h and values only 1 to n) so one thing clear if we consider that as linked list then cycle exists....now we did fast and slow meeting points
+fast moves 2x and slow moves x so eventually ek jagah meet krjaegee but that point need to necessarily duplicate to aap again...start se start krkee meeting point nikaal dogeee
+
+linked list me the first common node is duplicate value in cycle
+so overall summary: mne phle indexes dkhe duplicate hore and range me h means ek number p 2 brr point krega means cycle and then i did finding starting point of that cycle
  */
 
 /* unique paths: lc 62
@@ -1709,3 +1715,11 @@ public class Solution {
 
  */
 
+/* lc 3499 maximise active sessions with trade 1
+
+bhaii simple si good approachh ye toh: apko array di hui h simple si btt jitne zero aaare h left and right me unko count krloo... consequtive
+left zero array and right zero array ni chlegii bhaiii
+simple zero count krlow jse 2,4,5,7 aisa kch and max pair sum nikaal lo kyuki inke beech me 1 hoga hi...phle inka max pair sum nikaal lo and then max pair sum jisme ara ho vo nikaal lenaa
+
+
+ */
