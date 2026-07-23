@@ -223,3 +223,120 @@ class Solution {
     }
 }
  */
+
+/* lc 49: group anagrams:
+
+bro i did this approach sb pass bhi hgyaa but tle agya end me
+
+class Solution {
+    public boolean check(String a, String b){
+        int arr[]=new int[26];
+        for(int i=0;i<a.length();i++){
+            char ch=a.charAt(i);
+            arr[ch-'a']++;
+        }
+        for(int i=0;i<b.length();i++){
+            char ch=b.charAt(i);
+            arr[ch-'a']--;
+        }
+
+        boolean allZeroes=Arrays.stream(arr).allMatch(el-> el==0);
+        return allZeroes;
+    }
+
+    public List<List<String>> groupAnagrams(String[] strs) {
+        List<List<String>> ans=new ArrayList<>();
+        int n=strs.length;
+        int vis[]=new int[n];
+
+        for(int i=0;i<n;i++){
+            if(vis[i]==1) continue;
+            List<String> temp=new ArrayList<>();
+            for(int j=0;j<n;j++){
+                if(vis[j]!=1 && check(strs[i],strs[j])){
+                    vis[j]=1;
+                    temp.add(strs[j]);
+
+                }
+            }
+            ans.add(temp);
+        }
+
+        return ans;
+    }
+}
+
+now :
+another approach
+
+with sorting: jitni bhi string words h unkoo sort krlow...normal map leleo....string mapping to vector of strings and bss answer me dalte rhoo
+but iski tc bdh jaegi if n elements to sorting n*mlogm hojaega....and
+
+//T.C : O(n*klog(k))  (n = size of input, k = maximum length of a string in the input vector)
+//S.C : O(n*k)
+class Solution {
+    public List<List<String>> groupAnagrams(String[] strs) {
+        Map<String, List<String>> map = new HashMap<>();
+
+        for (String str : strs) {
+            char[] charArray = str.toCharArray();
+            Arrays.sort(charArray);
+            String sortedStr = new String(charArray);
+
+            if (!map.containsKey(sortedStr)) {
+                map.put(sortedStr, new ArrayList<>());
+            }
+
+            map.get(sortedStr).add(str);
+        }
+
+        return new ArrayList<>(map.values());
+    }
+}
+
+//without sorting: tc will be n*k(max size of word)
+bhai simple si btt main sorting me hi dikkt hori h naa to apna 26 size ka array populate kro and then traverse from beginning to sort thats it no?
+
+class Solution {
+    public String getSorted(String s){
+        int arr[]=new int[26];
+        for(int i=0;i<s.length();i++){
+            char ch=s.charAt(i);
+            arr[ch-'a']++;
+        }
+
+        StringBuilder sb=new StringBuilder();
+        for(int i=0;i<26;i++){
+            for(int j=0;j<arr[i];j++){
+                sb.append((char)(i+'a'));
+            }
+        }
+
+        return sb.toString();
+
+    }
+
+    public List<List<String>> groupAnagrams(String[] strs) {
+        HashMap<String,List<String>> map=new HashMap<>();
+
+        for(String s: strs){
+            String s1=getSorted(s);
+            if(!map.containsKey(s1)){
+                map.put(s1,new ArrayList<>());
+            }
+            map.get(s1).add(s);
+        }
+
+        return new ArrayList<>(map.values());
+
+    }
+}
+
+//one more thing aap ye last loop ese bhi likhskte thee
+for (int i = 0; i < 26; i++) {
+            if (count[i] > 0) {
+                newS.append(String.valueOf((char) (i + 'a')).repeat(count[i]));
+            }
+        }
+
+ */
