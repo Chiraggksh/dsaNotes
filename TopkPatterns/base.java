@@ -44,3 +44,95 @@ aisa kchhh
 check: avoiding all possibility, can heap help, you only care about next best thats it not all
   
  */
+
+/* lc 373: find k pairs with smallest sums
+
+brute approach:
+generate krow all and then store and then sort and then find top k smallest etcc
+
+
+optimal appraoch:
+my approach haa good observation actually i was doing this 
+
+class Solution {
+    class Triplet{
+        int sum;
+        int a;
+        int b;
+
+        public Triplet(int sum, int a, int b){
+            this.sum=sum;
+            this.a=a;
+            this.b=b;
+        }
+    }
+
+    public List<List<Integer>> kSmallestPairs(int[] nums1, int[] nums2, int k) {
+        List<List<Integer>> ans=new ArrayList<>();
+        int n=nums1.length;
+        int m=nums2.length;
+        PriorityQueue<Triplet> pq=new PriorityQueue<>((a,b)-> a.sum-b.sum); //iski jagah we can use (a,b)-> Integer.compare(a.sum-b.sum) or Comparator.comparingInt(x->x.sum) aisaa kchhh
+        pq.add(new Triplet(nums1[0]+nums2[0], 0,0));
+
+        while(!pq.isEmpty()){
+            Triplet t=pq.poll();
+            int sum=t.sum;
+            int a=t.a;
+            int b=t.b;
+
+            if(a<n-1){
+                int sum1=nums1[a+1]+nums2[b];
+                pq.add(new Triplet(sum1,a+1,b));
+            }
+            if(b<m-1){
+                int sum2=nums1[a]+nums2[b+1];
+                pq.add(new Triplet(sum2,a,b+1));
+            }
+            List<Integer> temp=new ArrayList<>();
+            temp.add(nums1[a]);
+            temp.add(nums2[b]);
+            ans.add(temp);
+            if(ans.size()==k) break;
+
+        }
+        return ans;
+
+    }
+}
+
+but isme brr brr same cheezeee jari thi eg 
+You start with
+
+(0,0)
+
+From (0,0) you insert
+
+(1,0)
+(0,1)
+
+Now suppose (0,1) is popped.
+
+It inserts
+
+(1,1)
+
+Later (1,0) is popped.
+
+It also inserts
+
+(1,1)
+
+So (1,1) is inserted twice.
+
+ab iska solution ye hoskta h ki either i use visited array: to check (but isme memory limit aari h yaa fir single pass kaa dhyan rkhu, 0,0..1,0 pure array1 daldo and array 2 j+1 add krte rhoww aisa kch?)
+
+1) visited array ki dikkt thi naa: n*m hora tha to memory limit ara tha abe bhaii set me krlee store thats itt... no? set me pair to store ni krrskta as vo alg object smjhegaa so do one thing: code bnale khudsee
+i first used 10 but vo work ni kiaa but m work krgya whyy?
+
+are bhaii simple si baat tu a*10+b krra h for getting unique values heinaa but b tb tk unique dega jb tk tera b less than 10 h again jse hi 10 se bda hua to sari calculation bigad jayegiiii heinaa and then againn sbb vahi same values aegii
+hme aisa chahieee ki b see bdaa ho taki sari values alg aee....b se bdaa apna m rhaa usse bda to b hogaaa ni heinaa so bss sortedd yahi tha hmaraa kaam janaab 
+
+2) add all nums1 elements and just do i,j+1 to avoid duplicates this is another appraoch
+
+
+ */
