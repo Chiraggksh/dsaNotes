@@ -1721,5 +1721,93 @@ bhaii simple si good approachh ye toh: apko array di hui h simple si btt jitne z
 left zero array and right zero array ni chlegii bhaiii
 simple zero count krlow jse 2,4,5,7 aisa kch and max pair sum nikaal lo kyuki inke beech me 1 hoga hi...phle inka max pair sum nikaal lo and then max pair sum jisme ara ho vo nikaal lenaa
 
+class Solution {
+    public int maxActiveSectionsAfterTrade(String s) {
+        int ones=0;
+        List<Integer> list=new ArrayList<>();
+
+        int count0=0;
+        for(int i=0;i<s.length();i++){
+            char ch=s.charAt(i);
+            if(ch=='0'){
+                count0++;
+            }else{
+                ones++;
+                if(count0==0) continue;
+                list.add(count0);
+                count0=0;
+            }
+        }
+        if(count0>0) list.add(count0);
+
+        if(list.size()<=1) return ones;
+
+        int maxSum=0;
+        for(int i=1;i<list.size();i++){
+            maxSum=Math.max(maxSum, list.get(i-1)+list.get(i));
+        }
+
+        return maxSum+ones;
+    }
+}
+
+ */
+
+/* lc 3513: number of unique xor triplets
+
+brute to chlegaa ni bhaiii hence possible triplets wont workk heree
+
+observation: ek ek krkeee n ki values check kroww, 1,2,3,4,5 and anss dkhoo jse jsee aage bdhoge ans would be in 2^k somethingg 3 k baad nearest 2 ka value
+hence it boils down to find the nearest value of 2^n
+
+bs exception h n=1 and n=2 mee ans would be 1 and 2 jb n=3 hoga tb actual kaam shuru hoga: 
+
+ye to pattern hoga but behind the scenes bhi dkhloww ek brr:
+jb bhi 1 to n hojatiii h toh xor hmesha bdi value kbhi ni deta....or and and me to chlo carry hojataa but xor me kbhi ni bdi value in the sense ki ek orr bit lgani pdrii ho aisa kbhi bhi ni hogaa
+so basically if n is 4 to values can be 1 to 4 to maxx aaapka xor value 7 tk jaa skta h kbhi 8 ni jaegaa heinaaa
+
+toh app basically uniquee us domain me sari laa skte ho jse n=6 hoga to 0,1,2,3,4,5,6,7 yee sari valuesss bn sktii h xor ki max 7 tk jaegaa to overall 8 ans hogaaa
+toh bss yahi intuition thi hmari janaab
+
+and yes permutation naam se ghabrana mt apko bss confuse krne ke lie diaa hua h
+
+class Solution {
+    public int uniqueXorTriplets(int[] nums) {
+        int n=nums.length;
+        if(n<=2) return n;
+
+        int bitNo=0;
+        while(n!=0){
+            n=n>>1;
+            bitNo++;
+        }
+
+
+        return (int) Math.pow(2,bitNo);
+
+
+    }
+} 
+one approach
+
+another appraoch: 2^0 se start kro kya ye n se bda h ni..bdhao and keep checking jb tk n chota na hojae and then return n ...and power krni hi h to better1 <<n is appraoch se krnaa 
+
+class Solution {
+    public int uniqueXorTriplets(int[] nums) {
+        int n=nums.length;
+        if(n<=2) return n;
+
+        int ans=1;
+        while(ans<=n){
+            ans=ans<<1;
+        }
+
+
+        return ans;
+
+
+    }
+}
+
 
  */
