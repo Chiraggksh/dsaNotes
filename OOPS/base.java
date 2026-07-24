@@ -530,7 +530,7 @@ class Airplane implements Flyable {
 
 A bird and an airplane are not related by inheritance, but both can fly.
 
-eg class biard abstract with abstract fun fly and eat and uski sub class me uski definition likhdi and u did Bird b=new Sparrow(); to bhi function chlegaa butt apko to pta ni thaaa how?
+eg abstract class bird with abstract function fly and eat and uski sub class me uski definition likhdi and u did Bird b=new Sparrow(); to bhi function chlegaa butt apko to pta ni thaaa how?
 this is the core of abstraction and thoda polymorphism bhi horaa h
 
 design strategy: 2 me baantdo abstraction krna h to --> apna interface and implementation bnao and separate kroww...taki kch change krna ho to ek hi baar me alg se hojaee interface me dikkt na ae...
