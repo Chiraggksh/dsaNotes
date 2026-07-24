@@ -319,7 +319,7 @@ protected apko encapsulation (security) bhi dedega and then inheritance bhi dede
 
 c++ specific mode of inheritance:
 base me if pvt h and mode is pvt to no, protect no, public no
-base protected pvt me pct scope, protected, public
+base public to pvt me pvt scope, protected, public
 protected base class me pvt, protected, protected aisa hojaegaa
 
 yeee sb the mode of inheritance....now seekhte h types of inheritance:
@@ -378,7 +378,6 @@ variable D me dalskte h  and function body bhi same child class me dalskte ho
 
 baaki ek brr check krkeee bhi dkhlegee msttt
 
-check TEST.java for implementation work
  */
 
 /* Polymorphism
@@ -424,4 +423,144 @@ now lets talk about run time polymorphism: (jb actual code run hora h tb ka deci
    }
 
 
+ */
+
+/* Abstraction concept
+
+the only pillar in oops: sare concept isse aya h
+iska mtlb essential details: bg details ni dikhaugaaa..... design and prog method that separated interface from implementation (Acts as a bridge)
+
+implementation change krdeetee hoo...interface same rehtaa h vsee
+egg Collections.sort(arr) bhaii isme simple si baat tu konsi algo lgara h kyaa hora h u dont need to knw...tjhe bss interface ka kaam h baaki behind the scenes detail ni chahhiee apkoo
+
+abstraction using class: encapsulation bhi ek tarikaa h (koi private data visible hoga and get and set kaisee kaam kregaa)
+                         inheritance me b parent ke behaviour apne khudd assume krliaa baaki kaam kia to ek level yaha b h
+
+what is abstract class?: class in java that cant be instanciated but designed to be subclassed....it can serve as superclass for other classes that share common structure or behaviour
+                        delivers abstraction by serving as a template for subclasses, allowing for defn of common interface without any implementation details
+                        
+                        It basically provides a common blueprint for other classes, but it is not complete enough to create objects directly.
+
+                        good eg: maanlee bhaii tu software bnara h zoo ke lie ab terko ye to pta h tiger ki sound kya h, bird ki sound kya h and all toh agar tu animal class bnara h parent so what will you write in that? sound function
+                        koi generic sound thodi hoti h heina...so it doesnt makes sense to fill that hence abstract class bnalo jisse bss template ki trh serve kree subclasses me
+                        and abstract class me hum abstract functions dalte h jse abstract void sound(); thats it it has declaration and no body
+
+                        abstract class Animal {
+
+                            abstract void sound();
+
+                        } --> this means every animal should have sound function but dont know which function
+
+                        class Dog extends Animal {
+
+                            void sound() { // can also write override
+                                System.out.println("Bark");
+                            }
+
+                        }
+
+                        abstract class can have normal methods too as well bhaiii: definition daal skta h (used when all subclasses have implementation same to ek brr daldo and bss khtm)
+                        abstract class can have variables
+                        its constructor still runs if used by child
+                        it can have final, static, private, no abstract (if u dont want to create instance)
+
+                        what if child doesnt implement abstract method: to yaa to class ko abstract bnao yaa fir apna bhaiii implement kroww
+
+                        abstract class Dog extends Animal {}
+
+                        soo kaam aaskta h isme b
+                        you can also make object by Animal a=new Dog(); //bs new ke baad actual class aani chahieee
+
+
+                        bht bdhia qs: why not just use interfaces? aap abstract class kyu use krre ho
+                        abstract class used when classes share: common variables, implementation, constructors, methods are same some diff
+                        interface used when you are defining a capability thats itt ki unrelated jo jo implement krega usko vo use krna h thats it and need not be inheritance
+
+                        eg: for abstract class
+                        Example
+
+abstract class Employee {
+
+    String name;
+
+    void login() {
+        System.out.println("Login");
+    }
+
+    abstract double calculateSalary();
+
+}
+
+Manager
+
+class Manager extends Employee {
+
+    double calculateSalary() {
+        return 90000;
+    }
+
+}
+
+Developer
+
+class Developer extends Employee {
+
+    double calculateSalary() {
+        return 70000;
+    }
+
+}
+
+Here, every employee has a name and logs in the same way, but salary calculation differs.
+
+INTEFFACE EG:
+interface Flyable {
+    void fly();
+}
+class Bird implements Flyable {
+    public void fly() {
+        System.out.println("Bird flies");
+    }
+}
+class Airplane implements Flyable {
+    public void fly() {
+        System.out.println("Airplane flies");
+    }
+}
+
+A bird and an airplane are not related by inheritance, but both can fly.
+
+eg class biard abstract with abstract fun fly and eat and uski sub class me uski definition likhdi and u did Bird b=new Sparrow(); to bhi function chlegaa butt apko to pta ni thaaa how?
+this is the core of abstraction and thoda polymorphism bhi horaa h
+
+design strategy: 2 me baantdo abstraction krna h to --> apna interface and implementation bnao and separate kroww...taki kch change krna ho to ek hi baar me alg se hojaee interface me dikkt na ae...
+                 modular rehtaa codee
+
+yee vse purana tarikaa tha fir new ayaa : abstraction ka concept laaya interface taki inherit krne ki b zrurt naa hoo
+
+interface Bird{
+   void fly(); //ye sare functions public hote h interface mee
+   void eat();
+}
+
+class B implements Bird{} aisaa kchh fir function definition so override krte timee public krdena function
+
+
+diff bw abstract class and interface
+
+no instance, no instance
+cam be abstract and non abstract methods, phle ni tha ab java8 k baad hone lge interface me b (default void sleep()) aisa kchh
+yes constructor, no 
+can have many access modifiers (public, private etc), all are implicit public but vo interface me hona chahie even if using
+can extend only 1 class, can implement multiple interface
+fields can be non static and non final, ismee final and static and public hoti h
+ideal when common base of properties and methods, jb dif class implement krni ho supporting multiple inheritance
+
+
+adv of abstraction:
+-> reduce complexity
+-> security
+-> reuseable
+-> no duplication
+-> loose coupling (ek change me brr brr change ni krnaa janaab)
  */
