@@ -135,4 +135,53 @@ hme aisa chahieee ki b see bdaa ho taki sari values alg aee....b se bdaa apna m 
 2) add all nums1 elements and just do i,j+1 to avoid duplicates this is another appraoch
 
 
+class Solution {
+    class Triplet{
+        int sum;
+        int a;
+        int b;
+
+        public Triplet(int sum, int a, int b){
+            this.sum=sum;
+            this.a=a;
+            this.b=b;
+        }
+    }
+
+    public List<List<Integer>> kSmallestPairs(int[] nums1, int[] nums2, int k) {
+        List<List<Integer>> ans=new ArrayList<>();
+        int n=nums1.length;
+        int m=nums2.length;
+        Set<Integer> set=new HashSet<>();
+        PriorityQueue<Triplet> pq=new PriorityQueue<>((a,b)-> a.sum-b.sum);
+        pq.add(new Triplet(nums1[0]+nums2[0], 0,0));
+        set.add(0*m+0);
+
+        while(!pq.isEmpty()){
+            Triplet t=pq.poll();
+            int sum=t.sum;
+            int a=t.a;
+            int b=t.b;
+
+            if(a<n-1 && !set.contains((a+1)*m+b)){
+                int sum1=nums1[a+1]+nums2[b];
+                pq.add(new Triplet(sum1,a+1,b));
+                set.add((a+1)*m+b);
+            }
+            if(b<m-1 && !set.contains((a*m)+(b+1))){
+                int sum2=nums1[a]+nums2[b+1];
+                pq.add(new Triplet(sum2,a,b+1));
+                set.add((a*m)+(b+1));
+            }
+            List<Integer> temp=new ArrayList<>();
+            temp.add(nums1[a]);
+            temp.add(nums2[b]);
+            ans.add(temp);
+            if(ans.size()==k) break;
+
+        }
+        return ans;
+
+    }
+}
  */
