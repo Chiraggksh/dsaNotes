@@ -961,7 +961,7 @@ means dist be slow and fast at the moment of slow reaching starting node is of l
 now think ki jb hm uska proof krre the we assumed the distance between fast and slow to be d? right so kya hum kehskte h ki bhaiii whole length of our loop now is l1+ d
 abb jsee hi hum apne collision pointt prr aae h means slow collision point prr aane ke lie after this moment or even from starting +1 distance se chlra h
 
-so we can say to reach together slow covers d step and fast covers 2d step where they meet which is collision point noww (net distance covered is d)
+so we can say to reach together slow covers d step and fast covers 2d step (bhai d distance jo h usko to cover krogee hi naa fast +2 se bhaag rha h slow +1 se bhaag rha h so overall +1 ka net) where they meet which is collision point noww (net distance covered is d)
 we knww ki abb distance bcha h to reach starting point from this is l1 right? and l1 toh distance bw head and starting bhi h
 so hum dono ptr chlate h and jse hi vo milege vahi hmara starting point hogaa simplee donee and dusted huihuihui
 
