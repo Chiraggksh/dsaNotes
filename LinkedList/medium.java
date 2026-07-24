@@ -894,6 +894,82 @@ saaf seedhi btt h bhaii mere aram se jse hi equal hojaege means agar m koi bhi p
 so tc: 0(n + k) no of nodes in loop kehskte h humm
  */
 
+/* starting point of loop
+bhaii simple si baat h jse usme naive solution tha vse hi ismee hashing concept se automatically starting node milega terkoo if set.contains(temp) then seedha return temp thats it
+isse tc: 0(n) and sc:0(n) 
+public static ListNode detectCycleStart(ListNode head) {
+        HashSet<ListNode> set = new HashSet<>();
+
+        ListNode current = head;
+
+        while (current != null) {
+            // If node already exists → loop start found
+            if (set.contains(current)) {
+                return current;
+            }
+
+            set.add(current);
+            current = current.next;
+        }
+
+        // No loop
+        return null;
+    }
+ yesss likee thiss
+
+ now optimal to reduce sc??
+ tortoise and hare algoo
+
+ bhai saaf seedhi btt h we know detection when slow==fast .........uske baad ka logic yee h ki slow ya fast ko head se start kroww and dono ko ek ek krke bdhaoo -- they are guaranteed to meet at a specific point and jis point prr vo milege na bhaii
+ vahi hmara strting point hoga loop ka 
+
+ public static ListNode detectCycleStart(ListNode head) {
+        if (head == null || head.next == null) return null;
+
+        ListNode slow = head;
+        ListNode fast = head;
+
+        // Step 1: Detect loop
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if (slow == fast) { // loop detected
+                
+                // Step 2: Find starting point
+                slow = head;
+
+                while (slow != fast) {
+                    slow = slow.next;
+                    fast = fast.next;
+                }
+
+                return slow; // starting node of loop
+            }
+        }
+
+        return null; // no loop
+    }
+
+this is the code:
+now, proof ki baat krlein? ki how u can be so sure ki aisa krkee tera meet bhi hoga and jahaa meet hoga vo starting point hi hogaa
+so lets startt
+
+
+dekh bhaii we start from head to starting pt : hum ye kehte h ki agar slow ne itna distance cover kia h which is l1 toh fast ne distance kitna kia hga? 2*l1 okayy donee
+means dist be slow and fast at the moment of slow reaching starting node is of l1 okayyy sorted
+now think ki jb hm uska proof krre the we assumed the distance between fast and slow to be d? right so kya hum kehskte h ki bhaiii whole length of our loop now is l1+ d
+abb jsee hi hum apne collision pointt prr aae h means slow collision point prr aane ke lie after this moment or even from starting +1 distance se chlra h
+
+so we can say to reach together slow covers d step and fast covers 2d step where they meet which is collision point noww (net distance covered is d)
+we knww ki abb distance bcha h to reach starting point from this is l1 right? and l1 toh distance bw head and starting bhi h
+so hum dono ptr chlate h and jse hi vo milege vahi hmara starting point hogaa simplee donee and dusted huihuihui
+
+
+tc:  o(n+ length of loop kehskte h somewhere around this )
+
+ */
+
 /* deleting middle node of ll
 so bhaii bestt ye h ki middle se pehlee node tk phochoo uske baad dkhoo jo krna h 
 
@@ -1046,82 +1122,6 @@ class SortList {
         return dummy.next;
     }
 }
-
-/* starting point of loop
-bhaii simple si baat h jse usme naive solution tha vse hi ismee hashing concept se automatically starting node milega terkoo if set.contains(temp) then seedha return temp thats it
-isse tc: 0(n) and sc:0(n) 
-public static ListNode detectCycleStart(ListNode head) {
-        HashSet<ListNode> set = new HashSet<>();
-
-        ListNode current = head;
-
-        while (current != null) {
-            // If node already exists → loop start found
-            if (set.contains(current)) {
-                return current;
-            }
-
-            set.add(current);
-            current = current.next;
-        }
-
-        // No loop
-        return null;
-    }
- yesss likee thiss
-
- now optimal to reduce sc??
- tortoise and hare algoo
-
- bhai saaf seedhi btt h we know detection when slow==fast .........uske baad ka logic yee h ki slow ya fast ko head se start kroww and dono ko ek ek krke bdhaoo -- they are guaranteed to meet at a specific point and jis point prr vo milege na bhaii
- vahi hmara strting point hoga loop ka 
-
- public static ListNode detectCycleStart(ListNode head) {
-        if (head == null || head.next == null) return null;
-
-        ListNode slow = head;
-        ListNode fast = head;
-
-        // Step 1: Detect loop
-        while (fast != null && fast.next != null) {
-            slow = slow.next;
-            fast = fast.next.next;
-
-            if (slow == fast) { // loop detected
-                
-                // Step 2: Find starting point
-                slow = head;
-
-                while (slow != fast) {
-                    slow = slow.next;
-                    fast = fast.next;
-                }
-
-                return slow; // starting node of loop
-            }
-        }
-
-        return null; // no loop
-    }
-
-this is the code:
-now, proof ki baat krlein? ki how u can be so sure ki aisa krkee tera meet bhi hoga and jahaa meet hoga vo starting point hi hogaa
-so lets startt
-
-
-dekh bhaii we start from head to starting pt : hum ye kehte h ki agar slow ne itna distance cover kia h which is l1 toh fast ne distance kitna kia hga? 2*l1 okayy donee
-means dist be slow and fast at the moment of slow reaching starting node is of l1 okayyy sorted
-now think ki jb hm uska proof krre the we assumed the distance between fast and slow to be d? right so kya hum kehskte h ki bhaiii whole length of our loop now is l1+ d
-abb jsee hi hum apne collision pointt prr aae h means slow collision point prr aane ke lie after this moment or even from starting +1 distance se chlra h
-
-so we can say to reach together slow covers d step and fast covers 2d step where they meet which is collision point noww (net distance covered is d)
-we knww ki abb distance bcha h to reach starting point from this is l1 right? and l1 toh distance bw head and starting bhi h
-so hum dono ptr chlate h and jse hi vo milege vahi hmara starting point hogaa simplee donee and dusted huihuihui
-
-
-tc:  o(n+ length of loop kehskte h somewhere around this )
-
- */
 
 /* merge 2 sorted linked list
 
