@@ -1753,7 +1753,7 @@ class Solution {
 
  */
 
-/* lc 3513: number of unique xor triplets
+/* lc 3513 & 3514: number of unique xor triplets 1 and 2
 
 brute to chlegaa ni bhaiii hence possible triplets wont workk heree
 
@@ -1805,6 +1805,90 @@ class Solution {
 
         return ans;
 
+
+    }
+}
+
+now 2nd part:
+ 
+
+isme constraints loosed h bhaiiji thodee...tohh n^3 ya n^2 ki taraf soch skte h upar vale me to sochna bhi gunah thaa....toh hmne thoda socha and adhyayan kiaa ki kyaa krrskte h
+n^3 soln is giving tle so think in terms of n^2 aisa krle naa phle 2 numbers ka xor generate krlee and then again iterate on nums ab tu isme sochega ki evntually n^3 hi hgyaa to no bhaiii
+set me daalegaa na...toh operations bht kam hojaegeee teree it will help u a lottt try
+
+zyada se zyada set size?:: jse seekha tha xor of 2 numbers would never exceed max se zyada ni hogaa....(not in terms of number but in terms of bits....extra bit kbhi develop ni hogaa bhaii)
+ toh dekh constrains me max value that u can get is 1500: binary rep is 10111011100 11 bits so 2^11 is 2048 to itna hi size hogaa orr more generally set size would always be 2*max bsss
+
+ so totla tc : 2*maxel*n --> maxEl*n too overall 0(n^2) hojaegaaa iss approach seee
+ sc: 0(2*maxel)
+//Approach-1 (Xor Pairs and then Xor triplets)
+//T.C : O(n^2 + n*maxEl), maxEl = max element in nums
+//S.C : O(maxEl), less than next power of 2 after maxEl
+
+
+ class Solution {
+    public int uniqueXorTriplets(int[] nums) {
+        int n=nums.length;
+        HashSet<Integer> set=new HashSet<>();
+        HashSet<Integer> set2=new HashSet<>();
+
+        for(int i=0;i<n;i++){
+            for(int j=i;j<n;j++){
+                    int xor=nums[i]^nums[j];
+                    set.add(xor);
+            }
+        }
+
+        for(Integer a: set){
+            for(int i=0;i<n;i++){
+                int xor=a^nums[i];
+                set2.add(xor);
+            }
+        }
+        return set2.size();
+    }
+}
+
+
+you know u can do this without sets as well: vahi jse phle kiaa krte the set ki jagah apna array lelo paaji kyuki sets me internal hashing lgti h so slow hojaegaaa
+
+class Solution {
+    public int uniqueXorTriplets(int[] nums) {
+        int n=nums.length;
+        int maxEl=Arrays.stream(nums).max().getAsInt();
+
+        int T=1;
+        while(T<=maxEl){
+            T<<=1;
+        }
+
+        int arr1[]=new int[T];
+        int arr2[]=new int[T];
+
+        for(int i=0;i<n;i++){
+            for(int j=i;j<n;j++){
+                    int xor=nums[i]^nums[j];
+                    arr1[xor]=1;
+            }
+        }
+
+        for(int i=0;i<arr1.length;i++){
+            if(arr1[i]==1){
+                for(int j=0;j<n;j++){
+                int xor=i^nums[j];
+                arr2[xor]=1;
+            }
+            }
+            
+        }
+
+        int count=0;
+        for(int i=0;i<arr2.length;i++){
+            if(arr2[i]==1) count++;
+        }
+
+        return count;
+        
 
     }
 }
