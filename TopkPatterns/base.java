@@ -185,3 +185,77 @@ class Solution {
     }
 }
  */
+
+/* merge k sorted lists 
+
+jo bhi merge ki knowledge thi naa bhaii meri mne vahi lgaadii and ye code likha
+
+class Solution {
+    public List<ListNode> merge(ListNode a, List<ListNode> list){
+        List<ListNode> ans=new ArrayList<>();
+        int j=0;
+        ListNode temp=a;
+        int m=list.size();
+
+        while(j<m && temp!=null){
+            if(list.get(j).val<=temp.val){
+                ans.add(list.get(j));
+                j++;
+            }else{
+                ans.add(temp);
+                temp=temp.next;
+            }
+        } 
+
+        while(j<m){
+            ans.add(list.get(j));
+            j++;
+        }
+        while(temp!=null){
+            ans.add(temp);
+            temp=temp.next;
+        }
+
+        return ans;
+    }
+    public ListNode mergeKLists(ListNode[] lists) {
+        List<ListNode>ans=new ArrayList<>();
+    
+        for(int i=0;i<lists.length;i++){
+            ans=merge(lists[i],ans);
+        }
+
+        ListNode dummy=new ListNode(-1);
+        ListNode temp=dummy;
+
+        for(ListNode a:ans){
+            temp.next=a;
+            temp=temp.next;
+        }
+        return dummy.next;
+
+    }
+}
+
+and it got accepted huihuihui and then bhaii again we did with ourr priority queue approach and it got solved as well
+
+class Solution {
+    public ListNode mergeKLists(ListNode[] lists) {
+        PriorityQueue<ListNode> pq=new PriorityQueue<>((a,b)->a.val-b.val);
+        for(ListNode a:lists){
+            if(a!=null) pq.add(a);
+        }
+        ListNode dummy=new ListNode(-1);
+        ListNode temp=dummy;
+
+        while(!pq.isEmpty()){
+            ListNode a=pq.poll();
+            temp.next=a;
+            temp=temp.next;
+            if(a.next!=null) pq.add(a.next);
+        }
+
+        return dummy.next;
+    }
+}
+ */
