@@ -406,3 +406,87 @@ class Solution {
     }
 }
  */
+
+/* count valid sequences: lc 4002
+
+i self thought with dp and recursion and this is the approach
+
+class Solution {
+    int mod=(int) 1e9+7;
+    int dp[][][];
+    
+    public int helper(int n, int k, int sum, int parity){
+
+        if(k==0){
+            if(sum==n && parity==1) return 1;
+            else return 0;
+        }
+
+        if(dp[k][sum][parity]!=-1) return dp[k][sum][parity];
+        
+        int ans=0;
+        for(int i=1;i<=n-sum-(k-1);i++){
+            sum+=i;
+            int newParity=parity;
+            if(i%2==0) newParity=1;
+            int further=helper(n,k-1,sum,newParity);
+            if(further>0){
+                ans=(ans+further)%mod;
+            }
+            sum-=i;
+        }
+        return dp[k][sum][parity]=ans;
+    }
+    public int countValidSequences(int n, int k) {
+        dp=new int[k+1][n+1][2];
+        for(int a[][]:dp){
+            for(int b[]:a){
+
+                    Arrays.fill(b,-1);
+                
+            }
+        }
+        return helper(n,k,0,0);
+    }
+} 
+
+but actual solution: 
+
+saaf seedhi btt bhaiii phle generate krlo sequences such that k size h and sum n and then check krlo if product even or odd and count krloo thats it
+
+1st part: can we say n shd be distributed among k?: simple si btt bhaii combination lgegaaa and u can write it simply as n-1 C k-1 yehi formula hota h iska why not N c K? kyuki bhaiii value kch na kch honi chahiee u cant go with 0 sum it shd have positive integer
+thats whyy
+
+now how can we get even product? we need just one number even number so we would require atleast 1 even number so total ways- ways where all odd
+
+so odd vale ka bhi formula hoga: (n-k)/2+k-1 C k-1 yee hoga second ka formulaa such that all are odd
+
+iska bhi proof h bhaii tu khud bta odd numbers ko kse rkhta h 2*k-1 aisa kch heinaa ab jse k places h or agar if i want sare k places me odd aaee then formula would be
+
+2k0-1 + 2k1-1 + 2k2-1 = n 
+2(k0+k1+k2)-k=n
+so sum= k0+k1+k2= n+k/2
+
+ab hme krna h n-1 c r-1 aisa kch so it would (n+k/2)-1 so overall ese hi likha jaega formula mee: n-k/2 + k -1 C k-1 aisa kchhh
+
+
+explanation for code: hm basically factorial nikaalre but vo bht bda hojaega...so we did factorial[i] ki array bnai of size n+1 and usme values daalte rhe mod kr krkee 0(n) isse 0(1) me nikal aegaaa solution abb
+                      now foactorial to nikaal loge apko divide bhi to krna h heinaa how will u?: u cant do a/b %mod this is not accepted
+                      u can do a* inverse(b) so we need n*inverse(r!) so inverse factorial stores 1/i! % mod
+
+                      toh hmne ek toh factorial array bhrliaa and ek inverse factorial leliaa....inverse factorial end se start kiaa invfact[i]=invfact[i+1]*i+1 as 3! ka inverse hoga 4!/4 ka inverse and it would be 4*1/4!
+                      and uska by little fermet method would be power(fact[n],mod-2)
+
+                      fermet kyaa kehti h : if i ask 6/2 it is basically 6*inveres of 2....if u do 6/2mod7 it would be illegal so
+                      multiplicative inverse dkho 2 ko kisse multiple kru ki 6 ajae....3 so we found multiplicate inverse
+
+                      what is multiplicative inverse? find inverse of inverse of 3 % 7 it would be 3*x==1 (mod7) so it would be 5 ////3*5=15%7==1 hojaegaaa
+                      inverse(3)=5
+
+                      instead of doing 10/3 u can just do 10*5 mod 7 thats itt.....ye tha logic hmaraa
+                      but hm iteraitive check to krege ni inverse check heina thats where fermet bhaiyaa aate h
+
+                      it says if p is prime and a is not divisible by p....a^(p-1)=1 (modp)
+
+
+ */

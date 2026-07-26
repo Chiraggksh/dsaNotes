@@ -314,5 +314,7 @@ class Solution {
 
 this will be its code with tc: logk for mergesort * n*k for merging overall total 
 
+ */
 
+/* max total subarray value 2: lc 3691
  */
