@@ -488,5 +488,60 @@ explanation for code: hm basically factorial nikaalre but vo bht bda hojaega...s
 
                       it says if p is prime and a is not divisible by p....a^(p-1)=1 (modp)
 
+                      and odd vale me condition means it only makes sense if n-k % 2==0 kyuki fir odd hojaega and points me jwb aegaa integer ni rhegaa 
+                      
+
+class Solution {
+    int m=(int)1e9+7;
+    long fact[];
+    long invFact[];
+
+    public long pow(long a, long b){
+        long ans=1;
+        while(b>0){
+            if((b&1)==1){
+                ans=(ans*a)%m;
+            }
+            a=(a*a)%m;
+            b=b>>1;
+        }
+        return ans;
+    }
+
+    public void populate(int n){
+        fact=new long[n+1];
+        invFact=new long[n+1];
+        fact[0]=1;
+        for(int i=1;i<=n;i++){
+            fact[i]=(fact[i-1]*i)%m;
+        }
+
+        invFact[n]=pow(fact[n],1L*m-2);
+        for(int i=n-1;i>=0;i--){
+            invFact[i]=(invFact[i+1]*(i+1))%m;
+        }
+
+    }
+
+    public int nCr(int n, int r){
+        if(r<0 || r>n) return 0;
+        return (int) (((fact[n]*invFact[r])%m*invFact[n-r])%m);
+    }
+
+    public int countValidSequences(int n, int k) {
+        populate(n);
+        if(n==k) return 0;
+        int allPossible=nCr(n-1,k-1);
+        int allOdd=0;
+        if((n-k)%2==0){
+            allOdd=nCr(((n-k)/2)+k-1,k-1);
+        }
+    
+        return (allPossible-allOdd+m)%m;
+    }
+}
+
+so overall code would be like this bhaiiii
+
 
  */
