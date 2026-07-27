@@ -150,5 +150,55 @@ long[] fact;
 its tc is around log 
 similar: lc 2338 and 3881 
 
+lc 3881: Direction Assignments with Exactly K Visible People
 
+smjh to ayaa ni ki kyaa bolgyee orr kyaa use krrskte h isliee watching video sol
+
+bhaii very lullu questionn abe tekoo ek position dedi...jiski value hmesha 2 hi possibble ways hongee noww bchaa n-1 places....usme bhaii terko n-1Ck values chahieee firr bss usko 2 se multiply will be your anss thats itt
+
+
+ek combination ka hi concept bhaii 5 people h tjhe 2 jagah p bithanaa h so how will you?  5*4/2 hota h buy kyu...5 tarika * 4 tarike / 2 aisa bhi to hoskta h ki 2nd idx apne first me lia and then 3rd orr....3rd phle liaa and then 2 ye eventually same hi to huee hence / by 2
+
+class Solution {
+    int mod=(int) 1e9+7;
+    long fact[];
+    long invFact[];
+
+    public long power(long a, long b){
+        long ans=1;
+        while(b>0){
+            if((b&1)==1){
+                ans=(ans*a)%mod;
+            }
+            a=(a*a)%mod;
+            b=b>>1;
+        }
+        return ans;
+    }
+
+    public void populate(int n){
+        fact=new long[n+1];
+        invFact=new long[n+1];
+        fact[0]=1;
+        for(int i=1;i<=n;i++){
+            fact[i]=(fact[i-1]*i)%mod;
+        }
+
+        invFact[n]=power(fact[n],1L*mod-2);
+        for(int i=n-1;i>=0;i--){
+            invFact[i]=(invFact[i+1]*(i+1))%mod;
+        }
+
+    }
+
+    public int nCr(int n, int r){
+        return (int) ((((fact[n]*invFact[n-r])%mod)*invFact[r])%mod);
+    }
+    public int countVisiblePeople(int n, int pos, int k) {
+        populate(n);
+        return (2*nCr(n-1,k))%mod;
+    }
+}
+
+this is the code
  */
