@@ -316,5 +316,218 @@ this will be its code with tc: logk for mergesort * n*k for merging overall tota
 
  */
 
-/* max total subarray value 2: lc 3691
+/* max total subarray value 2: lc 3691 and 1 also 3689
+
+1st part to bht lullu thaa pajiii
+class Solution {
+    public long maxTotalValue(int[] nums, int k) {
+        int min=Integer.MAX_VALUE;
+        int max=Integer.MIN_VALUE;
+
+        for(int num:nums){
+            max=Math.max(max,num);
+            min=Math.min(min,num);
+        }
+
+        return (long) (max-min)*k;
+    }
+}
+
+bss ye krnaa thaa now second part:
+class Solution {
+    class Pair{
+        int num;
+        int idx;
+        public Pair(int num, int idx){
+            this.num=num;
+            this.idx=idx;
+        }
+    }
+
+    public long maxTotalValue(int[] nums, int k) {
+        PriorityQueue<Pair> minPq=new PriorityQueue<>((a,b)->a.num-b.num);
+        PriorityQueue<Pair> maxPq=new PriorityQueue<>((a,b)->b.num-a.num);
+        int n=nums.length;
+
+        for(int i=0;i<n;i++){
+            minPq.add(new Pair(nums[i],i));
+            maxPq.add(new Pair(nums[i],i));
+             
+        }
+
+        long ans=0;
+        int i=0;
+        int j=n-1;
+        while(k>0){
+            Pair p=maxPq.peek();
+            int maxNum=p.num;
+            int maxIdx=p.idx;
+
+            Pair q=minPq.peek();
+            int minNum=q.num;
+            int minIdx=q.idx;
+
+            ans+=(long)(maxNum-minNum);
+
+            if((maxIdx==i || maxIdx==j) && (minIdx==i || minIdx==j)){
+                Pair x=maxPq.poll();
+                Pair y=minPq.poll();
+                if(maxPq.peek().num-minNum>maxNum-minPq.peek().num){
+                    minPq.add(y);
+                    if(minIdx==i) j--;
+                    else i++;
+                }else{
+                    maxPq.add(x);
+                    if(maxIdx==i) j--;
+                    else i++;
+                }
+
+            }else if(maxIdx==i || maxIdx==j){
+                if(maxIdx==i) j--;
+                else i++; 
+            }else if(minIdx==i || minIdx==j){
+                if(minIdx==i) j--;
+                else i++;
+            }else{
+                i++;
+            }
+
+
+
+
+            k--;
+        }
+        return ans;
+    }
+} mne khudse ye approach sochi but it failed 
+
+now mik approach
+
+sabse bda swaal esee is pattern me kyu and kse ara h?
+normal shuru se dkh...
+
+aap brute kya krteee all subarrays generate krtee....and then values bnateee ap n^2 and then value nikaalo....max and min nikaalne k liee l to r iterate and then max and min nikaal lo
+ab n^3 chlaa jaegaaa .....more such approach if range max query ya range min query poochi jati h to segment trees use krrskte ho....RMQ using segment tree (log) time me dedegaaa max/min
+so tb b large n^2logk
+
+means hum ni krrskte all possible subarrays....and shuru me hi hint di hui h ki top/best k subarrays nikaalni toh bss hint agyiii
+ 
+ek observation dkhi hmne bhaii jse jse for eg l=0 ke pairs bnare h to r=0,1,2,3 for n=4....heinaa to m check kruga jse jse window size bdhaarha hu vse vse meri value bdhri h (kyuki max bdhega hi, ya same value aegi ya bdi not choti and min orr acha milskta h yaa same....so overall value bdhegiii hi)
+toh overall koi pooche mrseee ki m krr kya rha hu 
+
+dkhh values dkhte hi terko pattern hit hojaegaa for l=0 u got: {0,2,3,4}
+                                                    l=1 u got: {0,3,4}
+                                                    l=2 : {0,4}
+                                                    l=3 : {0} mtlbb bhaii ab pattern smjh ajaegaa....ki phle value dalo pq me with 0,n-1 and then 2 option hogee yaa to tu i+1,j krega yaa i,j-1 kregaa
+
+tricky part bss yehi tha bhaii baaki to cake walk h and max and min tu segment trees k concept se nikaal skta h
+
+toh l=0 to n-1,1 to n-1, 2 to n-1 sbki last pq me daldiii with value,i,j
+
+for l=0 to l<n...pq.push(val(using segment tree,l,n-1)); isse step 1 complete
+and apna remove kro and l to r-1 value daldo apna min and max ki value
+
+toh jb apna segment tree pdhloo to idhr ana and isko solve krdenaa paaji:
+
+class SegmentTree {
+    int[] segmentTree;
+    boolean isMinTree;
+
+    SegmentTree(int[] nums, boolean flag) {
+        int n = nums.length;
+        this.isMinTree = flag;
+        segmentTree = new int[4 * n];
+        buildSegmentTree(0, 0, n - 1, nums);
+    }
+
+    void buildSegmentTree(int i, int l, int r, int[] nums) {
+        if (l == r) {
+            segmentTree[i] = nums[l];
+            return;
+        }
+
+        int mid = l + (r - l) / 2;
+
+        buildSegmentTree(2 * i + 1, l, mid, nums);
+        buildSegmentTree(2 * i + 2, mid + 1, r, nums);
+
+        if (isMinTree) {
+            segmentTree[i] = Math.min(segmentTree[2 * i + 1], segmentTree[2 * i + 2]);
+        } else {
+            segmentTree[i] = Math.max(segmentTree[2 * i + 1], segmentTree[2 * i + 2]);
+        }
+    }
+
+    int querySegmentTree(int start, int end, int i, int l, int r) {
+        //No overlap
+        if (l > end || r < start) {
+            return isMinTree ? Integer.MAX_VALUE : Integer.MIN_VALUE;
+        }
+
+        //Complete Overlap
+        if (l >= start && r <= end) {
+            return segmentTree[i];
+        }
+
+        int mid = l + (r - l) / 2;
+
+        int a = querySegmentTree(start, end, 2 * i + 1, l, mid);
+        int b = querySegmentTree(start, end, 2 * i + 2, mid + 1, r);
+
+        if (isMinTree) {
+            return Math.min(a, b);
+        }
+
+        return Math.max(a, b);
+    }
+
+    int query(int l, int r, int n) {
+        return querySegmentTree(l, r, 0, 0, n - 1);
+    }
+}
+
+class Solution {
+    long getValue(int l, int r, SegmentTree minST, SegmentTree maxST, int n) {
+        int minEl = minST.query(l, r, n);
+        int maxEl = maxST.query(l, r, n);
+        return (long) maxEl - minEl;
+    }
+
+    public long maxTotalValue(int[] nums, int k) {
+        int n = nums.length;
+
+        SegmentTree minST = new SegmentTree(nums, true);   //true is for minimum
+        SegmentTree maxST = new SegmentTree(nums, false);  //false is for maximum
+
+        //{val, l, r} max. heap
+        PriorityQueue<long[]> pq = new PriorityQueue<>((a, b) -> Long.compare(b[0], a[0]));
+
+        //Step-1 (Initialize the heap with best value)
+        //O(n*logn)
+        for (int l = 0; l < n; l++) {
+            long value = getValue(l, n - 1, minST, maxST, n);  //log(n)
+            pq.offer(new long[]{value, l, n - 1});
+        }
+
+        //Step-2 Find top k
+        long result = 0;
+        //O(k * log(n))
+        while (k-- > 0) {
+            long[] top = pq.poll();
+            long value = top[0];
+            int l = (int) top[1];
+            int r = (int) top[2];
+
+            result += value;
+
+            long nextBestValue = getValue(l, r - 1, minST, maxST, n);  //log(n)
+
+            pq.offer(new long[]{nextBestValue, l, r - 1});  //log(n)
+        }
+
+        return result;
+    }
+}
+
+this will be the code
  */
