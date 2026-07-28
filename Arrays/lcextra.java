@@ -1955,3 +1955,128 @@ class Solution {
     }
 } my approach
  */
+
+/* lc 1031: max sum of 2 non overlapping subarrays
+
+more variations: lc 689 and lc 3956
+
+class Solution {
+    class Pair{
+        int sum;
+        int i;
+        int j;
+        public Pair(int sum,int i,int j){
+            this.sum=sum;
+            this.i=i;
+            this.j=j;
+        }
+    }
+
+    public boolean notOverlap(int i1, int j1, int i2, int j2){
+        if(i1>j2 || j1<i2) return true;
+        return false;
+    }
+
+    public int maxSumTwoNoOverlap(int[] nums, int firstLen, int secondLen) {
+        int n=nums.length;
+        PriorityQueue<Pair> pq1=new PriorityQueue<>((a,b)->b.sum-a.sum);
+        PriorityQueue<Pair> pq2=new PriorityQueue<>((a,b)->b.sum-a.sum);
+        int sum1=0;
+
+        for(int i=0;i<firstLen;i++){
+            sum1+=nums[i];
+        }
+        pq1.add(new Pair(sum1,0,firstLen-1));
+        int left=0;
+
+        for(int right=firstLen;right<n;right++){
+            sum1+=nums[right];
+            sum1-=nums[left];
+            left++;
+            pq1.add(new Pair(sum1,left,right));
+        }
+
+        int sum2=0;
+        left=0;
+
+        for(int i=0;i<secondLen;i++){
+            sum2+=nums[i];
+        }
+        pq2.add(new Pair(sum2,0,secondLen-1));
+
+        for(int right=secondLen;right<n;right++){
+            sum2+=nums[right];
+            sum2-=nums[left];
+            left++;
+            pq2.add(new Pair(sum2,left,right));
+        }
+
+        int maxA=0;
+
+        Pair p=pq1.peek();
+        maxA+=p.sum;
+        int checki=p.i;
+        int checkj=p.j;
+        List<Pair> list=new ArrayList<>();
+
+        while(!pq2.isEmpty()){
+            Pair q=pq2.poll();
+            list.add(q);
+            if(notOverlap(q.i,q.j,checki,checkj)){
+                maxA+=q.sum;
+                break;
+            }
+        }
+        for(Pair q: list){
+            pq2.add(q);
+        }
+
+        list.clear();
+
+        int maxB=0;
+        p=pq2.peek();
+        maxB+=p.sum;
+        checki=p.i;
+        checkj=p.j;
+
+        while(!pq1.isEmpty()){
+            Pair q=pq1.poll();
+            if(notOverlap(q.i,q.j,checki,checkj)){
+                maxB+=q.sum;
+                break;
+            }
+        }
+
+        return Math.max(maxA,maxB);
+
+
+        
+
+    }
+}
+
+bhamiya i used this approach was finding greedily: issue yee h (ni chlaa ye) kyuki m greedily dkhrha hu jabki possible hoskta h ki koi beech ka subarray both can give good value heina....so not necessary ye approach usee hogii
+ 
+mik approach:
+naive approach kya hoga bhaii ki phle ek subarray liaa and then uske bdd vala check krre jse len 0 to 4 and then baaki secondLen ke array 4 k bdd check krre basically jo isme naa ae....okyyy
+but i can do this on the fly
+
+broo good approach seekhii woww ekdumm:
+
+dkhh main approach kyaa kehti h ki l and r subarray max hi honi chahie and non overlapping right....
+so i first made l subaary 0 se and then us window ke aage se r subarray bdhata gya ek ek size krke...jse hi r window aage bdha to m l dkhuga ki aage vali window max h yaa purani hi sahi....if aage vali h to current r sum se vrna purana best h hi merpee mjhe to best chahiee naa
+tu current r window ke sum ko l ke best sum se krdugaa karryakaram and then so on...basically l ka bestest subarray milega and hme r bhi best subarray milega
+
+or sum prefixSum se nikaal lo: ksee nikaalte h sum of subarray in constant time? simple btt bhaii prefix sum
+ab aisa bhi to hoskta h naa ki hum to abhi max right me dkhree ki l subraay ke left me bhi hojaeeee kch no?
+so u have to try bothhh l and r ko interchange krkee.....iska function bnaloo and then keep on checkingggg
+
+this will be approach 1:
+
+
+bhaii isme ek orr approach nikal kee aaskta h if u see:
+appraoch 2:
+
+vahi jo ap prefix sum se krre the u can do sliding window se and on the flyy krr skte h extra 0(n) space complexity ni lgegiii
+
+ */
