@@ -2072,11 +2072,77 @@ ab aisa bhi to hoskta h naa ki hum to abhi max right me dkhree ki l subraay ke l
 so u have to try bothhh l and r ko interchange krkee.....iska function bnaloo and then keep on checkingggg
 
 this will be approach 1:
+class Solution {
+    int prefixSum[];
+    int n;
+
+    public int func(int nums[], int l, int r){
+        int ans=0;
+        int lSumMax=0;
+
+        for(int rEnd=l+r-1;rEnd<n;rEnd++){
+            int lEnd=rEnd-r;
+            int rSum=prefixSum[rEnd]-prefixSum[lEnd];
+            int lSum=prefixSum[lEnd]-((lEnd-l)<0? 0: prefixSum[lEnd-l]);
+            lSumMax=Math.max(lSumMax,lSum);
+
+            ans=Math.max(ans,lSumMax+rSum);
+
+        }
+        return ans;
+    }
+
+    public int maxSumTwoNoOverlap(int[] nums, int firstLen, int secondLen) {
+        n=nums.length;
+        prefixSum=new int[n];
+        prefixSum[0]=nums[0];
+        for(int i=1;i<n;i++){
+            prefixSum[i]=prefixSum[i-1]+nums[i];
+        }
+
+        return Math.max(func(nums,firstLen,secondLen),func(nums,secondLen,firstLen));
+    }
+}
 
 
 bhaii isme ek orr approach nikal kee aaskta h if u see:
 appraoch 2:
 
 vahi jo ap prefix sum se krre the u can do sliding window se and on the flyy krr skte h extra 0(n) space complexity ni lgegiii
+class Solution {
+    int n;
 
+    public int func(int nums[], int l, int r){
+        int ans=0;
+        int lSumMax=0;
+        int lSum=0;
+        int rSum=0;
+        for(int i=0;i<l;i++){
+            lSum+=nums[i];
+        }
+        for(int i=l;i<l+r;i++){
+            rSum+=nums[i];
+        }
+
+        lSumMax=lSum;
+        ans=lSumMax+rSum;
+
+        for(int rEnd=l+r;rEnd<n;rEnd++){
+            rSum=rSum+nums[rEnd]-nums[rEnd-r];
+            lSum=lSum+nums[rEnd-r]-nums[rEnd-r-l];
+           
+            lSumMax=Math.max(lSumMax,lSum);
+
+            ans=Math.max(ans,lSumMax+rSum);
+
+        }
+        return ans;
+    }
+
+    public int maxSumTwoNoOverlap(int[] nums, int firstLen, int secondLen) {
+        n=nums.length;
+        return Math.max(func(nums,firstLen,secondLen),func(nums,secondLen,firstLen));
+    }
+}
+this will be sliding window approach bhaiiii
  */
