@@ -109,7 +109,7 @@ character/string --> CHAR (n)...fixed length string pads with space used when ot
          
 boolean --> isme 3 values hoskti h bss true, false, null ....eg is_active BOOLEAN
 
-data and time --> DATE ..(only date 2025-07-05) eg dob DATE
+date and time --> DATE ..(only date 2025-07-05) eg dob DATE
                   TIME...(only time 14:30:00) eg login_time TIME
                   TIMESTAMP (date + time) created_at TIMESTAMP
                   TIMESTAMPTZ (with timezone) event_at timestamptz
@@ -126,4 +126,155 @@ CHECK--> validates values --> age INT CHECK(age>18)
 FOREIGN KEY--> links one table to another --> user_id INT references user(id)
 
 u can also have 2 or more constraints in a column
+
+assigment: flipkart_db bnaya and ye code likhaa
+
+create table products(
+product_id serial PRIMARY KEY,
+name varchar(100) NOT NULL,
+sku_code char(8) UNIQUE NOT NULL,
+price numeric(10,2) check(price>=0),
+stock_quantity INT default 0 check(stock_quantity>=0),
+is_available BOOLEAN default TRUE,
+category TEXT NOT NULL,
+added_on DATE default CURRENT_DATE,
+last_update TIMESTAMP default NOW()
+);
+
+
+INSERT INTO products (name, sku_code, price , stock_quantity, is_available, category)
+VALUES
+('Wireless Mouse', 'WM123456', 699.99, 50, TRUE, 'Electronics'),
+('Bluetooth Speaker', 'BS234567', 1499.00, 30, TRUE, 'Electronics'),
+('Laptop Stand', 'LS345678', 799.50, 20, TRUE, 'Accessories'),
+('USB-C Hub', 'UC456789', 1299.99, 15, TRUE, 'Accessories'),
+('Notebook', 'NB567890', 99.99, 100, TRUE, 'Stationery'),
+('Pen Set', 'PS678901', 199.00, 200, TRUE, 'Stationery'),
+('Coffee Mug', 'CM789012', 299.00, 75, TRUE, 'Home & Kitchen'),
+('LED Desk Lamp', 'DL890123', 899.00, 40, TRUE, 'Home & Kitchen'),
+('Yoga Mat', 'YM901234', 499.00, 25, TRUE, 'Fitness'),
+('Water Bottle', 'WB012345', 349.00, 60, TRUE, 'Fitness');
+
+select * from products;
+
+
+however isse acha to hojata h db clean hojata h but some problems:
+-> serial use krre ho to khudse value mtt dalna insert k time bht dikkate ati h, for eg ek brr insert krdia 1 khudse now agli brr serial ka use krke socho ki insert ni krta normal hojaega to vo 1 se hi shuru hoga hence dikkt
+   
+   or u could have done this --> serial counter ko 0 ki jagah last recent krdo tbhi solve ho paegaa
+   select last_value from products_product_id_seq;
+   select setval('products_producst_id_seq', (select max(product_id) from products));
+
+-> skucode zruri nii hmara 8 codes kaa hoee  iske lie definition me check(char_length(sku_code)=8)
+
+-> price me $ ya ruppees lgana ya comma lgana
+-> providing wrong data typess
+
+    
  */
+
+/* clauses, operators and aggregation functions --> most imp
+
+bhai isime pooche jate h query extraction k questions  
+
+clauses: mainly used for quering data and building blocks h 
+    eg
+    select -> choose which columns to display
+    from -> konsi table
+    where -> condition kya hogi
+    group by-> group rows for aggregation
+    having -> filter aggregated groups (after group by)
+    order by -> sorting in ascending or descending
+    limit-> limit number of rows returned
+    as -> rename columns or tables temporary (aliasing)
+    distinct -> return unique values
+
+q1) show name and price of all products
+select name,price from products;
+
+q2) show all products where category is electronics
+select * from products where category='Electronics';
+
+3) group products by category show each category once
+bhaii isme learning yee h ki if u are doing group wise to tu ese ni krrskta ki sb kch nikaal de..apna group by category krega and then 
+u can just select what has been grouped by yaa fir koi aggregation function jse max,count etc lgaa skta h u cant retrieve all records
+
+-> select category from products GROUP BY category;
+
+4) show categories that have more than 1 product (after group by)
+select category from products GROUP BY category having count(*)>=2;
+
+5) show all sorted by price in ascending order
+ select price from products order by  price; for ascending (can also be order by name)
+select price from products order by  price desc;
+
+6) show only first 3 products from table
+select * from products limit 3;
+
+7) show product name as "Item_name" and price as "Item_price"
+select name as Item_name, price as item_price from products;
+
+8) show all unique categories from products
+ select distinct category from products;
+
+CLAUSES WITh OPERATORS and aggregation functions:
+
+some operators:
+
+comparison(=,!=,<,>,<=,>=)
+eg. sbhi where clause mee ya price ko compare krne mee bht kaam aara tha yee
+
+range (between)
+eg. select * from products where price BETWEEN 200 AND 500; yaa fir and operator and comparison se bhi
+
+set (in)
+eg. select * from products where category in ('Electronics', 'Fitness'); agar in naa hota na bhaii to OR operator brr br lgana pdtaa hence too long query
+
+pattern (like)
+eg. select * from products where sku_code LIKE 'W%'; 
+// or %123%, %W if second letter b to _b%
+
+logical (and, or, not)
+eg. select * from products where price<1000 AND category='Electronics';
+
+
+ALL AGGREGATION FUNCTIONS:
+they are basically used to summarise data: to get all insights (major used in group by)
+
+count(), sum, avg, min, max, round(avg(price),2)
+
+assignment test 2:
+
+1) display name, price of cheapest product in entire table
+
+1st way-> select name,price from products order by price limit 1;
+
+2nd way-> select name,price from products where price = (select min(price) from products);
+
+3rd way-> select name,price from products order by price fetch first 1 row only;
+
+
+2) avg price of products that belong to home and kitchen or fitness category
+
+select round(avg(price),2) from products where category IN ('Home and Kitchen', 'Fitness');
+
+
+3) show product name and stock quantity where product is available, stock more than 50, and price not 299
+select name, stock_quantity from products where is_available='true' AND stock_quantity>50 AND price != 299;
+
+4) find most expensive product(name and price)
+SELECT category, name, price
+FROM products p
+WHERE price = (
+    SELECT MAX(price)
+    FROM products
+    WHERE category = p.category
+);
+
+5) show all unique categories in uppercase, sorted in descending order
+
+SELECT DISTINCT UPPER(category) AS category
+FROM products
+ORDER BY category DESC;
+*/
+
