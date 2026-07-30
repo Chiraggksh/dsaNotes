@@ -340,3 +340,167 @@ for (int i = 0; i < 26; i++) {
         }
 
  */
+
+/* lc 3517 & 3518 : smallest palindromic rearrangement 1 and 2
+
+part 1 was ezzz:
+this was my approach
+
+class Solution {
+    public String smallestPalindrome(String s) {
+        StringBuilder sb=new StringBuilder();
+        int arr[]=new int[26];
+        char mid='a';
+        boolean odd=false;
+
+        for(int i=0;i<s.length();i++){
+            char ch=s.charAt(i);
+            arr[ch-'a']++;
+        }
+
+        for(int i=0;i<26;i++){
+            if(arr[i]%2==1){
+                    mid=(char)('a'+i);
+                    odd=true;
+                    arr[i]=arr[i]-1;
+            }
+            if(arr[i]/2>0){
+                for(int j=0;j<arr[i]/2;j++){
+                    sb.append((char) ('a'+i));
+                }
+                arr[i]=arr[i]/2;
+            }
+        }
+
+        if(odd){
+            sb.append(mid);
+        }
+
+        for(int i=25;i>=0;i--){
+            for(int j=0;j<arr[i];j++){
+                    sb.append((char) ('a'+i));
+                }
+        }
+
+        return sb.toString();
+
+
+    }
+}
+
+and mik bhaii ki bhi bdhiaa thi....
+
+dekhh zahir si btt brute to chlega ni: string ka-> permutation nikalo-> filter palindrome -> sort -> choose kth....
+
+sare permutation ka tc n! hojataa h to bhtt hrktee hojaegaaa bhaiiii
+
+so hme bina sare permutation ko bnaee nikaalna h hmee
+
+we knww palindrome is center k arounddd mirror image hotaa h....mid store krlo character apna....
+left side dkhlooo bss....arr[i]/2 krlooo.... xxyz aisaaa h manle left to kitne options honge? obvv bhaiii 4!/2! heinaaa bcz of repetition
+
+so total ways nikl aegee....total 12 ways....
+x fix kiaa first mee to 6 possibility
+y fix kia to 3!/2...3
+z fix kia to 3
+
+if greater than k to x se bne to dkho hi mtt...aage dkhoo apna heina.....then x ni hua to y ko fix krke dkhaa and then checkk kiaa hmne....3!/2! so 3 possible ways hence if k=8 hota to ans iske beech aara hotaa
+if k>total permutation so return just "" kyuki possible ni hogaa vooo
+
+ab dkh pehla character fix huaa to aage kya krega?: aage fix krr and again permutation krr and check krtaa reh.....
+
+full story: array bnao freq -> odd check krlo and uska half bnalo phle arr[i]/2 krke..then total permutation nikaalo and then apna calculate krooo if extra to return ""
+fir apnaa check krtee jao ek ek character ko set krke...shuru se ki kitne bnre h if ways se upr h to ways minus kroo and aage dkho if ni to aage jaooo aage vale characters peee thats itt
+
+code: n ...if n orr to character mid and mid=s[n/2];
+half chahiee....vactor me half daldo...string bnaii halfResult " " and half=n/2
+
+for(int  i=0 to i<half) position fill krdo {
+  for(j=0 to 26) if arr[j]>0 to count[j]-=1 and then find ways...(remaining pos!/sbki freq)..if(k<=ways) to halfResult me add krdow apna [j] character and break else k=k-ways and count[j]++ krdo vapis kyuki vo character ni h apna result me at that position
+  then halfResult+mid+reverse thats ittt 
+}
+
+
+ways ka function kse bnaoge?: if u thinking rem!/freq! sbka krne chloge to bhtt halat khrb hojaegiii
+main cheez yahi to seekhne ki bby boii: 
+
+if yxxz...toh x ke lieee 4C2 * 2C1 * 1C1
+
+
+
+class Solution {
+
+    public long nCr(int n, int r){
+        r=Math.min(r,n-r);
+        long ans=1;
+
+        for(int i=0;i<r;i++){
+            ans=ans*(n-i);
+            ans=ans/(i+1);
+            if(ans>1000000) return 1000001;
+        }
+        return ans;
+    }
+    public long findWays(int arr[], int letters){
+        long ans=1;
+        for(int i=0;i<26;i++){
+            if(arr[i]>0){
+                ans=ans*nCr(letters,arr[i]);
+                letters=letters-arr[i];
+                if(ans>1000000) return 1000001;
+            }
+        }
+        return ans;
+    }
+    public String smallestPalindrome(String s, int k) {
+        int n=s.length();
+        boolean mid=false;
+        char midEl='a';
+        if(n%2==1){
+            mid=true;
+            midEl=s.charAt(n/2);
+        }
+        int arr[]=new int[26];
+        int half=n/2;
+        
+        for(int i=0;i<half;i++){
+            char ch=s.charAt(i);
+            arr[ch-'a']++;
+        }
+
+        StringBuilder sb=new StringBuilder();
+
+        for(int i=0;i<half;i++){
+            boolean found=false;
+            for(int j=0;j<26;j++){
+                if(arr[j]>0){
+                    arr[j]--;
+                    long ways=findWays(arr,half-i-1);
+                    if(ways>=k){
+                        found=true;
+                        sb.append((char)(j+'a'));
+                        break;
+                    }else{
+                        k-=ways;
+                        arr[j]++;
+
+                    }
+                }
+            }
+            if(!found) return "";
+            
+        }
+
+        String firstHalf=sb.toString();
+        if(mid) sb.append(midEl);
+        sb.append(new StringBuilder (firstHalf).reverse());
+
+        return sb.toString();
+    }
+}
+
+good approach bhaii bss jse hi value bdheee apna cap lgadooo thats itt
+
+mik bhai ne ksee kiaa yee bhi dkhege kal:
+
+ */
