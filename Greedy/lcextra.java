@@ -1020,3 +1020,87 @@ public int maximumElementAfterDecrementingAndRearranging(int[] arr) {
         return maxEl;
     } nd this was mik bhaiyas approach mza agyaa woww
  */
+
+/* lc 3014 and 3016: min number of pushes to type word 1 and 2
+
+brute approach 1 part:
+class Solution {
+    public int minimumPushes(String word) {
+        int n=word.length();
+        int ans=0;
+        int pressed=1;
+        while(n>0){
+            n=n-8;
+            if(n>=0){
+                ans+=(8*pressed);
+            }else{
+                n=n+8;
+                ans+=(n*pressed);
+                n=0;
+            }
+
+            pressed++;
+        }
+        return ans;
+    }
+}
+
+i solved using this....
+
+mik bhaiii: kchni first part me normal recurring to tha ni kch...unique the heina...to hmnee map me daldia 2,3,4,5,6,7,8,9 ---> in sbmeee characters dalta rha iterate krke and jse hi 9 se bda hota value to dobara 2 pe le jaataa hu.....
+ek ek krke 2 to 9 apna count store krloeee...and usi time on the fly res+=map[asssign_key] and cehck daldo if k>9 to key=2 simpleee
+iski tc: 0(n)
+
+more optimised/ ye duplicate me b chl jagea....
+freq wise sort krloo and then map kroww that would be our approach
+
+class Solution {
+    public int minimumPushes(String word) {
+        int arr[]=new int [26];
+        for(int i=0;i<word.length();i++){
+            char ch=word.charAt(i);
+            arr[ch-'a']++;
+        }
+
+        Arrays.sort(arr);
+        int ans=0;
+        int pushes=0;
+        int count=0;
+        for(int i=25;i>=0;i--){
+            if(arr[i]==0) break;
+            if(count%8==0) pushes++;
+            ans+=pushes*arr[i];
+            count++;
+            
+            
+        }
+        return ans;
+    }
+}
+
+can also be done without count
+
+class Solution {
+    public int minimumPushes(String word) {
+        int arr[]=new int [26];
+        for(int i=0;i<word.length();i++){
+            char ch=word.charAt(i);
+            arr[ch-'a']++;
+        }
+
+        Arrays.sort(arr);
+        int ans=0;
+        int pushes=0;
+        // int count=0;
+        for(int i=25;i>=0;i--){
+            if(arr[i]==0) break;
+            pushes=(25-i)/8+1;
+            ans+=pushes*arr[i];
+            // count++;
+            
+            
+        }
+        return ans;
+    }
+}
+ */
