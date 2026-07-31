@@ -401,3 +401,111 @@ all other approaches?
 
 
  */
+
+/* min cost with alternating directions 3: lc 4003
+
+how will u ..if u see tjhe basically sari recursion ni lgaani bhaiii jb cost bdhe hi jari h to recursion se to messup krra h tuuu brother....greedily bhi kaam chl jaega....if u just think too tu dijikstra lgakee khtm krrskta h iss problem ko
+dp lele dp(i,j,parity).....which means min cost to readh i,j with p parity
+then pq me daldo cost,i,j,p ..... 4 direction me check kro...
+
+for eg if one direction i,j+1...to m gya and check kiaaa if dp[i,j+1,!p](next direction jo check krra hu)> dp[i][j][p] (current direction) + (i+1)*(j+1+1) + penalty(if any) to m pq me daldugaa....else ni daluuu current b daldenaaaaa. apnaa
+(v+elogv) so around nlogn dijikstraa ki tc yee hotiii h yee hojaegaaa......
+
+ques: why not usi time poll krke nikaal lo ...why brute?...kyuki bhaiii hmee chahieee thaaa ki min of both chahieee parity and !parity at that moment thats ittt
+sirf isilieee
+
+class Solution {
+    long dp[][][];
+
+    class Pair implements Comparable<Pair>{
+        long cost;
+        int i;
+        int j;
+        int parity;
+
+        public Pair(long cost, int i, int j, int parity){
+            this.cost=cost;
+            this.i=i;
+            this.j=j;
+            this.parity=parity;
+        }
+
+        @Override
+        public int compareTo(Pair p2){
+            return (int)this.cost-(int)p2.cost;
+        }
+    }
+
+    public long minCost(int m, int n, int[][] penalty) {
+        dp=new long[m][n][2];
+        for(long a[][]:dp){
+            for(long b[]: a){
+                Arrays.fill(b,Long.MAX_VALUE);
+            }
+        }
+        dp[0][0][1]=1;
+
+        PriorityQueue<Pair> pq=new PriorityQueue<>();
+        pq.add(new Pair(1,0,0,1));
+
+        while(!pq.isEmpty()){
+            Pair p=pq.poll();
+            long cost=p.cost;
+            int i=p.i;
+            int j=p.j;
+            int parity=p.parity;
+            
+            if(cost>dp[i][j][parity]) continue; //big chance on getting outdated: however code still works mann
+
+            if(parity==1){
+                if(j-1>=0 && (dp[i][j-1][(parity+1)%2]> (cost+((i+1)*(j-1+1))+penalty[i][j]))){
+                    dp[i][j-1][(parity+1)%2]=cost+((i+1)*(j-1+1))+penalty[i][j];
+                    pq.add(new Pair(dp[i][j-1][(parity+1)%2],i,j-1,(parity+1)%2));
+                }
+                if(i-1>=0 && (dp[i-1][j][(parity+1)%2]> (cost+((i-1+1)*(j+1))+penalty[i][j]))){
+                    dp[i-1][j][(parity+1)%2]=cost+((i-1+1)*(j+1))+penalty[i][j];
+                    pq.add(new Pair(dp[i-1][j][(parity+1)%2],i-1,j,(parity+1)%2));
+                }
+                if(j+1<n && (dp[i][j+1][(parity+1)%2]> (cost+((i+1)*(j+1+1))))){
+                    dp[i][j+1][(parity+1)%2]=cost+((i+1)*(j+1+1));
+                    pq.add(new Pair(dp[i][j+1][(parity+1)%2],i,j+1,(parity+1)%2));
+                }
+                if(i+1<m && (dp[i+1][j][(parity+1)%2]> (cost+((i+1+1)*(j+1))))){
+                    dp[i+1][j][(parity+1)%2]=cost+((i+1+1)*(j+1));
+                    pq.add(new Pair(dp[i+1][j][(parity+1)%2],i+1,j,(parity+1)%2));
+                }
+                
+
+            }else{
+                if(j-1>=0 && (dp[i][j-1][(parity+1)%2]> (cost+((i+1)*(j-1+1))))){
+                    dp[i][j-1][(parity+1)%2]=cost+((i+1)*(j-1+1));
+                    pq.add(new Pair(dp[i][j-1][(parity+1)%2],i,j-1,(parity+1)%2));
+                }
+                if(i-1>=0 && (dp[i-1][j][(parity+1)%2]> (cost+((i-1+1)*(j+1))))){
+                    dp[i-1][j][(parity+1)%2]=cost+((i-1+1)*(j+1));
+                    pq.add(new Pair(dp[i-1][j][(parity+1)%2],i-1,j,(parity+1)%2));
+                }
+
+                if(j+1<n && (dp[i][j+1][(parity+1)%2]> (cost+((i+1)*(j+1+1))+penalty[i][j]))){
+                    dp[i][j+1][(parity+1)%2]=cost+((i+1)*(j+1+1)+penalty[i][j]);
+                    pq.add(new Pair(dp[i][j+1][(parity+1)%2],i,j+1,(parity+1)%2));
+                }
+                if(i+1<m && (dp[i+1][j][(parity+1)%2]> (cost+((i+1+1)*(j+1))+penalty[i][j]))){
+                    dp[i+1][j][(parity+1)%2]=cost+((i+1+1)*(j+1)+penalty[i][j]);
+                    pq.add(new Pair(dp[i+1][j][(parity+1)%2],i+1,j,(parity+1)%2));
+                }
+
+            }
+
+            if(dp[i][j][(parity+1)%2]>cost+penalty[i][j]){
+                dp[i][j][(parity+1)%2]=cost+penalty[i][j];
+                pq.add(new Pair(dp[i][j][(parity+1)%2],i,j,(parity+1)%2));
+            }
+        }
+
+        return Math.min(dp[m-1][n-1][0],dp[m-1][n-1][1]);
+
+    }
+}
+
+ */
