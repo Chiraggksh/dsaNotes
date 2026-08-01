@@ -545,3 +545,270 @@ so overall code would be like this bhaiiii
 
 
  */
+
+
+/* lc 486: predict the winner:
+
+good question it was bhaii phle m sochaa ki normal apnaa recursion code see ye krke dkhta hu:
+class Solution {
+
+    public boolean helper(int nums[],int i, int j,int score1, int score2, int turn){
+
+        if(i>j){
+            if(score1>=score2) return true;
+            return false;
+        }
+        boolean leftTake;
+        boolean rightTake;
+        if(turn==0){
+            leftTake= helper(nums,i+1,j,score1+nums[i],score2,(turn+1)%2);
+            rightTake=helper(nums,i,j-1,score1+nums[j],score2,(turn+1)%2);
+        }else{
+            leftTake= helper(nums,i+1,j,score1,score2+nums[i],(turn+1)%2);
+            rightTake=helper(nums,i,j-1,score1,score2+nums[j],(turn+1)%2);
+        }
+
+        if(leftTake || rightTake) return true;
+        return false;
+    }
+
+    public boolean predictTheWinner(int[] nums) {
+        int score1=0;
+        int score2=0;
+        int i=0;
+        int j=nums.length-1;
+        return helper(nums,i,j,score1,score2,0);
+    }
+}
+
+iske bdd ek change kia tha ki player 1 kaa first action hi dono side dkhegaa baaki time optimally but vo b faileddd
+
+so i thought ki 1 bhi dkhegaa and 2 bhi dkhegaa....jisme bhi chance h win ka vo dedega but question was saying ki optimally bhi khelgeeee vo
+but thinkkk tu for eg player 1 h toh tu to chalo maximise krega apnaa chances of winning so what u do iss....aap apna both left and right options dkhte ho and check krtee hooo
+left || right but jb playeer 2 ki bari aegii orr jb usne bari chali toh tum tbhi jeet skte ho jb both sides se jeetogee vrna ni kyukii vo to optimally khelegaa naa.....
+
+class Solution {
+
+    public boolean helper(int nums[],int i, int j,int score1, int score2, int turn){
+
+        if(i>j){
+            if(score1>=score2) return true;
+            return false;
+        }
+        boolean leftTake;
+        boolean rightTake;
+        if(turn==0){
+            leftTake= helper(nums,i+1,j,score1+nums[i],score2,(turn+1)%2);
+            rightTake=helper(nums,i,j-1,score1+nums[j],score2,(turn+1)%2);
+            return leftTake || rightTake;
+        }else{
+            leftTake=helper(nums,i+1,j,score1,score2+nums[i],(turn+1)%2);
+            rightTake=helper(nums,i,j-1,score1,score2+nums[j],(turn+1)%2);
+            return leftTake && rightTake;
+        }
+    }
+
+    public boolean predictTheWinner(int[] nums) {
+        int score1=0;
+        int score2=0;
+        int i=0;
+        int j=nums.length-1;
+        return helper(nums,i,j,score1,score2,0);
+    }
+}
+
+this will be recursion code: now can we memoise this?
+class Solution {
+    int dp[][][];
+    public int helper(int nums[],int i, int j,int score1, int score2, int turn){
+
+        if(i>j){
+            if(score1>=score2) return 1;
+            return 0;
+        }
+
+        if(dp[i][j][turn]!=-1) return dp[i][j][turn];
+        int leftTake;
+        int rightTake;
+        if(turn==0){
+            leftTake= helper(nums,i+1,j,score1+nums[i],score2,(turn+1)%2);
+            rightTake=helper(nums,i,j-1,score1+nums[j],score2,(turn+1)%2);
+            return dp[i][j][turn]=(leftTake==1 || rightTake==1)? 1:0;
+
+        }else{
+            leftTake= helper(nums,i+1,j,score1,score2+nums[i],(turn+1)%2);
+            rightTake=helper(nums,i,j-1,score1,score2+nums[j],(turn+1)%2);
+            return dp[i][j][turn]=(leftTake==1 && rightTake==1)? 1:0;
+        }
+    }
+
+    public boolean predictTheWinner(int[] nums) {
+        int n=nums.length;
+        dp=new int[n][n][2];
+
+        for(int a[][]:dp){
+            for(int b[]:a){
+                Arrays.fill(b,-1);
+            }
+        }
+        int score1=0;
+        int score2=0;
+        int i=0;
+        int j=nums.length-1;
+        if(helper(nums,i,j,score1,score2,0)==1) return true;
+        return false;
+    }
+}
+
+wrote this with dp changes(i,j,turn) only but there might be a case ki iss time p score 1 and score 2 alg alg h so wont workk
+lets see mik bhaii approaches
+
+mik bhaiyaa ne btayaa: jse hi optimally ki btt hoti h to think in optimal game strategy--> stone game 1,2,3 (2,3 imp yee krlee sort hojaegaaa)
+
+for eg: (1,5,2) game strategy mee expect usseee worst expect krooo when it is your turn toh do your best....but if dusre ki barii h to expect the mini, worst from it...aisaaa main yahi cruxx h
+
+yee jo bhaiyaa ne btayaa vo blkl hi algg approach h paijii....ki jb game thoery hoti h to apnaa to bestt kroo but samne vale se min expect krowww
+so ap apna takei score and takej score lete ho....score at that idx and aage vala person 1 ke possible moves me se min nikaal le (kyuki player 2 apna best khelega) and apnaaa ese hi take j
+and at the enddd apna best nikaal lee ki max konsaa h kyuki tu person1 h
+
+
+good strategy:
+class Solution {
+
+    public int helper(int i, int j,int nums[]){
+        if(i>j){
+            return 0;
+        }
+        int takeI=nums[i]+Math.min(helper(i+2,j,nums),helper(i+1,j-1,nums));
+        int takeJ=nums[j]+Math.min(helper(i+1,j-1,nums),helper(i,j-2,nums));
+        return Math.max(takeI,takeJ);
+    }
+    public boolean predictTheWinner(int[] nums) {
+        int n=nums.length;
+        int sum=0;
+        for(Integer a:nums){
+            sum+=a;
+        }
+        int score1= helper(0,n-1,nums);
+        if((sum-score1)>score1) return false;
+        return true;
+    }
+}
+
+now u can memoise this:
+class Solution {
+    int dp[][];
+    public int helper(int i, int j,int nums[]){
+        if(i>j){
+            return 0;
+        }
+        if(dp[i][j]!=-1) return dp[i][j];
+        int takeI=nums[i]+Math.min(helper(i+2,j,nums),helper(i+1,j-1,nums));
+        int takeJ=nums[j]+Math.min(helper(i+1,j-1,nums),helper(i,j-2,nums));
+        return dp[i][j]=Math.max(takeI,takeJ);
+    }
+    public boolean predictTheWinner(int[] nums) {
+        int n=nums.length;
+        dp=new int[n][n];
+        for(int a[]:dp){
+            Arrays.fill(a,-1);
+        }
+        int sum=0;
+        for(Integer a:nums){
+            sum+=a;
+        }
+        int score1= helper(0,n-1,nums);
+        if((sum-score1)>score1) return false;
+        return true;
+    }
+}
+
+tc recursion: 2^n and memoise: n*n
+
+iska ek orr recursion tarikaa hoskta h :
+
+difference technique: ki player 1 = numsi+solve(i+1,j) and numsj+solve(i,j-1) aisaa krlee and then tu iska naa bss max nikaal lee jo max diff vahi tera anss 
+aage jb player 2 ki baari aeegii tb b samee hi chlra hoga player 2 bhi optimally khelegeaaa maxdiff shd be >=0 (ye main func me check) thatsittt
+
+ 
+ */
+
+/* lc 354: russian doll envelope
+
+longest increasing sequence: prerequisite h vo krow phle -> lc 300
+
+ */
+
+/* stone games variation: same like predict the winner: optimal game strategy
+
+lc 877: memoised version done with same first approach like studied'
+
+approach 1:
+memoisation
+
+class Solution {
+    int dp[][];
+
+    public int helper(int i, int j, int piles[]){
+        if(i>j) return 0;
+        if(dp[i][j]!=-1) return dp[i][j];
+        int takeI=piles[i]+Math.min(helper(i+2,j,piles),helper(i+1,j-1,piles));
+        int takeJ=piles[j]+Math.min(helper(i+1,j-1,piles),helper(i,j-2,piles));
+        return dp[i][j]=Math.max(takeI,takeJ);
+    }
+    public boolean stoneGame(int[] piles) {
+        int sum=0;
+        int n=piles.length;
+        dp=new int[n][n];
+        for(Integer a:piles) sum+=a;
+        for(int a[]:dp) Arrays.fill(a,-1);
+        int alice=helper(0,n-1,piles);
+        if(sum-alice>=alice) return false;
+        return true;
+    }
+}
+
+approach 1 tabulation:
+class Solution {
+    int dp[][];
+
+    public int helper(int i, int j, int piles[]){
+        int takeI=piles[i]+Math.min(helper(i+2,j,piles),helper(i+1,j-1,piles));
+        int takeJ=piles[j]+Math.min(helper(i+1,j-1,piles),helper(i,j-2,piles));
+        return dp[i][j]=Math.max(takeI,takeJ);
+    }
+    public boolean stoneGame(int[] piles) {
+        int sum=0;
+        int n=piles.length;
+        dp=new int[n][n];
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                if(i>j) dp[i][j]=0;
+                else if (i==j) dp[i][j]=piles[i];
+            }
+        }
+
+        for(int i=n-1;i>=0;i--){
+            for(int j=0;j<n;j++){
+                int a=(i+2<n)? dp[i+2][j]:0;
+                int c=(j-2>=0)? dp[i][j-2]:0;
+                int b=(i+1<n && j-1>=0)? dp[i+1][j-1]:0;
+                int takeI=piles[i]+Math.min(a,b);
+                int takeJ=piles[j]+Math.min(b,c);
+
+                dp[i][j]=Math.max(takeI,takeJ);
+
+
+            }
+        }
+        
+        for(Integer a:piles) sum+=a;
+        int alice=dp[0][n-1];
+        if(sum-alice>=alice) return false;
+        return true;
+    }
+}
+
+esehi approach 2: 
+
+ */
