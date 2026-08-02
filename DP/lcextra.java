@@ -739,7 +739,7 @@ longest increasing sequence: prerequisite h vo krow phle -> lc 300
 
  */
 
-/* stone games variation: same like predict the winner: optimal game strategy
+/* stone games variation: same like predict the winner: optimal game strategy 1,2,3
 
 lc 877: memoised version done with same first approach like studied'
 
@@ -809,6 +809,83 @@ class Solution {
     }
 }
 
-esehi approach 2: 
+esehi approach 2:
+
+
+
+bhai bhaii approach: best thing alice game start krri h.... alice can always pick all odd indices and all even indices....  either u can take all odd and all even
+so alice hmesha jeetegeiii....jiska zyadaa to pick vo krlegiii
+Dear Chirag, 
+Apologies if I missed to mention in the video more about it.
+Notice that,  n is even and the total is odd (Already given in the problem). Split the piles into even-indexed piles (0, 2, 4,.....) and odd-indexed piles (1, 3, 5,....). There are exactly n/2 of each. Since the total is odd, 
+sum_even ≠ sum_odd, so one group is strictly larger. 
+Alice simply picks that group which has larger sum. means ek possibility hmesha true hogi hence just return trueee ;)
+
+STONE GAME 2:
+vahi game thoery: when its your turn do best and when opponent expect worst....
+
+one thing: u cant expect bob ki vo hmesha m tk hi sare elements lega....vo bhi to apnaa max dkhegaaa so loop should be for both so have function for both person
+apni bari me max rkhnaa....and jb opponenet ho to minimum rkhnaa....
+
+and result ko initialise ache se dhyaan se krna.....jb max lena h to -1 else min lena h to max lelenaaa
+
+
+
+
+class Solution {
+    int n;
+    public int aliceScore(int person, int i, int m, int piles[]){
+        if(i>=n) return 0; //i got error due to this thought there wont be base case needed but zrurt hogi bhaiii
+        int result=(person==0)?Integer.MIN_VALUE:Integer.MAX_VALUE;
+        int score=0;
+        for(int x=1;x<=Math.min(2*m,n-i);x++){ //base case handled here coz fir yee score variable me dikkt degaaa islieee out of bounds chla jaega hence think logically
+           if(person==0){
+             score+=piles[i+x-1];
+             result=Math.max(result,score+aliceScore(1,i+x,Math.max(x,m),piles));
+           }else{
+             result=Math.min(result,aliceScore(0,i+x,Math.max(x,m),piles));
+           }
+        }
+        return result;
+    }
+    public int stoneGameII(int[] piles) {
+        n=piles.length;
+        return aliceScore(0,0,1,piles);
+    }
+}
+
+memoised
+class Solution {
+    int n;
+    int dp[][][];
+    public int aliceScore(int person, int i, int m, int piles[]){
+        if(i>=n) return 0; //i got error due to this thought there wont be base case needed but zrurt hogi bhaiii
+
+        if(dp[person][i][m]!=-1) return dp[person][i][m];
+        int result=(person==0)?Integer.MIN_VALUE:Integer.MAX_VALUE;
+        int score=0;
+        for(int x=1;x<=Math.min(2*m,n-i);x++){ //base case handled here
+           if(person==0){
+             score+=piles[i+x-1];
+             result=Math.max(result,score+aliceScore(1,i+x,Math.max(x,m),piles));
+           }else{
+             result=Math.min(result,aliceScore(0,i+x,Math.max(x,m),piles));
+           }
+        }
+        return dp[person][i][m]=result;
+    }
+    public int stoneGameII(int[] piles) {
+        n=piles.length;
+        dp=new int[2][n+1][n+1];
+        for(int a[][]: dp){
+            for(int b[]:a){
+                Arrays.fill(b,-1);
+            }
+        }
+        return aliceScore(0,0,1,piles);
+    }
+}
+
+thats ittt
 
  */
