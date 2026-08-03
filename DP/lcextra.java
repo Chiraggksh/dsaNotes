@@ -941,10 +941,38 @@ STONE GAME 3: lc 1406
 
 appraoch 1 with memo:
 
-
-
-
-
+class Solution {
+    int n;
+    int dp[][];
+    public int helper(int person,int i, int stoneValue[]){
+      if(i>=n) return 0;
+      if(dp[i][person]!=-1) return dp[i][person];
+      int sum=0;
+      int result=(person==0)? Integer.MIN_VALUE:Integer.MAX_VALUE;
+      for(int x=1;x<=Math.min(3,n-i);x++){
+         if(person==0){
+            sum+=stoneValue[i+x-1];
+            result=Math.max(result,sum+helper(1,i+x,stoneValue));
+         }else{
+            result=Math.min(result,helper(0,i+x,stoneValue));
+         }
+      }
+      return dp[i][person]=result;
+    }
+    public String stoneGameIII(int[] stoneValue) {
+        int sum=0;
+        n=stoneValue.length;
+        dp=new int[n][2];
+        for(int a[]:dp) Arrays.fill(a,-1);
+        for(Integer a: stoneValue) sum+=a;
+        int aliceScore=helper(0,0,stoneValue);
+        int bobScore=sum-aliceScore;
+    
+        if(bobScore>aliceScore) return "Bob";
+        else if (bobScore==aliceScore) return "Tie";
+        return "Alice";
+    }
+}
 
 appraoch 2:
 
