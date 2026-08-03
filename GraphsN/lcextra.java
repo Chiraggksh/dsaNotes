@@ -509,3 +509,63 @@ class Solution {
 }
 
  */
+
+/* lc 815 bus routes:
+
+least busses source to target to dhyan ana chahiee bfs me....
+intuition kyaa bolta: 
+
+u were given source heina orr ab sbki knowledge honi chahehiee heinaa ki konse stops route p konse konse bus aati h to hmne map bnaya orr usme store krliee indexes ki kaha kaha h..just indexes not stops
+
+thenn hm source k sare elements legeee...and queue me daldie eg 1 k sareee indexes daldie....ek ek krkeee index khola....if niklgya destination to sizee dedo....vrna apnaa
+if same indexxx h bhaii tb to nii kyuki champu thodi hu ki same index k brr brr daluga....if koi orr index h to daldoo bss thats it.....
+iske liee mjhe visited array bhi rkhna pdegaa bhaiii ki check krrsku ki haa ye yeee to phle hi alr visited h to inko ni krnaa check thats it and u are good to gooo
+
+class Solution {
+    public int numBusesToDestination(int[][] routes, int source, int target) {
+        if(source==target) return 0;
+        HashMap<Integer,List<Integer>> map=new HashMap<>();
+
+        for(int i=0;i<routes.length;i++){
+            for(int j=0;j<routes[i].length;j++){
+                map.computeIfAbsent(routes[i][j],k-> new ArrayList<>()).add(i);
+            }
+        }
+
+        Queue<Integer> q=new LinkedList<>();
+         int vis[]=new int[routes.length];
+        for(Integer a:map.getOrDefault(source,new ArrayList<>())){
+            q.add(a);
+            vis[a]=1;
+        }
+
+        int count=0;
+       
+       
+        while(!q.isEmpty()){
+            count=count+1;
+            int sz=q.size();
+            while(sz>0){
+                int x=q.poll();
+                int temp[]=routes[x];
+              
+
+                for(Integer a:temp){
+                    if(a==target) return count;
+                    List<Integer> temp2=map.get(a);
+
+                    for(Integer b:temp2){
+                        if(vis[b]!=1){
+                            q.add(b);
+                            vis[b]=1;
+                        }
+                    }
+                }
+                sz--;
+            }
+        }
+        return -1;
+    }
+}
+standard bfs it was just implementation error little 
+ */
