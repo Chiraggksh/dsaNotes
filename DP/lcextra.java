@@ -727,10 +727,37 @@ tc recursion: 2^n and memoise: n*n
 
 iska ek orr recursion tarikaa hoskta h :
 
-difference technique: ki player 1 = numsi+solve(i+1,j) and numsj+solve(i,j-1) aisaa krlee and then tu iska naa bss max nikaal lee jo max diff vahi tera anss 
+difference technique: ki player 1 = numsi-solve(i+1,j) and numsj-solve(i,j-1) aisaa krlee and then tu iska naa bss max nikaal lee jo max diff vahi tera anss 
 aage jb player 2 ki baari aeegii tb b samee hi chlra hoga player 2 bhi optimally khelegeaaa maxdiff shd be >=0 (ye main func me check) thatsittt
 
- 
+class Solution {
+public:
+    int n;
+    int t[23][23];
+    
+    //Player1 - Player2
+    int maxDiff(vector<int>& nums, int l, int r) {
+        
+        if(l == r)
+            return nums[l];
+        
+        if(t[l][r] != -1)
+            return t[l][r];
+        
+        int take_left  = nums[l] - maxDiff(nums, l+1, r);
+        int take_right = nums[r] - maxDiff(nums, l, r-1);
+        
+        return t[l][r] = max(take_left, take_right);
+    }
+    
+    bool PredictTheWinner(vector<int>& nums) {
+        n = nums.size();
+        memset(t, -1, sizeof(t));
+        return maxDiff(nums, 0, n-1) >= 0;
+            
+    }
+};
+
  */
 
 /* lc 354: russian doll envelope
@@ -809,9 +836,29 @@ class Solution {
     }
 }
 
-esehi approach 2:
+esehi appraoch 2
+class Solution {
+    int dp[][];
+    public int helper(int piles[], int i, int j){
+        if(i==j) return piles[i];
+        if(dp[i][j]!=-1) return dp[i][j];
+        int takeI=piles[i]-helper(piles,i+1,j);
+        int takeJ=piles[j]-helper(piles,i,j-1);
 
+        return dp[i][j]=Math.max(takeI,takeJ);
+    }
+    public boolean stoneGame(int[] piles) {
+        int n=piles.length;
+        dp=new int[n+1][n+1];
+        for(int a[]:dp){
+            Arrays.fill(a,-1);
+        }
+        int a=helper(piles,0,n-1);
 
+        if(a>=0) return true;
+        return false;
+    }
+}
 
 bhai bhaii approach: best thing alice game start krri h.... alice can always pick all odd indices and all even indices....  either u can take all odd and all even
 so alice hmesha jeetegeiii....jiska zyadaa to pick vo krlegiii
@@ -888,4 +935,132 @@ class Solution {
 
 thats ittt
 
+esehi approach 2: diff appraoch ni aa skti bhaii yahaa as u are heree finding score of alice not just "true" or "false"
+
+STONE GAME 3: lc 1406
+
+appraoch 1 with memo:
+
+
+
+
+
+
+appraoch 2:
+
+class Solution {
+public:
+    int n;
+    vector<int> t;
+    
+    int solve(vector<int>& stoneValue, int i) {
+        if(i == n)
+            return 0;
+        
+        if(t[i] != -1)
+            return t[i];
+        
+        t[i] = stoneValue[i] - solve(stoneValue, i+1);
+        
+        if(i+1 < n)
+            t[i] = max(t[i], stoneValue[i] + stoneValue[i+1] - solve(stoneValue, i+2));
+        
+        if(i+2 < n)
+            t[i] = max(t[i], stoneValue[i] + stoneValue[i+1] + stoneValue[i+2] - solve(stoneValue, i+3));
+        
+        return t[i];
+    }
+    
+    string stoneGameIII(vector<int>& stoneValue) {
+        n = stoneValue.size();
+        t.resize(n+1, -1);
+        
+        int diff =  solve(stoneValue, 0);
+        
+        if(diff < 0)
+            return "Bob";
+        else if(diff > 0)
+            return "Alice";
+        
+        return "Tie";
+    }
+};
+
+
+//Approach-2 (Converting approach-1 to Bottom Up)
+class Solution {
+public:
+
+    string stoneGameIII(vector<int>& stoneValue) {
+        int n = stoneValue.size();
+       
+        vector<int> t(n+1);
+        //t[i] = Alice - Bob
+        
+        for(int i = n-1; i>=0; i--) {
+            
+            t[i] = stoneValue[i] - t[i+1];
+            
+            if(i+2 <= n)
+                t[i] = max(t[i], stoneValue[i] + stoneValue[i+1] - t[i+2]);
+        
+            if(i+3 <= n)
+                t[i] = max(t[i], stoneValue[i] + stoneValue[i+1] + stoneValue[i+2] - t[i+3]);
+        
+        }
+        
+        int diff = t[0];
+        if(diff < 0)
+            return "Bob";
+        else if(diff > 0)
+            return "Alice";
+        
+        return "Tie";
+    }
+};
+
+
+//Approach-3 (Convertin Approach-2 above to constant space)
+class Solution {
+public:
+
+    string stoneGameIII(vector<int>& stoneValue) {
+        int n = stoneValue.size();
+       
+        int a = 0;
+        int b = 0;
+        int c = 0;
+        
+        for(int i = n-1; i>=0; i--) {
+            
+            int result = INT_MIN;
+            
+            result = max(result, stoneValue[i] - b);
+            
+            if(i+2 <= n)
+                result = max(result, stoneValue[i] + stoneValue[i+1] - b);
+        
+            if(i+3 <= n)
+                result = max(result, stoneValue[i] + stoneValue[i+1] + stoneValue[i+2] - c);
+            
+            c = b;
+            b = a;
+            a = result;
+
+        }
+        
+        int diff = a;
+        if(diff < 0)
+            return "Bob";
+        else if(diff > 0)
+            return "Alice";
+        
+        return "Tie";
+    }
+};
+
+
+we can use memo and tabulation here 
+iska recursion difference technique like stone game 1 ki trh krra h....
+iske memo and tabulation se 0(n) and more optimised ki if i+1, i+2, i+3 hi chahiee to puri array kyu rkhee tc:0(n) and sc:0(1)
  */
