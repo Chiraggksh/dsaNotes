@@ -357,3 +357,105 @@ class Solution {
 
 this is our code bhaijiii
  */
+
+
+/* lc 2528 maximise the minimum powered city
+
+jb bhi maximise the min ya minimse the max hoee think in terms of binary search bhaiii
+
+thought pattern: means hme bs lgani h on answer heina...power p lgana h binary search mee low and high hoga minElement of array and max value hoskta h sumStations + k
+
+while(low<=high) mid nikaalo and then if check mid...result=mid, low=mid+1;....else high=mid-1;
+ye sb to thaa khandaani templateeee
+
+but main thingg iss check function?
+sbsee phle to range jitni bhi h power array bnalo phle nikaal lo....and then checkk ki mid hmara valid h ya ni....kse kroge? just see if for eg mid 2 nikla to k add krne k bddd possible h ?
+mtlb basically mid se chotu koi element ni hona chaheieee uss power array me vrna messup hojaga....but ek porblem h yrr chal manlia ek chotu milta h jse 1 and i have k left to m add krta hu stationss and then mjhee jitni range me elements
+h utne mee or changes krne pdegeee hence it would take around n*(2r+1) and binary searach ki alg tc lgriii so this might not work result in tlee
+
+ab ek btt bta range update krni h tooo we know ek to hoti h segment tree and other approach hoti h difference array technique
+
+we knw DAT is used jb range query krni ho: add/subtract...iske binaaa 0(n) tc lgti h but iske sath 0(1) me hojata h
+suppose array ho 2,4,1,6,8 and queries yee aee
+
+1) Add 5 to indices [1,3]
+2) Add 2 to indices [2,4]
+3) Add 3 to indices [0,2]
+
+naive me tu queries tk jaega and then multiply kregaa means q*r overall but idea is instead of telling every city ki add krr itne elements why not just maintain indexes for this
+and then later apna....running total lo and check overall kitna active huaaa
+
+to phle diff of i-1 element kaa array bnaoo....diff[i]=arr[i]-arr[i-1];
+diff why? coz if we take prefix sum....and add to vahi purani array bnjaegiii
+
+now diff array me hum diff[1] me +1 krdege coz vahaa se diff begins and after idx 3 effect ends to subtract -5 there.....
+and hence tu constant time me change krr paegaaa apni cheeze.....
+
+hence in this  diff[i-r]+=stattion[i]....and diff[i+r+1]-=stations[i] and bss baaki bounds check krlenaaa
+now thing is k extra add me kyaa kree.....
+
+ek cheez to pakki h ki uss power array (transformed to diff array) uska minn naa hmare mid se chota ni hona chahieee ek cheez pakki h and if hoga tooo mjhe power dal dalke check krna....
+and if m power station k dalra hu to i would expect ki zyada se zyada power bdheeee hence m koshish kruga max range tk phoch paeee
+
+toh aap greedy khelo eg: 1,2,4,5,0 station h to 1 p add krne se better h i+r th city p jitni min ko need thi (isse zyada kia to range se bhr hojaega min min hi rhega firr) utna daal dunga....
+usse bdh jaegaaa
+so diff array meeee fydaa ye hgoaa: ki right and left i+2*r right h and left h i .....bss firrr
+diff array se pwoer b leloge and range change me bhi help hogi....
+ 
+
+so overall tc: n*log(sum);
+//for copy Arrays.copyOf(diff, n) or diff.clone()
+
+
+class Solution {
+    long diff[];
+    int n;
+
+    public boolean check(long mid, int r, int k){
+        long temp[]=diff.clone();
+        long cumSum=0;
+
+        for(int i=0;i<n;i++){
+            cumSum+=temp[i];
+            if(cumSum<mid){
+                long need=mid-cumSum;
+                if(need>k) return false;
+                k-=(int)need;
+                cumSum+=need;
+                if((i+2*r+1)<n)temp[i+2*r+1]-=need;
+            }
+        }
+        return true;
+    }
+
+    public long maxPower(int[] stations, int r, int k) {
+        n=stations.length;
+        long low=Integer.MAX_VALUE;
+        long high=0;
+        long result=0;
+
+        diff=new long[n];
+        for(int i=0;i<n;i++){
+            low=Math.min(low,(long)stations[i]);
+            high+=stations[i];
+            diff[Math.max(0,i-r)]+=stations[i];
+            if((i+r+1)<n) diff[i+r+1]-=stations[i];
+        }
+        high+=k;
+
+        while(low<=high){
+            long mid=high+(low-high)/2;
+            if(check(mid,r,k)){
+                result=mid;
+                low=mid+1;
+            }else{
+                high=mid-1;
+            }
+        }
+
+        return result;
+    }
+}
+
+this will be our approach bhaiii 
+ */
