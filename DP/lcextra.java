@@ -1092,3 +1092,109 @@ we can use memo and tabulation here
 iska recursion difference technique like stone game 1 ki trh krra h....
 iske memo and tabulation se 0(n) and more optimised ki if i+1, i+2, i+3 hi chahiee to puri array kyu rkhee tc:0(n) and sc:0(1)
  */
+
+/* tallest billboard: lc 956
+
+bhaii good question h yeee i misinterpreted the question and phle sum lia and then sirf ek variable change krta rhaa like this
+class Solution {
+    int n;
+    public int helper(int rods[],int i, int s, int SUM){
+        if(i==n) return 0;
+        if(s==SUM) return s;
+        int newSum=s+rods[i];
+        int take=helper(rods,i+1,newSum,SUM-rods[i]);
+        int notTake=helper(rods,i+1,s,SUM);
+
+        return Math.max(take, notTake);
+    }
+    public int tallestBillboard(int[] rods) {
+        n=rods.length;
+        int SUM=0;
+        for(Integer a:rods) SUM+=a;
+
+        return helper(rods,0,0,SUM);
+    }
+}
+    
+but bhaiji main problem was kii tu SUM me se minus thodi krra h vo....jb number aara h u are just accounting ki m rods me se vo lunga ya ni lunga....if lunga to sum se minus if ni lunga to sum jsa tha vsa butt ek or scenario hoskta h naa bhaii
+ki tunee naa to liaaa orr sum se bhi remove krdiaa essentially usko discard krdiaa....tb maybee acha score ae? hence u do thattt
+
+mik bhaiya ne bhi same appraoch lgaii bss niche s uthaya like this 
+
+class Solution {
+public:
+    int n; 
+    
+    int solve(vector<int>& rods, int i, int s1, int s2) {
+
+        if (i == n) {
+            if (s1 == s2)
+                return s1;
+
+            return 0;
+        }
+
+        
+        int ans = 0;
+
+        int nothing  = solve(rods, i + 1 , s1 , s2);
+        int in_rod_1 = solve(rods, i + 1 , s1 + rods[i], s2);
+        int in_rod_2 = solve(rods, i + 1 , s1 , s2 + rods[i]);
+
+        return max({nothing, in_rod_1, in_rod_2});
+    }
+    
+    int tallestBillboard(vector<int>& rods) {
+        n = rods.size();
+
+        return solve(rods, 0, 0, 0);
+    }
+};
+
+
+//Approach-2 (We can't take t[21][5001][5001] because it will casue Memory Limit Exceed
+//Instead of storing s1 and s2, we can store (s1-s2) i.e. diff
+//i.e. t[n+1][max diff we can get]
+
+  To avoid negative diff, we will use same trick like we did in Leetcode-1027. Longest Arithmetic Subsequence (Adding an offset)
+
+  ab memoise new tarike se krna pdega....as this will surely result in tle
+
+ultimately goal iss l1==l2....means diff=0 so diff leloo to reduce tc....
+and mik bhaiyaa ya khudka approach l1 and sum k tarike se
+ 
+in your approach sum longer than sum hoskta h and in mik appraoch diff <0 bhi hosktaa h ....sooo how to solvee thiss?
+mik bhai ki approach seee tera resultt /2 hona chahiee kyuki vo bss max length btakeee jara h kyuki add krra h bss...
+and diff se bchne k lieee offset concept kaa usee krowww
+
+class Solution {
+    int n;
+    int dp[][];
+    int offset=5000;
+
+    public int helper(int rods[],int i,int diff){
+        if(i>=n){
+            if(diff==0) return 0;
+            return Integer.MIN_VALUE;
+        }
+        if(dp[i][diff+offset]!=-1) return dp[i][diff+offset];
+        int a=rods[i]+helper(rods,i+1,diff+rods[i]);
+        int b=rods[i]+helper(rods,i+1,diff-rods[i]);
+        int c=helper(rods,i+1,diff);
+
+        return dp[i][diff+offset]=Math.max(a,Math.max(b,c));
+    }
+
+    public int tallestBillboard(int[] rods) {
+        n=rods.length;
+        dp=new int[n][2*5000+1];
+        for(int a[]:dp){
+            Arrays.fill(a,-1);
+        }
+        int ans=helper(rods,0,0);
+        if(ans<0) return 0;
+        return ans/2;
+
+    }
+}
+ */
