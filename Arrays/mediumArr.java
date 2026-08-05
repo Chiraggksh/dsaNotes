@@ -1013,7 +1013,6 @@ better/optimal: ek bht sahi approach seekhi ki bhaii abhi tk m schrha tha ki pre
         consider array: [1,2,3,-1,1,1,1,4,2,-3] ab dkh agrr tu schrha ki prefix sum add hote rhega to soch agar same key ajati h map ki agar sum 3 already h to merko usme max length chahie thi islie ni cheda
         but isme to sari chahiee na hence we can take count of sums not their indexes as hme indexes ki zrurt hi ni
         so thats itt yehi approach h bhai mere
- */
 
 class SubarrayCount {
     public int subarraySum(int[] nums, int k) {
@@ -1036,4 +1035,10 @@ class SubarrayCount {
         
     }
 }
+
+NOTE: if u thinking ki number of subarrays h apna sliding window lgaleta hu to vahi rukjaa....u shd know ki isme negatives value bhi h so vo fail krrjaegiii hence wont be worth itt
+
+*/
+
+
 

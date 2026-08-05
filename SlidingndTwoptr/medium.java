@@ -612,9 +612,9 @@ bhai terko ek to binary subarray di h 0,1 mee and your goal is to find number of
 ye bhi same hi problem h toh we could have used hashing example
 
 but as they are binary so we will optimise it further usme tha tc:0(n) and sc:0(n) ab optimal me tc to same hi rhegi we can better sc 
-toh na external ds lena naa kch krna so kyaa krrskte h hum exactlyyyy 2 ptr approach
+toh na external ds lena naa kch krna so kyaa krrskte h hum exactlyyyy 2 ptr approach (we this after hashing agli optimal approach yahi aati h)
 
-bhaii sbse pehle jitni 2 ptr approach hmne seekhi h hm lgate h 
+ real solution start: bhaii sbse pehle jitni 2 ptr approach hmne seekhi h hm lgate h 
 eg lele [1,0,0,1,1,0] ab isme hme number of subarrays chahie not length 
 toh agar normal pattern se chelga phle aegaa ans if sum==2 dkhrha hu toh 1,0,0,1 okayy good count++ then 1,0,0,1,1 aya so ab left bdhega and left -- hokee bnjaega 0,0,1,1 ab jse hi 2 hgya count ++ hojaega
 and right ++ hojaegaa but ek btt btaa dont u think we missed out on some cases?
@@ -640,8 +640,6 @@ bs ek edge case lgadena ki if goal<0 return 0 ----most important h bhaiii yee ed
 
 tc:0(2*2n) ik compromised butt vahi h ki and sc:0(1)
 isme ek btt dhyaan de chaahe binary ho yaa naa ho yee work kregaa ye vaali approach if u can think of good 
-
- */
 
 class NumberSubarrayWithSum {
     public int numberSubarrays(int arr[], int goal){
@@ -674,6 +672,47 @@ class NumberSubarrayWithSum {
         
     }
 }
+
+another sliding window appraoch:
+dekhh jo tu approach dkhrha tha ki sare possible answers ni aare vo bss isi vjhse ni aa pare the kyuki 0 value thiii
+0 se sum kch bdh to skta ni to possible hoskta h ki aage vali subarrays bhi viable ho noo?
+hence isileiee bss this approach can be usedd haa purani approach bhi bdhiaa h but this onee iss also goatedd
+
+// This could be a straightforward sliding window but the presence of 0 makes it a little tricky.
+// Example: [0, 0, 0, 1, 1] -> Total subarrays having goal = 2 will be 4 - {0, 0, 0, 1, 1}, {0, 0, 1, 1}, {0, 1, 1}, {1, 1}
+// So, simply find the count of zeros before the sum has reached the goal i.e., 3 (Now, 1+1 = goal, so total subarrays = prefix_zeros + 1 = 3 + 1 = 4)
+// T.C: O(n)
+// S.C: O(1)
+
+
+class Solution {
+    public int numSubarraysWithSum(int[] nums, int goal) {
+        int left=0;
+        int zeroes=0;
+        int sum=0;
+        int count=0;
+
+        for(int right=0;right<nums.length;right++){
+            sum+=nums[right];
+            while(left<right && (nums[left]==0 || sum>goal)){
+                if(nums[left]==0) zeroes++;
+                else zeroes=0;
+
+                sum-=nums[left];
+                left++;
+            }
+
+            if(sum==goal){
+                count=count+1+zeroes;
+            }
+        }
+        return count;
+    }
+}
+
+ */
+
+
 
 /* number of nice subarrays
 

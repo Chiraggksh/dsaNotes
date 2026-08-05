@@ -2213,3 +2213,10 @@ class Solution {
 
 
  */
+
+/* lc 525: contiguous subarray
+similar: 560, 930, 1074
+
+
+
+ */
