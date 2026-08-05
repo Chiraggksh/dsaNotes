@@ -2146,3 +2146,70 @@ class Solution {
 }
 this will be sliding window approach bhaiiii
  */
+
+/* lc 238: product of array except self: 4 approaches
+
+brute simple: n^2 jb i!=j...thats ittt
+
+second using division: jo aapne kiaa 
+
+class Solution {
+    public int[] productExceptSelf(int[] nums) {
+        int product=1;
+        int n=nums.length;
+        int isZero=0;
+        for(int i=0;i<n;i++){
+            if(nums[i]==0){
+                isZero++;
+                continue;
+            }
+            product*=nums[i];
+        }
+        
+        int ans[]=new int[n];
+        if(isZero>1) return ans;
+
+        for(int i=0;i<n;i++){
+            if(nums[i]==0){
+                ans[i]=product;
+                continue;
+            }
+            ans[i]=isZero==1?0:product/nums[i];
+        }
+        return ans;
+    }
+}
+
+but division not allowed:
+
+somehow apke pss left and right product hota to kaam bnjata heinaa....abe simplee si btt left and right array leletaaa naa bss yahi to chahiee thaa
+2 array lgegiii bss
+
+iski tc:0(n) and sc:0(n)
+
+more optimised?: without extra space
+
+class Solution {
+    public int[] productExceptSelf(int[] nums) {
+        int n=nums.length;
+        int ans[]=new int[n];
+
+        int product=1;
+        for(int i=0;i<n;i++){
+            ans[i]=product;
+            product=product*nums[i];
+        }
+
+        product=1;
+
+        for(int i=n-1;i>=0;i--){
+            ans[i]=ans[i]*product;
+            product*=nums[i];
+        }
+
+        return ans;
+    }
+}
+
+
+ */
