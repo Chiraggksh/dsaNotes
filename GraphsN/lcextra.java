@@ -569,3 +569,52 @@ class Solution {
 }
 standard bfs it was just implementation error little 
  */
+
+/* lc 3310: remove methods from project
+
+normal dfs implementation it was bhaiii
+
+class Solution {
+    public void dfs(int vis[],int k, List<List<Integer>> adjList){
+        vis[k]=1;
+        for(Integer a:adjList.get(k)){
+            if(vis[a]!=1){
+                dfs(vis,a,adjList);
+            }
+        }
+    }
+
+    public List<Integer> remainingMethods(int n, int k, int[][] invocations) {
+       List<List<Integer>> adjList=new ArrayList<>();
+       for(int i=0;i<n;i++){
+        adjList.add(new ArrayList<>());
+       } 
+
+       int vis[]=new int[n];
+       for(int i=0;i<invocations.length;i++){
+        adjList.get(invocations[i][0]).add(invocations[i][1]);
+       }
+
+       dfs(vis,k,adjList);
+       boolean valid=true;
+
+       for(int i=0;i<invocations.length;i++){
+        if(vis[invocations[i][0]]!=1 && vis[invocations[i][1]]==1){
+            valid=false;
+            break;
+        } 
+       }
+
+    
+
+       List<Integer> ans=new ArrayList<>();
+
+       for(int i=0;i<n;i++){
+        if(!valid || vis[i]!=1){
+            ans.add(i);
+        }
+       }
+       return ans;
+    }
+}
+ */
