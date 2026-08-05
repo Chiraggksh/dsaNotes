@@ -2217,6 +2217,70 @@ class Solution {
 /* lc 525: contiguous subarray
 similar: 560, 930, 1074
 
+bhaii i thought ismee bhi sliding window lgakee dkhletee h kya pta hojaeee
+but wont workk
+
+class Solution {
+    public int findMaxLength(int[] nums) {
+        int n=nums.length;
+        int left=0;
+        int count0=0;
+        int count1=1;
+        int ans=0;
+
+        for(int right=0;right<n;right++){
+            if(nums[right]==0){
+                count0+=1;
+            }else{
+                count1+=1;
+            }
+            while(left<right && (n-1)-right<Math.abs(count0-count1)){
+                if(nums[left]==0){
+                    count0-=1;
+                }else{
+                    count1-=1;
+                }
+                left++;
+            }
+            if(count0==count1){
+                ans=Math.max(ans,right-left+1);
+            }
+        }
+        return ans;
+    }
+}
+
+cozz u never knoww kya pattern flww krre h yee...orr kitnaa max length h inkaaa so wontt apply heree
+The two-pointer / sliding window approach fails because the count of zeros and ones is not monotonic—shrinking the window from the left doesn't guarantee you are moving closer to equal counts of 0 and 1.
+
+therefore use hashmap in this
+ab 0 se load bdhegii to 0 ko -1 se cumulative sum lee that would be much better vroo
+
+class Solution {
+    public int findMaxLength(int[] nums) {
+        HashMap<Integer,Integer> map=new HashMap<>();
+        int sum=0;
+        int len=0;
+        map.put(0,-1);
+
+        for(int i=0;i<nums.length;i++){
+            sum+=(nums[i]==0)? -1: 1;
+
+            if(map.containsKey(sum)){
+                len=Math.max(len,i-map.get(sum));
+            }else{
+                map.put(sum,i);
+            }
+
+        }
+        return len;
+    }
+}
+
 
 
  */
+
+/* lc 1074 same pattern
+ */
+
