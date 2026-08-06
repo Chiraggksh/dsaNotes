@@ -2276,11 +2276,69 @@ class Solution {
         return len;
     }
 }
-
-
-
  */
 
 /* lc 1074 same pattern
+ */
+
+/* lc 3345: easy one but good observation smallest divisible digit product
+
+class Solution {
+
+    public int last(int n){
+        int count=0;
+        int ans=1;
+        while(n>0){
+            if(count==0){
+                n=n/10;
+                count++;
+                continue;
+            }
+            
+            ans=ans*(n%10);
+            n=n/10;
+            count++;
+        }
+        return ans;
+    }
+    public int smallestNumber(int n, int t) {
+        if(n<t) return t;
+        int productRecent=last(n);
+        int lastDigit=n%10;      
+        int res=n/10; 
+        for(int i=lastDigit;i<=9;i++){
+            if((productRecent*i)%t==0){
+                return (res*10)+i;
+            }
+        }
+        return -1;
+    }
+}
+
+i was thinking ki last digit change hogii bss last ko hi krloww but i was wrong aisa bhi hoskta h ki recent product me changes krne pdjaee how will u
+eg 19 last 9 h return -1 krdegaaa but actual jwab tha 20 so just fall to brute approach
+
+class Solution {
+    public int product(int n){
+        int ans=1;
+        while(n>0){
+            ans*=n%10;
+            n=n/10;
+
+        }
+        return ans;
+    }
+    public int smallestNumber(int n, int t) {
+        while(true){
+            if(product(n)%t==0){
+                return n;
+            }
+            n++;
+        }
+    
+    }
+}
+
+
  */
 
