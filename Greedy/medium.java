@@ -79,48 +79,7 @@ guaranteed h ki ek way h jane kaa end tkk tell me min number of ways u can take 
 
 so basically vahi approach ki recursion use krega bhaii tu ab kyuki end tk ni jaana balki hrr element p jana h, hrr ways ko traverse krna h and then ek conclusion p phochna h ki yee element hoga
 
-this was my approach
-class Solution {
-
-    public void helper(int arr[], int ptr, int count, int min[]){
-        if(ptr>=arr.length-1){
-            min[0]=Math.min(min[0],count);
-            return;
-        }
-        for(int i=1;i<=arr[ptr];i++){
-            helper(arr,ptr+i,count+1,min);
-        }
-
-    }
-
-    public int jump(int[] nums) {
-        int min[]=new int[1];
-        min[0]=Integer.MAX_VALUE;
-
-        helper(nums,0,0,min);
-        return min[0];
-    }
-}
-
-kch extra learning:
-ab dekhh tune yee code likhaa good approach tho u can optimise itt more....ki aage check hi naa kre just use this in your loop
-for(int i=1;i<=arr[ptr] && ptr+i<arr.length;i++){
-    helper(arr, ptr+i, count+1, min);
-}
-
-now why did i sent min array and not variable?: bhaii simplee kher normal bhi chaljataa but it is used jb mjhe bhr vale variable func ki value change krni ho....variables are always sent as copy but array are not
-for eg: 
-public void fun(int x){
-    x = 10;
-}
-
-public static void main(String[] args){
-    int a = 5;
-    fun(a);
-    System.out.println(a);
-} //will output 5 kyuki function me a ni bhja gya balki uski copy bhji gyii h but array me reference se bhja jaata h so this got clear 
-
-orr striver code se bhi can be solved   
+striver code se bhi can be solved   
 class Solution {
 
     public int helper(int arr[], int ptr, int count){
@@ -201,6 +160,8 @@ isme as u can see will create inconsistencies kyuki hrr ptr me count ki value al
 so we usedd different approach ki count htadiaa and rather simple normal 1d krdiaa agar uprr vali approach rkhtaa toh merko n^2 lgraaa hotaaa ho jata but 2d dp se
 now lets seee 1d dp se another approach
 did workkkk
+
+soln in 0(n)
 
 now we knew ki dfs approach itni kaam ni aegii so we did bfs approach and hmara anss agyaa tha
 class Solution {
