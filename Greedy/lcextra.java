@@ -1104,3 +1104,84 @@ class Solution {
     }
 }
  */
+
+/* lc 1326: min taps to open garden
+
+
+bhai mne simple si btt kriii ranges thi ho bounds me left and right nikaal liaa and then left k se kitna max jaa skta hu vo nikaal liaa main bs yehi thaa
+ab bss ye niklaa to jump game 2 ki trhh krlooo hojaegaaa huihuihui
+
+main pattern iss just see ek point se kitna maxx jaa skte hooo ap....
+class Solution {
+    public int minTaps(int n, int[] ranges) {
+        int arr[]=new int[n+1];
+        for(int i=0;i<=n;i++){ 
+            int left=Math.max(0,i-ranges[i]);
+            int right=Math.min(n,i+ranges[i]);
+            arr[left]=Math.max(arr[left],right);
+        }
+        
+        int taps=0;
+        int start=0;
+        int end=0;
+        int farthest=0;
+
+        while(end<n){
+            if(start>end) return -1;
+            for(int i=start;i<=end;i++){
+                farthest=Math.max(farthest,arr[i]);
+                if(farthest>=n) return taps+1;
+            }
+
+            taps++;
+            start=end+1;
+            end=farthest;
+
+        }
+
+        return taps;
+
+
+
+    }
+}
+
+
+mik bhaiya approach
+
+class Solution {
+public:
+    int minTaps(int n, vector<int>& ranges) {
+        vector<int> startEnd(n+1, 0);
+        
+        for(int i = 0; i<ranges.size(); i++) {
+            
+            int start = max(0, i - ranges[i]);
+            int end   = min(n, i + ranges[i]);
+            
+            startEnd[start] = max(startEnd[start], end);
+            
+        }
+        
+        int taps     = 0;
+        int currEnd  = 0;
+        int maxEnd   = 0;
+        
+        for(int i = 0; i<n+1; i++) {
+            
+            if(i > maxEnd)
+                return -1;
+            
+            if(i > currEnd) {
+                taps++;
+                currEnd = maxEnd;
+            }
+            
+            maxEnd = max(maxEnd, startEnd[i]);
+            
+        }
+        
+        return taps;    
+    }
+};
+ */
