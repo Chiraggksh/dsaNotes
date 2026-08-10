@@ -1,4 +1,4 @@
-package dsaNotes.Arrays;
+
 import java.util.*;
 
 //ARRAYS
@@ -443,7 +443,6 @@ BRUTE : brute way would be ek ek element uthao from array 1 and usko check kro i
 tc: 0(n1*n2) and sc:0(n2)
 
 optimal: means vahi 2 ptr as sorted h tohh dimaag lga: tc:0(chotu array) haan worst case me 0(n1+n2) hoskti h ki phle i bdhrha h kbhi j bdh rha h ek ek alternatively thats it
- */
 
 class Intersection {
     public ArrayList<Integer> intersection(int arr1[], int arr2[]) {
@@ -473,6 +472,8 @@ class Intersection {
         return list;
     }
 }
+ */
+
 
 //FIND MISSING NUMBER
 /*

@@ -1,4 +1,4 @@
-package dsaNotes.LinkedList;
+
 
 /* add 2 numbers in linked list:
 bhaiii l1 and l2 die honge u just have to reverse them find their sum and give results in reverse order for eg:

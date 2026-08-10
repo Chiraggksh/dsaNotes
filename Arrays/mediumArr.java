@@ -1,4 +1,4 @@
-package dsaNotes.Arrays;
+
 import java.util.*;
 
 //random check for pushing
@@ -888,9 +888,7 @@ optimal tarika: matrix di h na uska transpose krde and then transpose krke rows 
                kyuki hme same space me hi kaam krna h toh thoda dhyaan se observe krna pdega diagonal toh same hi rhege dkhh right?
                main iss baaki elements swap krne h taki unnecessary swap na hojae then we apply transpose on only one halff
                and then we just reverse
-               
-
- */
+   
 class Rotate {
     
     public void rotate(int[][] matrix) {
@@ -921,6 +919,9 @@ class Rotate {
         
     }
 }
+
+ */
+
 
 //4 divisors: lc 1390 --> main to learn how to find divisors by sqrt method looping tc:0(n*root n)
 class FourDivisors {

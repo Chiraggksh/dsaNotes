@@ -1,4 +1,4 @@
-package dsaNotes.Greedy;
+
 import java.util.*;
 
 //dp valee solve krr: valid paranthesis, jump game 2, min coins, 

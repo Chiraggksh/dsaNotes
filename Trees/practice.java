@@ -1,4 +1,4 @@
-package dsaNotes.Trees;
+
 import java.util.*;
 public class practice {
      int val;

@@ -1,4 +1,3 @@
-package dsaNotes.Greedy;
 
 /* bag of tokens problem: lc 948
 

@@ -1,4 +1,4 @@
-package dsaNotes.Arrays;
+
 import java.util.*;
 
 //pascals triangle

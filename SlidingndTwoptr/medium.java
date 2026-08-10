@@ -1,4 +1,4 @@
-package dsaNotes.SlidingndTwoptr;
+
 import java.util.*;
 
 /* bhaii aaj hum sliding window ke patterns ki btt krteee h and templates they have

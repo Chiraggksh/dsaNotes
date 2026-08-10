@@ -1,4 +1,4 @@
-package dsaNotes.Sorting;
+
 
 public class QuickSort {
 

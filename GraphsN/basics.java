@@ -1,4 +1,4 @@
-package dsaNotes.GraphsN;
+
 import java.util.*;
 
 /* BASICS
@@ -347,10 +347,9 @@ so isme total islands h 3 :
 
 so tc:0(n^2) for loop in order to check for 1 and 0(n^2)*8 overall for dfs/bfs traversal ki itne mark hgyee h
  and  and sc: 0(n^2) for vis and 0(n^2) for queue is worst
- */
 
 
-class IslandsDFS {
+ class IslandsDFS {
 
     static int[] rowDir = {-1,-1,-1, 0,0, 1,1,1};
     static int[] colDir = {-1, 0, 1,-1,1,-1,0,1};
@@ -446,6 +445,10 @@ class IslandsBFS {
     }
 }
 
+ */
+
+
+
 /*beautiful learning from this concept: bhai doubt yee tha ki chalo manlia queu mee add kr rhe h hum i,j jb bhi neighbour milrha then why cant we do vis[i][j] at starting of loop rather than what we are doing immediately after finding neighbour?
 the anss iss ki hmara bfs break hojaegaa bhaii iski vjhseee.....multiple rows,cols queue me ajaegeee for eg 
 
@@ -461,11 +464,9 @@ means hmari queue me 11 ki 2 entries h hence multiple entries so rule of the thu
 4-> Rotten oranges -> O(N^2*4)
 ** 5-> Cycle Detection in undirected graphs:-> O(V+2E): bhai isme thoda dimaag ghumm gyaa menee baaki sb sahi kia bss ek little mistake hogyi ki jb visited [neighbour]= 1 ki condition dalrha hu toh ye bhi to check krna h naa ki vo parent to nhi
        vrna toh vo vse hi cycle detect krdega hence think logically and calmnly -> mjhe queue me parent add krke bhjna hoga ki yele lund ke checkk krr if ye ni mtlb adjacent visited h mtlb cycle h simpell
-                    
- */
-
- //code for bfs cycle detection: 
-
+   
+       
+ //code for bfs cycle detection:       
  class BFScycle {
     
     class Pair{
@@ -532,6 +533,11 @@ means hmari queue me 11 ki 2 entries h hence multiple entries so rule of the thu
         return false;
     }
 }
+       
+ */
+
+ 
+
 
 //code for dfs cycle detection: 
 
@@ -554,7 +560,7 @@ means hmari queue me 11 ki 2 entries h hence multiple entries so rule of the thu
 
 //TIME COMPLEXITY FOR THIS -> O(n) for loop and O(V+2e) for traversal
 
-//DISTANCE OF NEAREST CELL HAVING 1/0
+/*DISTANCE OF NEAREST CELL HAVING 1/0
 
 class NearestCell {
 
@@ -625,6 +631,9 @@ class NearestCell {
         return res;
     }
 }
+*/
+
+
 
 // **replace 0 with X
 /*
@@ -841,7 +850,7 @@ class DistinctIslands {
 BIPARTITE GRAPHS? -> bhai isme agar tu sochra h ki normal parent vala cycle detection kaam krega to janaab ni tu vertices thodi check krra h tu toh color check krra h naa vo kse rkhega
 therefore, we need a color array smjha? ab sbb link horha h? ab sbbb clear horha h? heinaa ki kse kse kya tha 
 bs thats ittt hence we will use color array -> ab chahe tu yee bipartite bfs se krr ya dfs se krr ki farq penda
- */
+
 
  class Bipartite {
     
@@ -902,6 +911,9 @@ bs thats ittt hence we will use color array -> ab chahe tu yee bipartite bfs se 
         return true;
     }
 }
+
+ */
+
 
 
 /*

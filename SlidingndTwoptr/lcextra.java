@@ -1,4 +1,4 @@
-package dsaNotes.SlidingndTwoptr;
+
 import java.util.*;
 
 /* sliding window maximum approach -- leetcode 239

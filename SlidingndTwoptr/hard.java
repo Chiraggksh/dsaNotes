@@ -1,4 +1,4 @@
-package dsaNotes.SlidingndTwoptr;
+
 import java.util.*;
 
 /* longest substring with atmost k distinct characters

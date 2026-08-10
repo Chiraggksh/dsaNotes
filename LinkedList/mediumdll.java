@@ -1,4 +1,4 @@
-package dsaNotes.LinkedList;
+
 
 /* delete all occurences of a key in dll
 bhaii key di jaegi usko delete krna h jse 10,4,10,10,6,10 and key=10 so ans is 4,6

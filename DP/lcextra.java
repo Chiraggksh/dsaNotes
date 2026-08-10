@@ -766,7 +766,7 @@ longest increasing sequence: prerequisite h vo krow phle -> lc 300
 
  */
 
-/* stone games variation: same like predict the winner: optimal game strategy 1,2,3
+/* stone games variation: same like predict the winner: optimal game strategy 1,2,3,4
 
 lc 877: memoised version done with same first approach like studied'
 
@@ -1091,6 +1091,102 @@ public:
 we can use memo and tabulation here 
 iska recursion difference technique like stone game 1 ki trh krra h....
 iske memo and tabulation se 0(n) and more optimised ki if i+1, i+2, i+3 hi chahiee to puri array kyu rkhee tc:0(n) and sc:0(1)
+
+
+
+STONE GAME 4:
+i wrote n^2 solution but it gave tle
+
+NOTE: this is wrong code
+class Solution {
+    Boolean dp[][];
+    public boolean helper(int player, int score){
+        if(score<=0){
+            if(player==1) return true;
+            return false;
+        }
+        if(dp[player][score]!=null){
+            return dp[player][score];
+        }
+        for(int i=1;i*i<=score;i++){
+            int ans=i*i;
+            if(helper((player+1)%2,score-ans)){
+                return dp[player][score]=true;
+            }
+        }
+        return dp[player][score]=false;
+    }
+    public boolean winnerSquareGame(int n) {
+        dp=new Boolean[2][n+1];
+        return helper(0,n);
+    }
+}
+
+
+okayy got itt bhaii mneee isme min max algo to lgaii butt bob ka to logic hi ni likha ki jb bob ka recursion chlega to ksee kyaa krnaa
+got it but one question when its bob turn...then okay i got that we are seeing in future that whatever gives me false means alice has won....so shouldnot i return true? .....for this why m i returning false?
+
+so ans: 
+
+class Solution {
+    Boolean dp[][];
+    public boolean helper(int player, int score){
+        if(score<=0){
+            if(player==1) return true;
+            return false;
+        }
+        if(dp[player][score]!=null){
+            return dp[player][score];
+        }
+        for(int i=1;i*i<=score;i++){
+            int ans=i*i;
+            boolean next=helper((player+1)%2,score-ans);
+
+            if(player==0){
+                if(next) {return dp[player][score]=true;}
+            }else{
+                if(!next){return dp[player][score]=false;}
+            }
+        }
+
+        return dp[player][score]=player==0? false: true;
+        
+    }
+    public boolean winnerSquareGame(int n) {
+        dp=new Boolean[2][n+1];
+        return helper(0,n);
+    }
+}
+
+actual code yee hoga and logic ye h ki bhaii ye min max algo lgai h tune...jisme alice ki turn hogi to use bss ye dkhna h where is she winning
+and jb bob ki bari aegi to usee bss ye dkhna h kahaa false aara h...if false agyaa to sorted baatcheet...return krdegaa false...
+thats ittt
+
+mik approach:
+the main thing was optimally janaa h bhaiii person ki zrurt ni h bss apnaaa score ka work dkhh aage vala function false ana chahie bsss
+do memo + bottom up
+
+class Solution {
+    Boolean dp[];
+    public boolean helper(int n){
+         if(n==0) return false;
+         if(dp[n]!=null) return dp[n];
+        for(int i=1;i*i<=n;i++){
+            int ans=i*i;
+            if(!helper(n-ans)) return dp[n]=true;
+        }
+        return dp[n]=false;
+    }
+    public boolean winnerSquareGame(int n) {
+        dp=new Boolean[n+1];
+        return helper(n);
+    }
+}
+tc: o(n*sqrt(n))
+
+tabulation:
+
+
  */
 
 /* tallest billboard: lc 956

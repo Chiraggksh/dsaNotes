@@ -1,4 +1,4 @@
-package dsaNotes.Arrays;
+
 import java.util.*;
 
 /* lc 3740 and 3741
