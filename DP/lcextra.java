@@ -1185,7 +1185,35 @@ class Solution {
 tc: o(n*sqrt(n))
 
 tabulation:
+class Solution {
+    Boolean dp[][];
+    public boolean helper(int player, int score){
+        if(score<=0){
+            if(player==1) return true;
+            return false;
+        }
+        if(dp[player][score]!=null){
+            return dp[player][score];
+        }
+        for(int i=1;i*i<=score;i++){
+            int ans=i*i;
+            boolean next=helper((player+1)%2,score-ans);
 
+            if(player==0){
+                if(next) {return dp[player][score]=true;}
+            }else{
+                if(!next){return dp[player][score]=false;}
+            }
+        }
+
+        return dp[player][score]=player==0? false: true;
+        
+    }
+    public boolean winnerSquareGame(int n) {
+        dp=new Boolean[2][n+1];
+        return helper(0,n);
+    }
+}
 
  */
 
