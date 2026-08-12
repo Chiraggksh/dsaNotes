@@ -459,3 +459,90 @@ public class Solution {
 }
 
  */
+
+/* lc 2958: length of longest subarray with atmost k freq: 
+
+
+class Solution {
+    public int maxSubarrayLength(int[] nums, int k) {
+        int max=-1;
+        HashMap<Integer,Integer> map=new HashMap<>();
+        int n=nums.length;
+        int num=-1;
+        int left=0;
+        int ans=0;
+
+        for(int right=0;right<n;right++){
+            map.put(nums[right],map.getOrDefault(nums[right],0)+1);
+            if(map.get(nums[right])>max){
+                num=nums[right];
+                max=map.get(nums[right]);
+            }
+            if(max>k){
+                map.put(nums[left],map.getOrDefault(nums[left],0)-1);
+                if(num==nums[left]){
+                    max--;
+                }
+                left++;
+            }
+            if(max<=k) ans=right-left+1;
+        }
+        return ans;
+    }
+}
+
+wrote this approach but few tc failed coz tu max or num lera h but possible ki kisi orr element ki bhi freq max ki jitni ho to ksee krogee solveee bht messup hojaegaa just apply normalyl
+
+class Solution {
+    public int maxSubarrayLength(int[] nums, int k) {
+       
+        HashMap<Integer,Integer> map=new HashMap<>();
+        int n=nums.length;
+        int left=0;
+        int ans=0;
+
+        for(int right=0;right<n;right++){
+            map.put(nums[right],map.getOrDefault(nums[right],0)+1);
+            
+            while(map.get(nums[right])>k){
+                map.put(nums[left],map.getOrDefault(nums[left],0)-1);
+                left++;
+            }
+            ans=Math.max(ans,right-left+1);
+        }
+        return ans;
+    }
+} just use this khandaani appraoch thats itt
+
+tc: 0(2n) and sc:0(n)
+
+another approach jo jo max s zyada hone lge...uska count dkhlo and if left se -- kro to check krna if k ke baraabr h to good baatcheet culprit-- krdo vrna apnaa aage chloww
+
+class Solution {
+    public int maxSubarrayLength(int[] nums, int k) {
+        HashMap<Integer,Integer> map=new HashMap<>();
+        int n=nums.length;
+        int left=0;
+        int ans=0;
+        int maxCount=0;
+
+        for(int right=0;right<n;right++){
+            map.put(nums[right],map.getOrDefault(nums[right],0)+1);
+            if(map.get(nums[right])==k+1){
+                maxCount++;
+            }
+            if(maxCount>0){
+                map.put(nums[left],map.getOrDefault(nums[left],0)-1);
+                if(map.get(nums[left])==k) maxCount--;
+                left++;
+            }
+
+            if(maxCount==0) ans=Math.max(ans,right-left+1);
+        }
+        return ans;
+    }
+}
+
+phle k+1 ni kiaa phle >k kiaa but aisa hoskta h same number ko br brr add kiaa jara hooo islie not worth it
+
+ */
