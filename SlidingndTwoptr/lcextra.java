@@ -546,3 +546,35 @@ class Solution {
 phle k+1 ni kiaa phle >k kiaa but aisa hoskta h same number ko br brr add kiaa jara hooo islie not worth it
 
  */
+
+/* lc 862: shortest subarray with sum atleast k
+
+subarray or size hoee to sliding windoww bhi dkhaa krooo
+but isse phle kroo minimum size subarray sum
+
+lc 209: min size subarray sum
+
+class Solution {
+    public int minSubArrayLen(int target, int[] nums) {
+        int n=nums.length;
+        int ans=Integer.MAX_VALUE;
+        int left=0;
+        int sum=0;
+
+        for(int right=0;right<n;right++){
+            sum+=nums[right];
+            while(sum>=target){
+                ans=Math.min(ans,right-left+1);
+                sum-=nums[left];
+                left++;
+            }
+        }
+        return ans==Integer.MAX_VALUE? 0: ans;
+    }
+}
+
+i went with this approach ki jb size km krre ho to apna min lete jao thats it
+
+
+
+*/
