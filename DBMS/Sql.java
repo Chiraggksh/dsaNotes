@@ -417,7 +417,235 @@ zyaadatrr used in one to many
 one to many:
 student table(id,name) and marks (markid,student_id,subject,marks,) and foreign key bnadi foreign key (student_id) references student(student_id)
 
+CREATE TABLE students (
+  student_id SERIAL PRIMARY KEY,
+  name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE marks (
+  mark_id SERIAL PRIMARY KEY,
+  student_id INT,
+  subject VARCHAR(50),
+  marks INT,
+  FOREIGN KEY (student_id) REFERENCES students(student_id)
+);
+
+INSERT INTO students (name)
+VALUES ('Akarsh Vyas'), ('Simran Mehta'), ('Rohan Gupta');
+
+INSERT INTO marks (student_id, subject, marks)
+VALUES
+(1, 'English', 85), (1, 'Math', 89), (1, 'Science', 92),
+(2, 'English', 80), (2, 'Math', 75), (2, 'Science', 78),
+(3, 'English', 72), (3, 'Math', 70), (3, 'Science', 74);
+
 
 NOW AB LGTEE H JOINS BHAI
+
+helps in joining..eg student table has id,name and marks table has id,subject, marks to aap isse btaskte ho ki chirag ne is subject me itne marks liee
+why? to merge related data, and get info from all
+
+inner join: returns only matching rows in both tables
+left join: returns all rows in left table even if no match in right
+right join: returns all rows from right table even if no match in left table
+full join: returns all rows from both, fills null
+cross join: returns cartesian product (every combination) every possible combination
+self join: joining table with itself....jb same table ki rows usi ke table ke rows ko connect krtii hoo....
+natural join: automatically finds column having same name and joins using them (not used that often)
+
+
+inner join syntax:
+select columns from table1 join table2 on table1.common_column=table2.common_column;
+select s.name,m.subject,m.marks from students s join marks m on s.student_id=m.student_id where name='Simran Mehta;
+
+
+left join: socho kisi student nee ppr hi ni diaa and u want to see that as well...inner join sirf matching degaa but what if u want ki left join chahieee
+left table ko jodd do puree bss uski values null hojaeee.....
+
+note: agar ap marks table me kch new valuee add krnee jaoge na chahe vo students me h bhi yaa ni to vo error degaa ki bhaii primary key mee to kchni h how u are putting values islie thoda dkh daakh kee krna hota h 
+      as fk ki value pk me exist ni krtii.....
+
+      same full join
+
+and now u can do cross join usme on k aagee vala maal paani ni lgtaaa bss all possible rows 
+
+
+
+self join:
+
+suppose table kch esi hotii
+
+emp_id	name	manager_id
+1	Rahul	NULL
+2	Priya	1
+3	Aman	1
+4	Neha	2
+
+Rahul
+├── Priya
+│   └── Neha
+└── Aman
+
+manager id points to other emplyeee
+
+code: 
+
+SELECT
+    e.name AS employee,
+    m.name AS manager
+FROM employees e
+LEFT JOIN employees m
+ON e.manager_id = m.emp_id;
+
+
+on zruri ni ki = hi ho u can have <,>,<> etcc
+= means equi join
+
+
+eg of non equi join
+
+Example:
+
+employees
+name	salary
+Rahul	50000
+Priya	70000
+
+salary_grades
+grade	min_salary	max_salary
+A	60000	100000
+B	40000	59999
+
+SELECT e.name, e.salary, s.grade
+FROM employees e
+JOIN salary_grades s
+ON e.salary BETWEEN s.min_salary AND s.max_salary; 
+this will be code
+
+u can also have multiple joins + 
+
  */
 
+/* joins practice test 1
+
+CREATE TABLE employees (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    dept_id INT,
+    salary INT
+);
+
+INSERT INTO employees (emp_id, emp_name, dept_id, salary) VALUES
+(1, 'Rahul', 101, 50000),
+(2, 'Priya', 102, 60000),
+(3, 'Aman', 101, 55000),
+(4, 'Neha', 103, 70000),
+(5, 'Rohit', NULL, 45000),
+(6, 'Sneha', 104, 65000);
+
+
+CREATE TABLE departments (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50),
+    location VARCHAR(50)
+);
+
+INSERT INTO departments (dept_id, dept_name, location) VALUES
+(101, 'Engineering', 'Delhi'),
+(102, 'HR', 'Mumbai'),
+(103, 'Finance', 'Bangalore'),
+(105, 'Marketing', 'Pune'),
+(106, 'Sales', 'Chennai');
+
+
+now qs:
+
+1) select name and department
+select e.emp_name, d.dept_name from employees e JOIN departments d on e.dept_id=d.dept_id;
+
+2) Employees earning more than their department average
+
+select e.emp_name, e.salary, e.dept_id from employees e JOIN (
+       select dept_id, avg(salary) as avg_salary from employees
+	   group by dept_id
+) d 
+on e.dept_id=d.dept_id
+where e.salary>d.avg_salary;
+
+3) majorly used when group by krke bht sari cheeze nikaalni ho
+for eg: if asked normally find duplicate department assignments to hotaa
+
+SELECT dept_id, COUNT(*) AS employee_count
+FROM employees
+WHERE dept_id IS NOT NULL
+GROUP BY dept_id
+HAVING COUNT(*) > 1;
+
+if qs: show actual employees who share a department
+
+then
+
+select e.emp_name, e.salary from employees e
+JOIN (
+ select dept_id, count(*) from employees
+ group by dept_id
+ having count(*)>1
+) d 
+on e.dept_id=d.dept_id;
+
+4) employeed who belong to same department as rahull
+
+SELECT e.emp_id, e.emp_name, e.dept_id
+FROM employees e
+WHERE e.dept_id = (
+    SELECT dept_id
+    FROM employees
+    WHERE emp_name = 'Rahul'
+);
+
+ */
+
+/* joins practice test 2
+
+have both tables: and these are questions
+
+CREATE TABLE products (
+  product_id INT PRIMARY KEY,
+  product_name VARCHAR(100),
+  category TEXT,
+  price NUMERIC(10,2),
+  stock_quantity INT,
+  is_available BOOLEAN,
+  added_on DATE
+);
+
+CREATE TABLE orders (
+  order_id INT PRIMARY KEY,
+  product_id INT,
+  quantity INT,
+  order_date DATE,
+  customer_name VARCHAR(50),
+  payment_method VARCHAR(50),
+  CONSTRAINT fk_product FOREIGN KEY (product_id)
+  REFERENCES products(product_id) ON DELETE CASCADE
+);
+
+
+Q1. Show each order along with the product name and price.
+
+Q2. Show all products even if they were never ordered.
+
+Q3. Show orders for only ‘Electronics’ category.
+
+Q4. List all orders sorted by product price (high to low).
+
+Q5. Show number of orders placed for each product.
+
+Q6. Show total revenue earned per product.
+
+Q7. Show products where total order revenue > ₹2000.
+
+Q8. Show unique customers who ordered ‘Fitness’ products.
+
+
+ */
