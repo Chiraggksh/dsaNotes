@@ -271,10 +271,153 @@ WHERE price = (
     WHERE category = p.category
 );
 
+
+or simply 
+select name,category,price from products where price=(select max(price) from products);
+
 5) show all unique categories in uppercase, sorted in descending order
 
 SELECT DISTINCT UPPER(category) AS category
 FROM products
 ORDER BY category DESC;
 */
+
+/* STRING functions
+
+jb strings me manipulate krna ho replace, remove etc
+
+-> upper(name), lower(name), length(name)
+
+substring: select substring("Brother in arms", 1,7); //Brother aegaa and IN krna ho to 13,2
+use where?:
+
+-> if sku_code start 2 extract.....select name, substring(sku_code,1,2) from products;
+
+-> left and right same as substring: select name, left(sku_code,2) //hmesha se left 1 se and same right(name,3);  last se 3
+
+-> concat (category1,' ',category2,' ',sku_code) isme mjhe brr brr space declare krna pdraa h 
+-> concat_ws(' ', name, category, sku_code) yee bhi same chlegaaa
+
+-> trim and replace.....trim()
+-> replace: if i want sare skucode ke 2 latters gg hojaee too u can replace them select name, replace(sku_code,left(sku_code,2),'GG') from products;
+
+ */
+
+/* ALTER and CASES
+
+abhi tk we were working with existing data...but now we are working on DDL
+to change constraints? to add column yaa column name new or remove a constraint, change datatype or rename table everythinggg
+rename, datatype etcc sbbb
+
+(to get description of table in shell u can do \d students;)
+
+1) to add new column:
+ alter table students add column email varchar(20);
+
+2) to delete column
+alter table students drop column email
+
+3) rename column: alter table student rename column name to full_name;
+
+4) to change datatype: alter table student alter column age type smallint;
+
+5) set a default value: alter table students alter column age set default 18;
+
+6) if remove a default value: alter table students alter column age drop default;
+
+7) add a constraint: alter table student add constraint age_check check(age>=0); //constraint kaa naam khud rkhnaa pdtaa h
+
+8) drop constraint: alter table students drop constraint age_check;
+
+9) rename table: alter table students rename to school_students;
+
+
+CASES:
+
+useee in query...conditional expresssion like if-else alg alg condition p query
+use case: custom column, categorise data, replace values, handle nulls / missing values, to simplify complex logic
+
+basic syntax
+
+select
+ column1,
+ CASE
+  when condition1 then result1
+  when condition2 then result2
+  else default_result
+ END AS new_column_name;
+from table_name
+
+thats itt: first and last line as always same 
+
+qs: price_tag custom column bnaoo jo 1000 se zyada price huaa to expensive btae, 500-1000 to moderate and else cheap
+
+code:
+select name,price,
+CASE when (price>1000) then 'Expensive'
+     when (price between 500 AND 1000) then 'Moderate'
+	 else 'Cheap'
+END AS price_tag
+from products;
+
+bhaii yee na table ka hissa ni hotaa bss ek snapshot hotaa h
+what iff table mee add krni ho? to alter lgao, null values and then add it in that
+
+name new column by alter --> update that column using case scenario
+
+alter table products add column price_tag TEXT;
+
+update products set price_tag=
+CASE when (price>1000) then 'Expensive'
+     when(price between 500 AND 1000) then 'Moderate'
+	 when (price<500) then 'Cheap'
+END;
+
+
+ */
+
+/* RElationships and JOINS
+
+rdbms me tabless linked hoti h, bht sari tables hotii h so u join
+instead of repeating same data hum split krlete h taki messy naa hoee.....
+
+3 types: 1-1, 1-many, many-many
+
+1 to 1 :jse 2 table h students (student_id,name) and student profile(student_id,address,pno) so student me u can join and can use it
+
+1 to many...ki same primary key kee dusri table me multiple things (rows) aari hoo...duplicate elements ki ek student is connected to many rows in other table
+
+many to many: u dont directly connect 2 - u make juntion table u just break into conjuctions and usse two 1 to many bnatee hoo
+
+
+ONE TO ONE MAIN EG
+create 2 tables in new db -> ek me sirf rollno and name and dusri me apna student profile (id,age,address,phone)
+
+now u can easily connect....them
+relationship setup hota h hmesha primary key and foregin key ke sathhh so usko alter krke foreign key bnadooo
+
+alter table student_profile add constraint fk_student_id foreign key (student_id) references students(student_id);
+then aapko joins usee krna hotaa h
+
+basic join eg:
+
+select 
+  s.student_id,
+  s.name,
+  sp.adress,
+  sp.age,
+  sp.phone
+
+From student s 
+JOIN student_profile sp
+ON s.student_id=sp.student_id;
+
+zyaadatrr used in one to many
+
+one to many:
+student table(id,name) and marks (markid,student_id,subject,marks,) and foreign key bnadi foreign key (student_id) references student(student_id)
+
+
+NOW AB LGTEE H JOINS BHAI
+ */
 
