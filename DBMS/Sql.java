@@ -632,20 +632,133 @@ CREATE TABLE orders (
 
 
 Q1. Show each order along with the product name and price.
+select o.*,p.product_name,p.price from orders o left join products p on o.product_id=p.product_id;
 
 Q2. Show all products even if they were never ordered.
+select p.product_name,p.price,o.product_id from orders o right join products p on o.product_id=p.product_id;
 
 Q3. Show orders for only ‘Electronics’ category.
+select p.category,p.product_name,p.price,o.product_id,o.order_date,o.customer_name from products p join orders o on o.product_id=p.product_id where p.category='Electronics';
 
 Q4. List all orders sorted by product price (high to low).
+select p.category,p.product_name,p.price,o.* from products p join orders o on o.product_id=p.product_id order by p.price desc;
 
 Q5. Show number of orders placed for each product.
+select p.product_name, o.quantity from products p join orders o on o.product_id=p.product_id;
 
 Q6. Show total revenue earned per product.
+select p.product_name, (o.quantity*p.price) as total from products p join orders o on o.product_id=p.product_id;
 
 Q7. Show products where total order revenue > ₹2000.
+select p.product_name, (o.quantity*p.price) as total from products p join orders o on o.product_id=p.product_id where (o.quantity*p.price)>2000;
 
 Q8. Show unique customers who ordered ‘Fitness’ products.
+select distinct o.customer_name from orders o join products p on o.product_id=p.product_id where p.category='Fitness';
+ */
 
+/* many to many relationship
+
+isme koi concept ni hota primary key and foreign key ka: one row in table a can be linked to many rows in table b, and one row in table b can be linked to many rows in table a
+so we create junction....bnate h 
+
+table bnaiii 2 : names of student with id (pk) and 2nd table....
+                 courses ki with id and name
+now ab koiii relation ni h in sbmee.....
+so we will make junction table.....usme student_id and course id and primary key(s_id,c_id) //composite pk, foreign key dono bnadooo.... foreign key(s_id) references....
+
+values daalogee (1,101) (2,101) etc....
+aap simple si btt h bhaii aap teeno ko join krtee ho...and then apnaa 
+
+CREATE TABLE students (
+  student_id INT PRIMARY KEY,
+  student_name VARCHAR(100)
+);
+
+CREATE TABLE courses (
+  course_id INT PRIMARY KEY,
+  course_name VARCHAR(100)
+);
+
+suppose yee tables bnai hui and u have to find every student with its course name lets tryyy but waitt bhaii isme too naa tooo koi course _id linked h ya na foreign key h so how
+now we will make junction table 
+
+create table junction(
+student_id int,
+course_id int,
+primary key(student_id,course_id),
+foreign key(course_id) references courses(course_id),
+foreign key(student_id) references students(student_id)
+)
+
+insert into junction values(101,1),(101,3),(101,6),(102,1),(102,2),(102,3),(103,4),(103,5),(103,6),(104,1),(104,2),(104,3),(105,4),(105,6);
+
+now junction table bngyii now we can execute query
+
+select s.student_name, c.course_name from junction j join students s on j.student_id=s.student_id join courses c on j.course_id=c.course_id;
+ 
+this will be our query huihuihui gooood mainly multiple joinss leeskte hoooo
+ */
+
+/* views and procedures -- last thinggg
+
+if big data, u dont want to share everything so it acts as saved query typeee
+virtual table bnate ho based on sql query...can be shared
+
+save long queries, reuse logic, no need brr br joins, abstraction
+
+syntax:
+
+create view view_name AS
+and then select from where puri cheezeee.....
+
+postgres ke views me store hoskta h..virtual tablee hojata h 
+
+now u can do select * from fitness_items;
+thats itt fitness_item is a view
+
+drop view bhi krskte ho
+
+replace view view_name as ...new name
+
+
+now procedures:
+block of sql code: jo series of operations krta h...select, insert, update...and stored in db....
+something like functions in programming....brr brr call bhi krrskte ho without rewriting logic
+
+reusability, security, faster execution, encapsulation done, multistep operations
+
+syntax:
+
+create procedure <procedure_name>(param1 datatype, param2 datatype)
+language plpgsql
+as $$
+begin
+  ---your logic
+end;
+$$;
+
+
+CALL procedure_name(value1,value2);
+
+
+
+Q create procedure for adding new products in db
+
+CREATE PROCEDURE add_product(
+    p_name VARCHAR,
+    p_sku CHAR(8),
+    p_price NUMERIC,
+    p_qty INT,
+    p_category TEXT
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    INSERT INTO products(name, sku_code, price, stock_quantity, category)
+    VALUES (p_name, p_sku, p_price, p_qty, p_category);
+
+    RAISE NOTICE 'Product added successfully!';
+END;
+$$;
 
  */
