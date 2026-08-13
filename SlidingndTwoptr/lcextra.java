@@ -575,6 +575,112 @@ class Solution {
 
 i went with this approach ki jb size km krre ho to apna min lete jao thats it
 
+now this problem: chota sum chahieeee hmee
+yee appraoch lgaii to dikkt aai kyuki isme negative numberss bhi h....
 
+[-43,97,96,87,80] failed for this with k=97
 
+dikkt ye ari ki jb negative aari h to hum bhuljate h hme lgta h sum niche hgya h islie check bhi ni krteee
+
+good real explanation
+neetcode io explanation: 1,2,1 hota to theek thaa k=2 but if -1,2,1 hojaee to gltt hojaegaa 2,3 ans dega jbki ans hi 2 
+dikkt ye ariii previous approach me ki we are finding min distance jb right ptr se sun greater hojata h to left++ horaa but there might be chance with negatives ki sum km hora ho to ++ kse kregaa jbki ans aagee h
+orr yeee bhi hoskta h ki sum zyada h and length orr km krkeee ans aaskta h to 2 porblemsss aai 
+
+to mjheeee prefix vo remove krna h that is minimal and also at same timee sbse longest length kaa ho...taki meri length minimum aaskeee no?
+to kse kregeee means mjhe if right set to prefix me minimum dhundhnaaa h 
+
+meanssss if right mee ptr fix h to left me seee minimum prefix sum jiska aara h vo to remove krna hi krna h and check krna h ki sum utna h yaa ni....tbhi to aage bdhogeee and apni length bhi bdhani h
+
+first appraoch : heap
+
+heap me store krdooo minsum and end indx ki pta chlee kitna idx htayaa and apnaaa.....while loop se jb tk condition set h voo implement krtee rhoo...while(pq,pop kia rightsum-sum valid h tooo apna right-endidx krdenaa) thatss itt bhaii
+min nikaalte rhooo 
+but jb aage right krogee too jo aapne prefix array htayaaa what if vo aage kaam aeee vo kse krogeee vapiss bhamiyaa?
+
+iska b jwab h jb terko min subarray milchukaa h phlee hiii (previous right) se too bhamiyaa usko lekee kregaa bhi kyaa pdaa rehneedeee gya to gyaa
+thats itt
+
+so iska overall tc hogi nlogn
+
+code:
+
+class Solution {
+    class Pair{
+        long sum;
+        int idx;
+        public Pair(long sum,int idx){
+            this.sum=sum;
+            this.idx=idx;
+        }
+    }
+
+    public int shortestSubarray(int[] nums, int k) {
+        PriorityQueue<Pair> pq=new PriorityQueue<>((a,b)->Long.compare(a.sum,b.sum));
+        int n=nums.length;
+        long sum=0;
+        int res=Integer.MAX_VALUE;
+        pq.add(new Pair(0,-1));
+        
+        for(int right=0;right<n;right++){
+            sum+=nums[right];
+
+            while(!pq.isEmpty() && sum-pq.peek().sum>=(long)k){
+                Pair p=pq.poll();
+                res=Math.min(res,right-p.idx);
+            }
+            
+
+            pq.add(new Pair(sum,right));
+        }
+
+        return res==Integer.MAX_VALUE? -1: res;
+       
+    }
+}
+
+now this was nlogn
+
+u can optimise this using deque: monotonic kse aai intuition simple si btt jb terko min length aage miljaegiii to kyaa terkooo chahiee hogaa apnaa prev minimum noi naa
+simple si btt bss
+
+class Solution {
+    public int shortestSubarray(int[] nums, int k) {
+        Deque<Integer> dq=new ArrayDeque<>();
+        int n=nums.length;
+        long arr[]=new long[n];
+        long sum=0;
+        int res=Integer.MAX_VALUE;
+        
+        for(int right=0;right<n;right++){
+            if(right==0){
+                arr[right]=nums[right];
+            }else{
+                arr[right]=nums[right]+arr[right-1];
+            }
+
+            if(arr[right]>=k){
+                res=Math.min(res,right+1);}
+
+            //keeping strictly increasing on each iteration
+            while(!dq.isEmpty() && arr[dq.peekLast()]>=arr[right]){
+                dq.removeLast();
+            }
+            
+
+            //finding min jb tk condition h
+            while(!dq.isEmpty() && arr[right]-arr[dq.peekFirst()]>=k){
+                res=Math.min(res,right-dq.pollFirst());
+            }
+            
+
+            dq.addLast(right);
+            
+
+        }
+
+        return res==Integer.MAX_VALUE? -1: res;
+       
+    }
+}
 */
