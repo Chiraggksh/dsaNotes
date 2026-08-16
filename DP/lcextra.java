@@ -1215,6 +1215,92 @@ class Solution {
     }
 }
 
+
+stone game 9
+class Solution {
+    int n;
+    int vis[];
+    public boolean helper(int person,int left,int remStones, int stones[]){
+        if(remStones>0 && remStones%3==0){
+            if(person==0) return true;
+            return false;
+        }
+
+        if(left==0) return false;
+        
+        for(int i=0;i<n;i++){
+            if(vis[i]!=0) continue;
+            vis[i]=1;
+            if(person==0 && helper(((person+1)%2),left-1,remStones+stones[i],stones)){
+                vis[i]=0;
+                return true;
+            }
+            if(person==1 && !helper(((person+1)%2),left-1,remStones+stones[i],stones)){
+                vis[i]=0;
+                return false;
+            }
+            vis[i]=0;
+        }
+
+        return person==0? false:true; 
+
+    }
+    public boolean stoneGameIX(int[] stones) {
+       n=stones.length;
+       vis=new int[n]; 
+       return helper(0,n,0,stones);
+    }
+}
+
+this was my code
+
+actual code: array matter ni krti bhaii, div krna hme bss with 3 and remainder matter krata h bss
+array ko transform krdo in remainder.... aisaa isliee kyukiii if number kroge x+y orr uska mod will be eql to xmod + y mod thats itt
+
+storee krogee unke numberss kitne kitne are h cnt0, cnt1,cnt2 freq matter isliee kyuki soln uspe depend kyuki if x remainder 2 h to bob ko vo choose ni krna ki rem jiska 1 ho....
+3 ate hi 0 hojaegaaa isliee bsss
+
+if alice ne 1 liaa h to 2 ni leeskta bob same goes vice versa.....and 0 is just for passing ki meri baari thi ab teri baarii.....
+eg 0,0,1,1,1,2,2 hotaaa (order doesnt matter) too aap ksee krtee zaahir si btt 2 leliaa to bob 1 ni leesktaaa...vo b 2 ya 0 lega manlo chalo 2 leliaa aage chle...
+if zero even h to kch hotaa...number of 0 odd h to alggg
+
+jb bhi even zero hogaa and if 1 nd 2 dono kaa count hogaa >0 to hmesha alice jeet jaegii else bob harjaegaa....
+
+
+so hmne freq k bdd count0 dkhegee if count0 is even....1 nd 2 dono ka count>1 f
+ actual explanatnion: so pattern bnrah 221212121212 or 11212121211 to keep winning and if sb chlegye stoens to zero hojaegaaa bob jeet jaegaa to soch smjhkeeee
+222211 h aisaa to zzahir si btt ap 2 se ni shuru kroge ap 1 se hi krogeee it will be optimall...kyu ki vse to alice haar jaegii naa
+if 211 hota to aap 1 se shuru ni krogee...it will be failure for u...so u start with 2 and bob looses
+
+1 and 2 case smjhliaa now 0 case?: we know just to change turns thats itt
+if zero even and atleast 1 stone of cat 1 and cat 2 then alice winss
+and odd hga too....if cnt 1 and cnt 2 strictly greater than 2 then alice wins
+
+
+class Solution {
+    public boolean stoneGameIX(int[] stones) {
+        int cnt0=0,cnt1=0,cnt2=0;
+        for(int a:stones){
+            if(a%3==0) cnt0++;
+            else if(a%3==1) cnt1++;
+            else cnt2++;
+        }
+
+        if(cnt0%2==0){
+            if(cnt1>=1 && cnt2>=1) return true;
+        }
+        if(cnt0%2==1){
+            if(Math.abs(cnt1-cnt2)>2) return true;
+        }
+
+        return false;
+
+    }
+}
+
+0s cancel out. Alice picks whichever stone count (1 or 2) is smaller to start, forcing Bob to run out of valid picks first.
+Odd Bob can use the single extra 0 to flip the turn order. Alice wins only if the difference between cnt1 and cnt2 is strictly greater than 2 to overcome Bob's turn flip.
+
  */
 
 /* tallest billboard: lc 956
