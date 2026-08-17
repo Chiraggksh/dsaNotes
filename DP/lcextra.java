@@ -1301,6 +1301,94 @@ class Solution {
 0s cancel out. Alice picks whichever stone count (1 or 2) is smaller to start, forcing Bob to run out of valid picks first.
 Odd Bob can use the single extra 0 to flip the turn order. Alice wins only if the difference between cnt1 and cnt2 is strictly greater than 2 to overcome Bob's turn flip.
 
+
+lc 1563: stone game 5
+
+i thought of applying greedy ki sum lete rho and then find best but hme all possible values check krni h so it would be wrong
+
+class Solution {
+    int n;
+
+    public long helper(int left, int right, long mainSum, int stoneValue[]){
+        if(left==right) return (long)0;
+        long smallSum=0;
+        int idx=-1;
+        for(int i=left;i<=right;i++){
+            smallSum+=stoneValue[i];
+            if(smallSum>mainSum-smallSum){
+                idx=i;
+                break;
+            }
+        }
+        long ans=0;
+        if(idx>left){
+            mainSum-=stoneValue[idx];
+            ans=mainSum+helper(left,idx-1,mainSum,stoneValue);
+        }else{
+            mainSum=mainSum-smallSum;
+            ans=mainSum+helper(idx+1,right,mainSum,stoneValue);
+        }
+        return ans;
+    }
+
+    public int stoneGameV(int[] stoneValue) {
+        long mainSum=0;
+        for(int a:stoneValue){
+            mainSum+=a;
+        }
+        n=stoneValue.length;
+        return (int) helper(0,n-1,mainSum,stoneValue);
+        
+    }
+}
+
+wrote this recursion
+but isme all possible values check krni like this
+
+class Solution {
+    long prefixArr[];
+    long dp[][];
+
+    public long helper(int left, int right, int stoneValue[]){
+        if(left==right) return 0;
+        long ans=0;
+        if(dp[left][right]!=-1) return dp[left][right];
+        for(int i=left;i<=right;i++){
+            long smallSum=prefixArr[i]-(left-1<0? 0:prefixArr[left-1]);
+            long remSum=prefixArr[right]-prefixArr[i];
+            
+            if(smallSum==remSum){
+                ans=Math.max(ans,smallSum+helper(left,i,stoneValue));
+                ans=Math.max(ans,remSum+helper(i+1,right,stoneValue));
+            }
+            else if(smallSum<remSum){
+                ans=Math.max(ans,smallSum+helper(left,i,stoneValue));
+            }else{
+                ans=Math.max(ans,remSum+helper(i+1,right,stoneValue));
+            }
+
+        }
+        return dp[left][right]=ans;
+    }
+    public int stoneGameV(int[] stoneValue) {
+        int n=stoneValue.length;
+        prefixArr=new long[n];
+        dp=new long[n+1][n+1];
+        for(long a[]:dp){
+            Arrays.fill(a,-1);
+        }
+        prefixArr[0]=stoneValue[0];
+
+        for(int i=1;i<n;i++){
+            prefixArr[i]=prefixArr[i-1]+stoneValue[i];
+        }
+        return (int)helper(0,n-1,stoneValue);
+        
+    }
+}
+
+thats itt....but main thing isss isme me equals ka sign lgana bhulgya tha bss thats it baki hgyaa thaa 
+
  */
 
 /* tallest billboard: lc 956
