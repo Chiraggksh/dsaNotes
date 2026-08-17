@@ -171,3 +171,27 @@ toh jb hum -2^31 ko positive me change krege toh it will overflow hence we dont 
 
 THIS whole process is called binary exponentiation....
  */
+
+/* 3702 longest subsequence with non zero bitwise xor
+
+bhai 0(n) sol dkhnaa h too tuu sarii array ka xor lele if not zero to bdhiaa...if xor 0 h to means kisi ek element ka xor equal hua hoga baaki elements ke xor se hence x^x=0
+so what u can do....simple n-1 return krdeee but one more corner case if sbhi zero hue to?
+to return 0
+
+class Solution {
+    public int longestSubsequence(int[] nums) {
+        int xor=0;
+        int n=nums.length;
+        boolean allZeroes=true;
+
+        for(int i=0;i<n;i++){
+            if(nums[i]!=0) allZeroes=false;
+            xor^=nums[i];
+        }
+
+        if(allZeroes) return 0;
+        if(xor!=0) return n;
+        return n-1;
+    }
+}
+ */
