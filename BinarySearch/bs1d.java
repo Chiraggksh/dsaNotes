@@ -197,4 +197,166 @@ thats itt bhamiyaa hojaegaa apkaa anss issee
 0(n) mee 2 variabless leeskta h
 
 but binary search algo...
+i did using recursive appraoch
+
+class Solution {
+    public int[] binarySearch(int low, int high, int target, int nums[]){
+            if(low>high) return new int[]{-1,-1};
+            int mid=low+(high-low)/2;
+            if(nums[mid]<target){
+                return binarySearch(mid+1,high,target,nums);
+            }else if(nums[mid]>target){
+                return binarySearch(low,mid-1,target,nums);
+            }else{
+            
+                int left[]=binarySearch(low,mid-1,target,nums);
+                int right[]=binarySearch(mid+1,high,target,nums);
+                int first=left[0]==-1?mid:left[0];
+                int last=right[1]==-1?mid:right[1];
+                return new int[]{first,last};
+
+            }        
+    }
+    public int[] searchRange(int[] nums, int target) {
+        return binarySearch(0,nums.length-1,target,nums);
+    }
+}
+
+but this was the error: Lines 11-12: The code performs two recursive calls when the target is found, which can lead to O(n) time complexity in cases where all elements are the target.
+
+optimal: are bhaii terko equal ans chahiee heinaa...like arr[mid] k brabrr how would u? simple si btt h just return lower bound (<=target) and upper bound(>target)-1 ke smallest idxx
+isse hojaegaaa...but some edge cases
+hoskta h ki lb and ub -1,-1
+lb -1 and ub x, or lb x ub -1, or both some valuee
+
+or ki lb==ub hojaee jb ==target naa mile
+
+code for lb and ub concept
+
+public int[] searchRange(int[] nums, int target) {
+        int n=nums.length;
+    
+        int x=lowerBound(nums,target);
+        int y=upperBound(nums,target);
+        
+        if(n==0 || x==n || nums[x]!=target) return new int[]{-1,-1};
+        return new int[]{x,y-1};
+        
+    }
+
+
+ANOTHER APPROACH : i thought ki ceil and floor k indexes nikaal lu and then i do floor+1 and ceil-1 with edge cases
+class Solution {
+    public int findFloor(int[] arr, int x) {
+        int low = 0, high = arr.length - 1;
+        int ans = -1;
+
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            if (arr[mid] < x) {
+                ans = mid;    // Potential floor
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+        return ans; //or just return high
+    }
+
+    public int findCeil(int[] arr, int x) {
+        int low = 0, high = arr.length - 1;
+        int ans = -1;
+
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            if (arr[mid] > x) {
+                ans = mid;    // Potential ceil
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+        return ans; //return low
+    }
+
+    public int[] searchRange(int[] nums, int target) {
+        int n=nums.length;
+        int x=findFloor(nums,target);
+        int y=findCeil(nums,target);
+        int first=0;
+        int last=0;
+         if((n==0) || (x==-1 && y==0) || (x==n-1 && y==-1) || (Math.abs(y-x)==1)) return new int[]{-1,-1};
+        if(x==-1 && y==-1) return new int[]{0,n-1};
+       
+        if(x==-1) return new int[]{0,y-1};
+        if(y==-1) return new int[]{x+1,n-1};
+        return new int[]{x+1,y-1};
+        
+    }
+}
+
+
+without all these concepts: simple normal binary search is here:
+alg alg function bnaalo for first occurence and last occurence thats itt
+
+
+class Solution {
+   public int last(int[] arr, int target) {
+        // code here
+        int n=arr.length;
+        int low=0;
+        int high=n-1;
+        int ans=-1;
+        
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            
+            if(arr[mid]==target){
+                ans=mid;
+                low=mid+1;
+            }else if(arr[mid]>target){
+                high=mid-1;
+            }else{
+                low=mid+1;
+            }
+        }
+        
+        return ans;
+    }
+
+    public int first(int[] arr, int target) {
+        // code here
+        int n=arr.length;
+        int low=0;
+        int high=n-1;
+        int ans=-1;
+        
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if(arr[mid]==target){
+                ans=mid;
+                high=mid-1;
+            }else if(arr[mid]>target){
+                high=mid-1;
+            }else{
+                low=mid+1;
+            }
+        }
+        return ans;
+    }
+
+
+
+    
+    public int[] searchRange(int[] nums, int target) {
+        int n=nums.length;
+    
+        int x=first(nums,target);
+        if(x==-1) return new int[]{-1,-1};
+        int y=last(nums,target);
+        
+        return new int[]{x,y};
+        
+    }
+}
  */
