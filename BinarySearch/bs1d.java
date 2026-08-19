@@ -360,3 +360,227 @@ class Solution {
     }
 }
  */
+
+/* search element in rotated sorted array 1 nd 2 lc 33 and 81
+
+sorted array 1 me h distinct elements
+
+class Solution {
+    public int search(int[] nums, int target) {
+        int n=nums.length;
+        int left=0;
+        int right=n-1;
+
+        while(left<=right){
+            int mid=left+(right-left)/2;
+            if(nums[mid]==target) return mid;
+            if(nums[left]<=nums[mid]){
+                if(target<nums[mid] && target>=nums[left]) right=mid-1;
+                else left=mid+1;
+            }else{
+                if(target>nums[mid] && target<=nums[right]) left=mid+1;
+                else right=right-1;
+            }
+
+        }
+
+        return -1;
+        
+    }
+}
+
+code for 2nd part: isme zruri ni ki distinct values ho bhaiii
+bhaii isme bhi purane vala code chal jaegaa sahi se...like rotated array me search krna naa to ek part to sorted hoga hi that we know heina...main thing ka issue ye h (jb case aaegaa ki mid==left==right elements not idx)
+
+class Solution {
+    public boolean search(int[] nums, int target) {
+        
+        int n=nums.length;
+        int left=0;
+        int right=n-1;
+    
+
+        while(left<=right){
+            // while(left<right && nums[left]==nums[left+1]){
+            //     left++;
+            // }
+            // while(left<right && nums[right]==nums[right-1]){
+            //     right--;
+            // }
+            int mid=left+(right-left)/2;
+            if(nums[mid]==target) return true;
+            if(nums[mid]==nums[left] && nums[mid]==nums[right]){
+                left++;
+                right--;
+                continue;
+
+            }
+            if(nums[left]<=nums[mid]){
+                if(target<nums[mid] && target>=nums[left]) right=mid-1;
+                else left=mid+1;
+            }else{
+                if(target>nums[mid] && target<=nums[right]) left=mid+1;
+                else right=mid-1;
+            }
+
+        }
+
+        return false;
+    }
+}
+
+why not while loop instead of if?:
+kyuki while loop mid calculate ni krr para hence continue krado and bhr vala while loop krdega calculate and while loop lgaogee to idx out of bounds bhi jaa skta h
+
+while se bhi hojaegaa bhaii vsee bss checks zyadaa lgaane pdegee
+
+class Solution {
+    public boolean search(int[] nums, int target) {
+        
+        int n=nums.length;
+        int left=0;
+        int right=n-1;
+    
+
+        while(left<=right){
+            int mid=left+(right-left)/2;
+            if(nums[mid]==target) return true;
+            while(left<=right && nums[mid]==nums[left] && nums[mid]==nums[right]){
+                left++;
+                right--;
+
+            }
+            if(left<=right){
+            if(nums[left]<=nums[mid]){
+                if(target<nums[mid] && target>=nums[left]) right=mid-1;
+                else left=mid+1;
+            }else{
+                if(target>nums[mid] && target<=nums[right]) left=mid+1;
+                else right=mid-1;
+            }}
+
+        }
+
+        return false;
+    }
+}
+
+on avg: o(logn) and worst: 0(n/2) near
+
+note : jb bhi duplicates aae naa think if unique hote to kse krtee and then try to eliminate duplictes
+ */
+
+/* count occurences in sorted array
+
+same bhaii like above first and last occurence nikaalo and then find length
+ */
+
+/* lc 153: find min in rotated sorted array
+class Solution {
+    public int findMin(int[] nums) {
+        int n=nums.length;
+        int i=0;
+        int j=n-1;
+
+        while(i<=j){
+            if(nums[i]<=nums[j]) return nums[i];
+            int mid=i+(j-i)/2;
+            if(nums[i]>nums[mid]){
+                j=mid;
+            }else{
+                i=mid+1;
+
+            }
+        }
+
+        return -1;
+    }
+}
+
+easy h intuition bhaii if first part sorted h means mid kbhi ni hoskta ans aage aaegi min to mid+1 krdoo
+nd if first part not sorted to hoskta h ki mid bhi anss hoee....ki min kahi b aaskta in that part except first element thatss it
+
+ */
+
+/* find out how many times array rotated
+
+minEl ka index nikaalo same above concept se and return that 
+ */
+
+/* single el in sorted array: lc 540
+
+brute appraoch : vahi hashmaps, orr simple apna traverse whole array and look for that idx jisme -1 and +1 me koi idx naa ho thats itt
+
+phle striver ka code smjhooo:
+mne binary search lgane ki sochi but problem ki bhaiii m kis basis p low and high chlauga kis basis p mid ko aage piche krugaaa....dikkt aegii hence what i did was a simple observation
+breakpoint dkhh and uske left half dkhhh uska first instance number ka is even and second is odd and on right half it is ulta....
+to m bss isko check krkee dkh skta hu breakpoint ke left side hu yaa right side and can modify my breaking logic no?
+
+but one more thing check jse hi m left and right multiple cases hote h toh try to eliminate those conditional casess usse fydaa hogaa
+henceee we wrill start with low=1 and high=n-2 and first, last and single element ki check phle hi 
+
+toh basically summarise kruu to first and last separate check (kyuki vo mid+1 and mid-1 nikaalne me dikkt denge....) and portion elimination by odd even way thats itt as simple as that bhaiii
+
+class Solution {
+    public int singleNonDuplicate(int[] nums) {
+        int n=nums.length;
+        if(n==1) return nums[0];
+        else if(nums[0]!=nums[1]) return nums[0];
+        else if(nums[n-1]!=nums[n-2]) return nums[n-1];
+
+        int low=1; //0 bhi chlega
+        int high=n-2; //n-1 bhi chlegaaa
+
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if(nums[mid]!=nums[mid-1] && nums[mid]!=nums[mid+1]) return nums[mid];
+
+            if((mid%2==0 && nums[mid+1]==nums[mid]) || (mid%2==1 && nums[mid-1]==nums[mid])){
+                low=mid+1;
+            }else{
+                high=mid-1;
+            }
+
+        }
+
+        return -1;
+
+        
+    }
+}
+
+purana code tha yeee
+
+i wrote this new code and it worked well: main logic bss yee tha janaab ki left and right me bss yee dkhloo ki odd and even length kaha h
+jaha odd vahi single element hoga
+
+class Solution {
+    public int singleNonDuplicate(int[] nums) {
+        int n=nums.length;
+        int left=0;
+        int right=n-1;
+
+        while(left<=right){
+            int mid=left+(right-left)/2;
+            if((left==right || nums[mid]!=nums[mid-1] && nums[mid]!=nums[mid+1])) return nums[mid];
+            int high=mid;
+            int offSet=0;
+            if(nums[mid]==nums[mid+1]){
+                high=mid+1;
+                offSet=1;
+            }
+            if((high-left+1)%2==0){
+                left=(offSet==1)? mid+2:mid+1;
+            }else{
+                right=(offSet==1)? mid-1: mid-2;
+            }
+
+        }
+
+        return -1;
+    }
+} bs tahts it
+ */
+
+/* find peak element lc 162
+ */
