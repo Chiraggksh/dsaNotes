@@ -583,4 +583,47 @@ class Solution {
  */
 
 /* find peak element lc 162
+
+aisa arr[i] such that arr[i-1]<arr[i]<arr[i+1]
+
+brute: do linear traversal and checkkk
+for i=0 to n if (i==0 || arr[i-1]<arr[i]) && (i==n-1 || arr[1+1]>arr[i])
+
+but if we need to find in logn to kya dimaag lgaoge binary search (as search krna h and something like sorted tendenxy show krra ye peak element)
+
+binary search:
+think if 1 peak and then multiple peak
+
+for 1 peak
+phle first and last check krlo for easee....(so that out of bound na jaeee and then low=1 and high=n-1)
+if one element hota to vo hmeshs peakk hotaa...
+if more el to mid peak hoskta tha, mid left p, or mid right p of peak
+
+first check kya mid peak h? 
+then check if mid on left or right.....if a[mid-1] chota h than mid to zaahir si btt h peak aage hogaa to mid+1 krdo vrna mid-1 thatss it for 1 peak
+
+now what if multiple peaks?
+yee bhiii same code work krrjaegaaa bhaiijii....kyuki hme to ek peak denaa h naa to left and right dono side dhund degaaa
+and then u will fall back by trimming search space with 1 peak
+ 
+class Solution {
+    public int findPeakElement(int[] nums) {
+        int n=nums.length;
+        if(n==1) return 0;
+        if(nums[0]>nums[1]) return 0;
+        if(nums[n-1]>nums[n-2]) return n-1;
+        int low=1;
+        int high=n-1;
+
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if(nums[mid]>nums[mid-1] && nums[mid]>nums[mid+1]) return mid;
+            if(nums[mid]>nums[mid-1]) low=mid+1;
+            else high=mid-1;
+        }
+        return -1;
+    }
+}
+
+thats itt bhaii...
  */
