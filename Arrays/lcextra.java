@@ -2342,3 +2342,82 @@ class Solution {
 
  */
 
+/* lc 1386: cinema seat allocation
+
+bhaiii mene phle dimaag lgayaa ki array me daaldeta hu visited array and then ill keep on checking ki 2,3,4,5 ni h to hoskta h, 4,5,6,7 ni h to hoskta h and 6,7,8,9 ni h to hoskta h
+m array me jaa jaake dkhrha thaa but bhaijiii u dont need thatt simple si btt apnaaa map me daalo...and then keep on checking in that listt ki h yaa ni if milta h to htaoo vrna niii bsss ittu si btt
+so for learning main btt yee h ki aap apna....array bnane ki zrurt ni faltu me tc bdhegi, jo input diaa h uski terms me socho vahi chahiee naa to bss map me daldo and then check krloo jo krna h as simple as thattt bhaii
+
+simple code here
+class Solution {
+    public int maxNumberOfFamilies(int n, int[][] reservedSeats) {
+        HashMap<Integer,List<Integer>> map=new HashMap<>();
+        int result=0;
+
+        for(int a[]:reservedSeats){
+            int row=a[0];
+            int seat=a[1];
+            if(seat==1 || seat==10) continue; //as i dont need them
+            map.computeIfAbsent(row,k-> new ArrayList<>()).add(seat); //i could have used simple putIfAbsent and then add
+        }
+
+        result+=(n-map.size())*2;
+
+        for(Integer a:map.keySet()){
+            List<Integer> temp=map.get(a);
+
+            boolean grpA=!temp.contains(2) && !temp.contains(3) && !temp.contains(4) && !temp.contains(5);
+            boolean grpB=!temp.contains(4) && !temp.contains(5) && !temp.contains(6) && !temp.contains(7);
+            boolean grpC=!temp.contains(6) && !temp.contains(7) && !temp.contains(8) && !temp.contains(9);
+
+            if(grpA || grpB || grpC) result++;
+        }
+
+        return result;
+
+
+
+    }
+}
+
+another approach worth considering to optimise space complexity 
+
+bhaii 4th seat book ho to integer ki jagah apnaa.....0000000001 aisa hogaa isko << 4 times krdoo apni position p ajaegaaa
+and ese hi and then sbkaa krdoo or...orr jo result aegaaa uski ith bit set h yaa ni yee dkhloo bsss
+
+
+class Solution {
+    public int maxNumberOfFamilies(int n, int[][] reservedSeats) {
+        Map<Integer, Integer> mp = new HashMap<>(); //row -> bitmask of booked seats
+
+        for(int[] reservedSeat : reservedSeats) { //O(10^4)
+            int row  = reservedSeat[0];
+            int seat = reservedSeat[1];
+            mp.merge(row, (1 << seat), (a, b) -> a | b); //set bits are the booked seats
+        }
+
+        int result = (n - mp.size()) * 2;
+
+        int maskA = (1 << 2) | (1 << 3) | (1 << 4) | (1 << 5); //set bits are the ones I need empty for Group A
+        int maskB = (1 << 4) | (1 << 5) | (1 << 6) | (1 << 7); //set bits are the ones I need empty for Group B
+        int maskC = (1 << 6) | (1 << 7) | (1 << 8) | (1 << 9); //set bits are the ones I need empty for Group C
+
+        for(Map.Entry<Integer, Integer> entry : mp.entrySet()) { //min(10*n, 10^4)
+            int bookedSeatsMask = entry.getValue();
+
+            boolean groupA = (bookedSeatsMask & maskA) == 0;
+            boolean groupB = (bookedSeatsMask & maskB) == 0;
+            boolean groupC = (bookedSeatsMask & maskC) == 0;
+
+            if(groupA && groupC)
+                result += 2;
+            else if(groupA || groupB || groupC)
+                result += 1;
+        }
+
+        return result;
+    }
+}
+
+thats itt good approach this is: so key takeaway jb bhi asisa ho ki limited size h and tjhe bss mark krna h usme idx to array ya list naa lee, mask bnalaee uskaa that would be much easier
+ */
