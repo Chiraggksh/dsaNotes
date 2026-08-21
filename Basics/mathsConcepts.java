@@ -202,3 +202,51 @@ class Solution {
 
 this is the code
  */
+
+/* lc 458 : poor pigs behind maths
+
+simple si btt h bhaii dkhhh agar 4 buckets hoti orr 15 min hi die nd test hota means trial hmpe 1 h...so m 2 leeskta hu p1 ko 1 and 2 and p2 ko 2 and 3 and check krlugaa (see eg)
+if test = 60 min to mrpe trial hojaege 4 .....nowwww
+
+buckets =4 to 1 pig me hojaegaa kaam
+buckets = 5 to bhi 1 pig me hojaegaa kaam 
+6 bucket hogaa tb thoda mushkil hogaa tb ni hopaegaa 
+
+so m ye dkhpaara hu in trial....ek pig zyada se zyada trial+1 ka khyaal rkhh skta h
+
+now buckets 10 ho to dimaag ye lgaegee 5-5 k usme baantde now if we see row 2 p mraa h too column wisee apna pig lee and check krr..parallely....ki kaha p mraa h jispe dono mree meanss udhr h dikkt
+so 10 buckets kaa bhi 2 pigs smbhaal lege
+
+to m kyaaa krugaa ki row and col wise daala nd check kiaa.....pig 1 ko 5-5 krrkee bhjta rha ek ek round mee (total 5 roww leskta h yee)...
+means 5*5 for 2 pigs means summarise if t trials h tooo m ek pig k liee t+1 bnaa skta hu and dusre ko col wisee to check krr skta hu
+
+hence t+1 * t+1 means min to die=15 , test=60 ho to aap 25 buckets ka bhi ptaa krrskte ho with 2 pigs
+
+mainly hmnee chataai ki trhh bichaa diaa h in sbkoo
+
+toh 3 pigs se 5*5*5 aisaa krrskte h humm main idea was how u will arrange them so intersection wisee dkhlogeee 
+(takes+1) and if buckets di huii to keep on checking... thats itt binary search seee 
+
+(t+1)^ no of pigs = buckets k braabr hojaegaa
+
+
+class Solution {
+    public int poorPigs(int buckets, int minutesToDie, int minutesToTest) {
+        int low=1;
+        int high=buckets;
+        int trial=minutesToTest/minutesToDie;
+
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if(Math.pow(trial+1,mid)>=buckets){
+                high=mid-1;
+            }else{
+                low=mid+1;
+            }
+
+        }
+
+        return low;
+    }
+} code for thiss
+ */
