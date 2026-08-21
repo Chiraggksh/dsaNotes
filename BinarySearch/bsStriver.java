@@ -899,3 +899,137 @@ public int check(int day, int bloomDay[], int k){
 
 tc: 0(n*log(max-min+1))
  */
+
+/* find smallest divisor given a threshold lc 1283
+
+class Solution {
+    public int check(int x, int nums[]){
+        int ans=0;
+        for(Integer a:nums){
+            ans+=(a+x-1)/x; //ceil (double me lelo num and deno) //typecast and divide
+        }
+        return ans;
+    }
+    public int smallestDivisor(int[] nums, int threshold) {
+        int low=1;
+        int high=Arrays.stream(nums).max().getAsInt();
+
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if(check(mid,nums)<=threshold){
+                high=mid-1;
+            }else{
+                low=mid+1;
+            }
+        }
+        return low;
+    }
+}
+
+this will be our code and iski tc: 0(n*log(max))
+is question ki assumption h ki hmesha return krega anss what if ans ho hi na?...
+
+if(threshold<n) thats it return -1
+ */
+
+/* lc 1011: capacity to ship packages within d days
+
+mera logic ye h ki cap dhundni h mne normal approach dkhi min aap max el days tk to dkhoge hi and high jaegaa apkaa sum of elements tkk...so thats itt
+iske bdd binary search lgaoo
+
+class Solution {
+
+    public int check(int weights[], int cap){
+        int sum=0;
+        int ans=0;
+        for(Integer a: weights){
+            sum+=a;
+            if(sum>cap){
+                ans++;
+                sum=a;
+            }
+        }
+        return ans+1;
+    }
+
+    public int shipWithinDays(int[] weights, int days) {
+        int low=Arrays.stream(weights).max().getAsInt();
+        int high=0;
+        for(Integer a:weights){
+            high+=a;
+        }
+
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if(check(weights,mid)<=days){
+                high=mid-1;
+            }else{
+                low=mid+1;
+            }
+        }
+        return low;
+    }
+}
+
+tc: n* log(sum-max+1)
+  */
+
+/* lc 1539 : kth missing positive number
+
+kth integer that is missing from array ye nikaalna h
+normal brute approach we all knoww ki new array bnao and then return k
+
+but good appraoch in less than 0(n) tc?
+bhaii yee seekhne ko bhtt h mjhsee ni nikl paaya khudsee....
+
+dkhh ek logic to ptaa h na ki array me agar kth eleemnt se chota milgyaa h means k++ hojaegaaa uski position aage fit hojaegiii heinaa
+
+so iteratively bhi krr skte h in 0(n) tc iss uprr vale ideaa se
+
+class Solution {
+    public int findKthPositive(int[] arr, int k) {
+        int n=arr.length;
+        for(Integer a: arr){
+            if(a<=k) k++;
+            if(a>k) break;
+        }
+        return k;
+    }
+}
+
+now logn tc?:
+but isme typical bs nii lgegaa, bs on answers? no kyuki vo hm tb use krte h jb max/min nikaalna ho and also where some portion iss possible some is not possible something like that
+means array p hi bs lgaana pdegaa 
+
+to bhaii m h naaa apnaa lgataa hu given array p binary search mne nikalaa midd and niklaa.....ab jse eg
+
+2,3,4,7,11 if im at idx 3 and ans is 7 to technically ek bhi missing ni hota to 4 hona chahiee thaa but udhrr ab 7 h means 3 phlee aachuke h so tu khud btaa
+how much missing? obvv 4....heinaaa
+
+thats itt bss yahi chahieeee m apna binary search lgaa lgaakee check krugaa....low=mid+1 kiaa then i reached at 11 fir dkhaa bda aayaa so noww low>high and opposite hgyee h
+means bw this low and high meraaa niklegaa ansss
+
+to m high kaa check krleta hu ki 7 tk 4 missing h and 11 pe 6 missing h ...... 4 7 tk aa chuke h means i need 2 more heinaa so bsss 7+2=9 anss aegaa 9 bss itna hi krnaa thaa janaab thats itt
+bss ek check bht zruri h ki arr[0] bdaa ara h to return krdoo simple k
+
+
+class Solution {
+    public int findKthPositive(int[] arr, int k) {
+        if(arr[0]>k) return k;
+        int low=0;
+        int high=arr.length-1;
+
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if((arr[mid]-(mid+1))>=k){
+                high=mid-1;
+            }else{
+                low=mid+1;
+            }
+
+        }
+        int needed=k-(arr[high]-(high+1));
+        return arr[high]+needed; //or just return high+1+k thats ittt kyuki arr[high] cancel hora eqn krke dkhhh or simply k+low thats itt
+    }
+} thats itt bhaiijiii good appraoch
+ */
