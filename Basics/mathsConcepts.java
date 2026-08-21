@@ -232,6 +232,7 @@ toh 3 pigs se 5*5*5 aisaa krrskte h humm main idea was how u will arrange them s
 
 class Solution {
     public int poorPigs(int buckets, int minutesToDie, int minutesToTest) {
+        if(buckets==1) return 0;
         int low=1;
         int high=buckets;
         int trial=minutesToTest/minutesToDie;
