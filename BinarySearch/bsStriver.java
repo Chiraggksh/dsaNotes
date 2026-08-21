@@ -794,3 +794,108 @@ lc 69 --> class Solution {
 
 good question it was taught me how to handle 0, and how to handle floor one it was lc 69
  */
+
+/* lc 875: kokoo eating bananas
+
+bhai ek approach to yee kehti extreme naive ki ek ek krke check krr ki ye number possible h ya ni and all
+but isme notice krr range se kaam chlra h to seedha apnaa binary search on answers lgaa naa bhaiiii
+linear approach tc: 0(max * n)
+
+class Solution {
+    public boolean check(int hours, int piles[], int h){
+        int sum=0;
+        for(Integer a:piles){
+            sum+=(a+hours-1)/hours;
+            if(sum>h) return false;
+        }
+        return true;
+    }
+    public int minEatingSpeed(int[] piles, int h) {
+        int high=Arrays.stream(piles).max().getAsInt();
+        int low=1;
+
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if (check(mid,piles,h)){
+                high=mid-1;
+            }else{
+                low=mid+1;
+            }
+        }
+        return low;
+    }
+}
+
+normal code for thiss bss thats it tc: 0(n*log(max))
+ */
+
+/* lc 1482: min days to make m bouquets
+
+min days chahiee bhaiii...and likee array di hui h mne normal brute appraoch se dkhaa to range jaisaa lgraa h ki day1, day 2 so simplee apnaa range lgaii
+min day and max day ki itna mee hoskta h anss and then check krtaa rhaa thats itt
+
+class Solution {
+    public int check(int day, int bloomDay[], int k){
+        int count=0;
+        int ans=0;
+        for(Integer a:bloomDay){
+            if(a<=day){
+                count++;
+            }else{
+                count=0;
+            }
+
+            if(count==k){
+                ans++;
+                count=0;
+            }
+        }
+
+        return ans;
+    }
+
+    public int minDays(int[] bloomDay, int m, int k) {
+        int low=Arrays.stream(bloomDay).min().getAsInt();
+        int max=Arrays.stream(bloomDay).max().getAsInt();
+        int high=max;
+
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if(check(mid,bloomDay,k)>=m){
+                high=mid-1;
+            }else{
+                low=mid+1;
+            }
+
+        }
+
+        return low==max+1? -1: low;
+
+
+    }
+}
+
+this is what i wrote at first
+
+
+striver case: dkh impossible kab hoga jb n (all flowers at blooming day) < m*k to phle yee check krleee 
+linera approach me tc : 0(max-min+1)*n
+
+public int check(int day, int bloomDay[], int k){
+        int count=0;
+        int ans=0;
+        for(Integer a:bloomDay){
+            if(a<=day){
+                count++;
+            }else{
+                ans+=count/k;
+                count=0;
+            }
+        }
+        ans+=count/k;
+        return ans;
+    } optimised check func
+
+
+tc: 0(n*log(max-min+1))
+ */
