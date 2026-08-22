@@ -590,7 +590,7 @@ class Solution {
 
 /* find peak element lc 162
 
-aisa arr[i] such that arr[i-1]<arr[i]<arr[i+1]
+aisa arr[i] such that arr[i-1]<arr[i]<arr[i+1]..increasing sorted me first el ans and decreasing me last el
 
 brute: do linear traversal and checkkk
 for i=0 to n if (i==0 || arr[i-1]<arr[i]) && (i==n-1 || arr[1+1]>arr[i])
@@ -599,6 +599,7 @@ but if we need to find in logn to kya dimaag lgaoge binary search (as search krn
 
 binary search:
 think if 1 peak and then multiple peak
+1 peek element me kbhi valley condition ni aaegi but multiple peaks me aegiii
 
 for 1 peak
 phle first and last check krlo for easee....(so that out of bound na jaeee and then low=1 and high=n-1)
@@ -631,7 +632,9 @@ class Solution {
     }
 }
 
-thats itt bhaii...
+u might have valley condition: so just go either to left or either to right: coz dono me se ek jagah bhi peakk hi aegiii thats it
+
+thats itt bhaii... 
  */
 
 /* pattern binary search on answers: find sqrt of integer
@@ -1173,4 +1176,118 @@ public class Solution {
     }
 
     hmne equal islie ni kia kyuki bhai its possible left array me min pagee orr arraa hooo heinaa hosktaa h so sorted yee b
+ */
+
+/* lc 1901 : find peak element 2
+
+class Solution {
+    int n;
+    int m;
+
+    public boolean check(int i, int j, int mat[][]){
+        if(j-1>=0 && mat[i][j-1]>=mat[i][j]) return false;
+        if(j+1<m && mat[i][j+1]>=mat[i][j]) return false;
+        if(i-1>=0 && mat[i-1][j]>=mat[i][j]) return false;
+        if(i+1<n && mat[i+1][j]>=mat[i][j]) return false;
+        return true;
+    }
+
+    public int[] findPeakGrid(int[][] mat) {
+        n=mat.length;
+        m=mat[0].length;
+
+        for(int i=0;i<n;i++){
+            int low=1;
+            int high=m-2;
+            if(check(i,0,mat)) return new int[]{i,0};
+            if(check(i,m-1,mat)) return new int[]{i,m-1};
+
+            while(low<=high){
+                int mid=low+(high-low)/2;
+                if(check(i,mid,mat)){
+                    return new int[]{i,mid};
+                }else if(mat[i][mid-1]>mat[i][mid]){
+                    high=mid-1;
+                }else if(mat[i][mid+1]>mat[i][mid]){
+                    low=mid+1;
+                }
+            }
+        }
+
+        return new int[]{-1,-1};
+    }
+}
+
+isme main dikkt ye h ki aap left k basis p hi logic lgaaree ho jbki checkk to 4 direction me dkhegaa naa bhamiyaa
+Incorrect Logic (Missing Vertical Information): You are attempting binary search inside a for loop across every row. Even if a row has a peak horizontally, that element might not be greater than its top or bottom neighbors. 
+Binary searching horizontally across each row individually does not guarantee finding a peak that satisfies both horizontal and vertical conditions.
+Time Complexity Issue: Running binary search $O(\log n)$ for every row $m$ gives a complexity of $O(m \log n)$. While this matches the time bound on paper, the underlying logic is flawed because binary search on a single row doesn't tell you which direction to go vertically if a vertical neighbor is larger.
+
+striver approach:
+brute : scan through every element 0(n*m*4)
+
+better: ki sbse largest nikaal le element that would be easy isse teri complexity 0(n*m) hojaegiii
+
+more good: n*m ko optimise krna means sare el ko ni jaaskta means skip/delete krnaa h hence binary search comes it
+
+
+bhaii striver yee bolraa ki low=0 and high=m-1 p rkho midd nikaalo and then uss column ka maxx dhundoo kyuki uska peak element hone ki prob zyadaa h heinaa
+so m check krugaa top and bottom se to hojaegaa m left and right se kdhugaaa....and dkhaa ki right se to bda h but left se chota h means usse b bdaa element left side h heina?
+so mne search space trim krdiaa rigth valaaa and left me hi search kiaaa
+
+and thats howw i keep doing and eventually find ans
+
+but some doubts: how u are so sure trimming gives ans + why we taking max element + we thought 7 might be peak and how we are managing vertical alignment
+
+max kyu lere?: we knww sure h top nd bottom me pkka hogaa hi, so boils down to 1d....and another part ki 7 ki jagah 9 peak hota to? are to hone too bhaii mjhee kyaa right part se to bdaa hi hogaa naa mjhe bss left part kaa dkhnaa h maal paani thats itt
+
+so tc: 0(nlogm)
+
+code: 
+
+class Solution {
+    int n;
+    int m;
+
+    public boolean check(int i, int j, int mat[][]){
+        if(j-1>=0 && mat[i][j-1]>=mat[i][j]) return false;
+        if(j+1<m && mat[i][j+1]>=mat[i][j]) return false;
+        if(i-1>=0 && mat[i-1][j]>=mat[i][j]) return false;
+        if(i+1<n && mat[i+1][j]>=mat[i][j]) return false;
+        return true;
+    }
+
+    public int maxIdx(int arr[]){
+        int idx=-1;
+        int max=-1;
+        for(int i=0;i<m;i++){
+            if(arr[i]>max){
+                idx=i;
+                max=arr[i];
+            }
+        }
+        return idx;
+    }
+    public int[] findPeakGrid(int[][] mat) {
+        n=mat.length;
+        m=mat[0].length;
+
+        int low=0;
+        int high=n-1;
+
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            int idx=maxIdx(mat[mid]);
+
+            if(check(mid,idx,mat)) return new int[]{mid,idx};
+            else if(mid>0 && mat[mid-1][idx]>mat[mid][idx]){
+                high=mid-1;
+            }else{
+                low=mid+1;
+            }
+            
+        }
+        return new int[]{-1,-1};
+    }
+}
  */
