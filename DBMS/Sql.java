@@ -264,11 +264,10 @@ select name, stock_quantity from products where is_available='true' AND stock_qu
 
 4) find most expensive product(name and price)
 SELECT category, name, price
-FROM products p
+FROM products 
 WHERE price = (
     SELECT MAX(price)
     FROM products
-    WHERE category = p.category
 );
 
 
@@ -280,6 +279,9 @@ select name,category,price from products where price=(select max(price) from pro
 SELECT DISTINCT UPPER(category) AS category
 FROM products
 ORDER BY category DESC;
+
+6) to show all the tables in the db:
+select table_name from information_schema.tables where table_schema='public';
 */
 
 /* STRING functions
@@ -325,7 +327,19 @@ alter table students drop column email
 
 6) if remove a default value: alter table students alter column age drop default;
 
-7) add a constraint: alter table student add constraint age_check check(age>=0); //constraint kaa naam khud rkhnaa pdtaa h
+7) add a constraint: alter table student add constraint age_check check(age>=0); 
+more eg:
+
+ALTER TABLE student
+ADD CONSTRAINT pk_student PRIMARY KEY (age);
+
+ALTER TABLE student
+ADD CONSTRAINT unique_age
+UNIQUE (age);
+
+//constraint kaa naam khud rkhnaa pdtaa h
+note here that here mne alter column ni use kiaa kyuki vo sirf column ki property change krne k kaam aata h,
+if i want ki normal usee ho cheezo kaa constraint aae to constraint ka naam dalo and define kro as simple as that 
 
 8) drop constraint: alter table students drop constraint age_check;
 
@@ -497,6 +511,19 @@ FROM employees e
 LEFT JOIN employees m
 ON e.manager_id = m.emp_id;
 
+more eg:
+INSERT INTO employees (emp_id, emp_name, job_role, salary, manager_id)
+VALUES
+(1, 'Rahul', 'CEO', 150000, NULL),
+(2, 'Amit', 'Manager', 100000, 1),
+(3, 'Priya', 'Manager', 100000, 1),
+(4, 'Rohan', 'Developer', 70000, 2),
+(5, 'Neha', 'Developer', 75000, 2),
+(6, 'Arjun', 'Developer', 65000, 3),
+(7, 'Simran', 'Tester', 60000, 3);
+
+
+to get employee and manager name: select e.emp_name as Employee_Name, m.emp_name as Manager_Name from employees e join employees m on e.emp_id=m.manager_id;
 
 on zruri ni ki = hi ho u can have <,>,<> etcc
 = means equi join
