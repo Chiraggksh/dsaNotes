@@ -1184,3 +1184,74 @@ public:
     }
 };
  */
+
+/* lc 1927: sum game
+
+ek cheez to pakki no matter what if ? odd huee tb to alice hmesha jeetegii kyuki zaahir si btt h alice ko jeetne k liee unequal krna h summ
+to bss vo uss number ki jagah kch orr daldegii and things will be sortedd heinaa
+
+if ? even hote?
+alice jo daalta rhegaa vahi bob daaldegaa other half me taki eql bnta rhee thats the best bob can do 
+
+one more eg: ?2/5? alice ki baari dimaag lgaegii, ki sum ko jitna max krrskte ho kroo to vo second part me 9 krdegii....bob did the same still bob haarjaegaa 
+alice tried to make sum as greater as possible / smaller as possible chote ko or chota ni krrskteee to bdhane ki terms medkhoo
+haa yee h agar sum both part me eql rhaa to alice kitna krlee bob b utna phochskta h heinaa
+
+
+now ? on same side:
+?329/5??? so what u can do u can cancel both sides  jis side ? bche huee h vahaaa ka known sum chota hi honaa chahieee
+iff ? jis side h udhrrr hi phlee sum zyada h tb to alice hi jeetegiii
+
+known sum chota hi hona chahiee hence
+
+so lets assume:
+1645/6???
+
+alicee yee chahegiii ki sum bdaa hota rhee....
+bob ek limit st kregaa kiii limit se uprr sum naa hojaee
+
+if alice lega 5 to bob lega k-5 something like that
+alice hmesha extreme legi yaa 0 yaa 9....so k=9 hi honaa chahieeee
+
+9 k value lenee se negaitve ni aegii valueeee
+means if 4 blankk at one side to 18 hojaegaa.....per question mark value= 4.5
+
+
+means bob ko jeentne k liee 2*rightknownsum + 9*qnmarkright sidee ........== left ones same eqn
+
+
+so overall leftknownsum, rightknownsum ,leftq, right q, total if odd to alice...and then eqn se check krloo bs thats itt
+
+class Solution {
+    public boolean sumGame(String num) {
+        int n=num.length();
+        int lq=0;
+        int rq=0;
+        int ls=0;
+        int rs=0;
+
+        for(int i=0;i<n;i++){
+            if(i<n/2 && num.charAt(i)=='?') lq++;
+            else if(i>=n/2 && num.charAt(i)=='?') rq++;
+            else{
+                if(i<n/2){
+                    ls+=num.charAt(i)-'0';
+                }else{
+                    rs+=num.charAt(i)-'0';
+                }
+            }
+        }
+
+        if((lq+rq)%2!=0) return true;
+
+        if(2*ls+9*(lq)==2*rs+9*(rq)){
+            return false;
+        }
+
+        return true;
+
+    }
+}
+
+good qosan
+ */
