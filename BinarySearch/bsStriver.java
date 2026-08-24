@@ -1291,3 +1291,48 @@ class Solution {
     }
 }
  */
+
+/* lc 410: split array largest sum/ painters parition/ same as book allocation
+
+
+class Solution {
+    public int check(int mid, int nums[]){
+        int n=nums.length;
+        int sum=0;
+        int count=0;
+        for(int i=0;i<n;i++){
+            if(sum+nums[i]<=mid){
+                sum+=nums[i];
+            }else{
+                count++;
+                sum=nums[i];
+            }
+        }
+
+        return count+1;
+
+    }
+
+    public int splitArray(int[] nums, int k) {
+        int low=Arrays.stream(nums).max().getAsInt();
+        int high=0;
+        for(Integer a:nums){
+            high+=a;
+        }
+
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if(check(mid,nums)<=k){
+                high=mid-1;
+            }else{
+                low=mid+1;
+            }
+        }
+        return low;
+    }
+}
+
+or aap boolean function me check ka logic daalskte hoo
+
+
+ */

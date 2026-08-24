@@ -1499,3 +1499,45 @@ class Solution {
 }
  */
 
+/* lc 2742: painting the walls:
+
+first i thought binary search but isse complex hora h logic naa koi func hoga, 2 array phle hi deerkhi h
+intuition ara h ki greedy lgaake dkhooo lets tryy that
+
+greedy sahi sochaa ki mehenge free ko dedo, orr sasti paid painter krlega....
+but where it fails? : 
+
+bhaii sochhh tuu free painter ko number of days k basis p bhjrh h heina...aisa bhi hoskta h ki number of dayss km ho for cheapest or kiisi mehenge vale k zyada ho
+
+eg: 3,1,1,1,1,1,1,1
+    7,1,1,1,1,1,1,1
+
+    ab agar apni greedy approach se krega to 4 aega but m 3 paid ko deduga, baaki free khud krdega as days 7 hence greedy fails
+
+mjhe options dikhre h kii koi bhi leeskta hu paint wall....hence use tree diagram
+
+ class Solution {
+    int dp[][];
+    public int helper(int idx, int left, int cost[], int time[], int n){
+        if(left<=0) return 0;
+        if(idx>=n && left!=0) return Integer.MAX_VALUE;
+        
+        if(dp[idx][left]!=-1) return dp[idx][left];
+        int notTake=helper(idx+1,left,cost,time,n);
+        int forward=helper(idx+1,left-1-time[idx],cost,time,n);
+        int take=forward==Integer.MAX_VALUE? Integer.MAX_VALUE: cost[idx]+forward;
+
+        return dp[idx][left]=Math.min(take,notTake);
+    }
+    public int paintWalls(int[] cost, int[] time) {
+       int n=cost.length; 
+       dp=new int[n+1][n+1];
+       for(int a[]:dp){
+        Arrays.fill(a,-1);
+       }
+       return helper(0,n,cost, time,n);
+    }
+}
+
+this is the code with tc: n*n
+ */
