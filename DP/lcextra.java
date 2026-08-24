@@ -766,7 +766,7 @@ longest increasing sequence: prerequisite h vo krow phle -> lc 300
 
  */
 
-/* stone games variation: same like predict the winner: optimal game strategy 1,2,3,4
+/* stone games variation: same like predict the winner: optimal game strategy 1,2,3,4,5,8,9
 
 lc 877: memoised version done with same first approach like studied'
 
@@ -1391,6 +1391,100 @@ thats itt....but main thing isss isme me equals ka sign lgana bhulgya tha bss th
 write tabulation approach self:
 
 
+stone game 8:
+bhaii dkhoo vse dp lgegii to ni but even if dp se sochre ho to
+
+this will be its code in recursion:
+class Solution {
+    int n;
+    public int helper(int person, int idx, int prevSum, int diff, int stones[]){
+        if(idx>=n){
+            return diff;
+        }
+        int ans=person==0? Integer.MIN_VALUE:Integer.MAX_VALUE;
+        int sum=0;
+        for(int i=idx;i<n;i++){
+            sum+=stones[i];
+            if(person==0){
+                ans=Math.max(ans,helper((person+1)%2,i+1,prevSum+sum, diff+prevSum+sum,stones));
+            }else{
+                ans=Math.min(ans,helper((person+1)%2,i+1,prevSum+sum,diff-(prevSum+sum),stones));
+            }
+        }
+        return ans;
+    }
+    public int stoneGameVIII(int[] stones) {
+        n=stones.length;
+        return helper(0,1,stones[0],0,stones);
+    }
+}
+
+noww optimal appraoch
+10^5 h so states sirf ek change honi chahiee how will u??
+
+observation dkho to prefxiSum leree h hum basically.....
+ek greedy approach dhyaan me ari h lets tryy that
+
+Greedy Pick Fallacy: Your loop picks the index with the largest immediate prefixSum[i]. In minimax games, picking the highest immediate gain is often suboptimal because it might leave an even larger prefix sum for your opponent on their next turn. You must evaluate the net outcome ($\text{Player's Gain} - \text{Opponent's Best Future Gain}$) across all available choices rather than greedily taking the largest single prefixSum.
+
+bhaiii smjhgyaa one take mee ksee horaa h 
+
+class Solution {
+    int n;
+    int prefixSum[];
+    int dp[];
+
+    public int helper(int idx,int stones[]){
+        if(idx==n-1) return prefixSum[n-1];
+        if(dp[idx]!=-1) return dp[idx];
+        int take=prefixSum[idx]-helper(idx+1,stones);
+        int skip=helper(idx+1,stones);
+        return dp[idx]=Math.max(take,skip);
+        
+    }
+
+    public int stoneGameVIII(int[] stones) {
+        n=stones.length;
+        prefixSum=new int[n];
+        prefixSum[0]=stones[0];
+        dp=new int[n];
+        Arrays.fill(dp,-1);
+        for(int i=1;i<n;i++){
+            prefixSum[i]=prefixSum[i-1]+stones[i];
+        }
+        return helper(1,stones);
+    }
+}
+
+
+soemthing like this iska ek mathematical work chlra h alice-(bob-(alice-(bob)))
+isko open kroge to (alice+alice+alice all scores)- (bob all scores) ye hotaa h anss
+
+constraint tight h memoisee kee so bottom up b
+class Solution {
+    int n;
+    int prefixSum[];
+    int dp[];
+
+    public int stoneGameVIII(int[] stones) {
+        n=stones.length;
+        prefixSum=new int[n];
+        prefixSum[0]=stones[0];
+        dp=new int[n];
+        
+        for(int i=1;i<n;i++){
+            prefixSum[i]=prefixSum[i-1]+stones[i];
+        }
+
+        dp[n-1]=prefixSum[n-1];
+        for(int i=n-2;i>=0;i--){
+            int take=prefixSum[i]-dp[i+1];
+            int skip=dp[i+1];
+            dp[i]=Math.max(take,skip);
+        }
+        return dp[1];
+    }
+}
  */
 
 /* tallest billboard: lc 956
