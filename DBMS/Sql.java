@@ -82,6 +82,21 @@ update students set age=24 where name='akash';
 
 delete? delete from students where name='anjali' single code krlenaaa double codes ni chlege....
 
+important concept:
+on delete cascade vs on delete null
+
+referential constraint naam ki cheez hoti h: 
+insert (value cant be added in child if not in parent)
+delete (value cant be deleted jb tk child me value h)
+
+on delete cascade and on delete set null is used in delete concept overcome
+on delete cascade: isse child value b deleted
+null: isse vo foregin key set null hojaegiii
+
+
+
+
+
 
 ye sb sahi krre the janaaab however there are some problems:
 -> u saw null values bhi ai,
@@ -101,6 +116,8 @@ numeric -->  SMALLINT (2 bytes integer..-32,768 to 32,767) age SMALLINT
              REAL (4 bytes floating point) eg..rating REAL
              DOUBLE PRECISION (8 byte floating point) accuracy DOUBLE PRECISION
              SERIAL (auto increment integer) id SERIAL PRIMARY KEY 
+             blob: for audio/video file into bytes so that quality maintained
+             if i do tinyint unsigned ...to vse to iski value (-128 to 128) hoti h butt now then iski value bdh jaegiii 256 tk hojaegiii
 
 character/string --> CHAR (n)...fixed length string pads with space used when otp fixed hi ho aisa kchh eg code char(5)
                      VARCHAR(n)...variable length string (limit n chars) eg email varchar(100)
@@ -114,6 +131,8 @@ date and time --> DATE ..(only date 2025-07-05) eg dob DATE
                   TIMESTAMP (date + time) created_at TIMESTAMP
                   TIMESTAMPTZ (with timezone) event_at timestamptz
                   INTERVAL (time diff) duration INTERVAL
+                  enum: one of fixed option
+                  set: one or many of present values
 
 
 NOW CONSTRAINTS:
@@ -124,6 +143,9 @@ UNIQUE --> no duplicate values allowed --> email TEXT UNIQUE
 DEFAULT --> provides default value if none --> created_at TIMESTAMP default now()
 CHECK--> validates values --> age INT CHECK(age>18)
 FOREIGN KEY--> links one table to another --> user_id INT references user(id)
+
+
+in table jb aap primarykey ya foreign key bnare ho tb aisa bhi krrskte ho ap ki id int primary key orr sb likhne k bdd end me primary key(id) or foreign key(id) something like that
 
 u can also have 2 or more constraints in a column
 
@@ -171,6 +193,16 @@ however isse acha to hojata h db clean hojata h but some problems:
 -> providing wrong data typess
 
     
+ */
+
+/* types of commands in sql
+
+ddl: create table, alter, drop table, truncaate (remove all tuples table structure but no data), rename
+drl/dql (retrieval/query): select
+dml: crud
+dcl (data control language: authorisation provide krnaa) : grant -> access priviledge to db
+                              revoke -> revoke user priviledge
+tcl (transaction control language) : start transaction, commit (apply all changes and end transaction), rollback(discard changes and end transaction), savepoint (commit within steps)
  */
 
 /* clauses, operators and aggregation functions --> most imp
@@ -303,6 +335,13 @@ use where?:
 -> trim and replace.....trim()
 -> replace: if i want sare skucode ke 2 latters gg hojaee too u can replace them select name, replace(sku_code,left(sku_code,2),'GG') from products;
 
+replace if data alr prsent to vo hojaega replace if not present to vo insert hoajegaaaa thatss itt 
+ek orr hota h if u want to replace whole tuple then
+
+replace into students values (pkey, value) isse vo sbb reaplce hojaegaa ismee
+or replace into students set id=123,cname- ;
+
+replace vs update? replace if not present it inserts, while update doesnt do anything
  */
 
 /* ALTER and CASES
@@ -462,7 +501,7 @@ why? to merge related data, and get info from all
 inner join: returns only matching rows in both tables
 left join: returns all rows in left table even if no match in right
 right join: returns all rows from right table even if no match in left table
-full join: returns all rows from both, fills null
+full join: returns all rows from both, fills null...in mysql it is done with left join union right join
 cross join: returns cartesian product (every combination) every possible combination
 self join: joining table with itself....jb same table ki rows usi ke table ke rows ko connect krtii hoo....
 natural join: automatically finds column having same name and joins using them (not used that often)
@@ -654,7 +693,7 @@ CREATE TABLE orders (
   customer_name VARCHAR(50),
   payment_method VARCHAR(50),
   CONSTRAINT fk_product FOREIGN KEY (product_id)
-  REFERENCES products(product_id) ON DELETE CASCADE
+  REFERENCES products(product_id) ON DELETE   
 );
 
 
@@ -743,6 +782,11 @@ postgres ke views me store hoskta h..virtual tablee hojata h
 now u can do select * from fitness_items;
 thats itt fitness_item is a view
 
+
+alter view view_name as select ....... aage same code
+
+drop view if exists view_name
+
 drop view bhi krskte ho
 
 replace view view_name as ...new name
@@ -787,5 +831,139 @@ BEGIN
     RAISE NOTICE 'Product added successfully!';
 END;
 $$;
+
+ */
+
+/* set operations in sql
+
+set me unique values hoti h so union (duplicate ek brr), intersection, minus
+
+joins horizontally use hote h but sets are used vertically....suppose 2 tables h with same columns so u will retrive them 
+select * from table 1 union select * from table 2;
+
+set operations combine 2 or more select statements
+
+join vs union?: 
+full join mee colms bdh jaegeee.....vs union me vertically add hojaegee
+matching col p btt krteee h .....vs select p work
+diff datatype vss same datatype honaa chahiee
+combines result hor vs vertically 
+
+
+intersect: 2 tables me select statement but usme intersection ana chahieee bss and it chcks common row fully not ki sirf ek column hora h aisa kch
+           intersect ni chlta so we will emulate
+           select distinct id from t1 inner join t2 using (id)
+
+
+except: t1-(t1 intersect t2) slect id from t1 left join t2 using (id) where t2.id is null
+
+
+gpt learning: set operations helps to combine result set
+
+main:
+union : combine results and remove duplicates
+union all : combine results and keep duplicates
+intersect : common
+except: in first but not in second ko return
+
+
+some rules: both select queries shd have same type and name of column tbhi to add krrpaoge,
+ */
+
+/* subqueries in sql
+
+subqueries are alternate way to joinss bhaiii....query k andrr queryyyy outer and inner outer depends on inner
+
+jse eg deta hu :
+if u write
+select * from students where age>30 
+iska alternate hogaa
+
+select * from students where age in (select age from students where age>30) aisa kchhh
+
+aap from k bd bhi daalskte ho new:select max(age) from (select * from table where name like "%a") as temp; as temp islie kiaaa kyuki derived table h yeee
+
+correlated subquery: jb inner query b outer query see data leri ho, corealted ho
+eg: select 3rd oldest employeee then
+bhaii besttt cheezzz h
+
+select * from students e1 where 3=(select count(e2.age) from students e2 where e2.age>=e1.age)
+
+joins vs subqueries
+faster vs slower
+dbms p calculation vs aap kroge aapke code p develop
+complex vs easy to understand
+diff when more tables vs easy
+
+
+gpt gyaaan:
+
+scaler subquery: same vahi jo ek value dee bss jse
+SELECT name, salary
+FROM employees
+WHERE salary = (
+    SELECT MAX(salary)
+    FROM employees
+);
+
+Q find second highest salary
+SELECT MAX(salary)
+FROM employees
+WHERE salary < (
+    SELECT MAX(salary)
+    FROM employees
+);
+
+SELECT ...
+FROM table
+WHERE column IN (
+    SELECT column
+    FROM another_table
+    WHERE condition
+); most common syntax and u can also have not in 
+
+
+Q Find employees earning more than the average salary of their own department.
+haa group by ki subquery b lgaaskte h but one more 
+SELECT e.name, e.salary, e.department
+FROM employees e
+WHERE e.salary > (
+    SELECT AVG(e2.salary)
+    FROM employees e2
+    WHERE e2.department = e.department
+);
+
+
+subquery can also be used in from:
+
+
+subqyery vs join
+if q find employees belong to it department
+
+SELECT name
+FROM employees
+WHERE department_id IN (
+    SELECT id
+    FROM departments
+    WHERE department_name = 'IT'
+);
+
+or 
+
+SELECT e.name
+FROM employees e
+JOIN departments d
+ON e.department_id = d.id
+WHERE d.department_name = 'IT';
+
+ */
+
+/* some interview questions learning:
+
+--> order of execution right to left
+ --> kya select krr skte without from? : yes dual table use krrskte h without refering userdefined table
+     eg select 55+11, select now(), select ucase('Chirag')
+
+--> can we use inner join without join keyword? yess select * from left table, right table where lefttable.id=righttable.id aisa bhi krrskte hoo
 
  */
