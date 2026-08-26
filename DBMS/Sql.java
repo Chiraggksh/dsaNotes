@@ -638,6 +638,15 @@ select e.emp_name, e.salary, e.dept_id from employees e JOIN (
 on e.dept_id=d.dept_id
 where e.salary>d.avg_salary;
 
+another option: correlated subquery
+SELECT e.emp_id, e.emp_name, e.dept_id, e.salary
+FROM employees e
+WHERE e.salary > (
+    SELECT AVG(e2.salary)
+    FROM employees e2
+    WHERE e2.dept_id = e.dept_id
+);
+
 3) majorly used when group by krke bht sari cheeze nikaalni ho
 for eg: if asked normally find duplicate department assignments to hotaa
 
