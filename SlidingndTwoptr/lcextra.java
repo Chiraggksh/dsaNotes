@@ -689,3 +689,74 @@ class Solution {
 
 
  */
+
+/* lc 2904: shortest and lexographically smallest beautiful string
+
+class Solution {
+    public boolean checkSmall(String a, String b){
+        int i=0;
+        while(i<a.length() && a.charAt(i)==b.charAt(i)){
+            i++;
+        }
+        if(i<a.length() && a.charAt(i)=='1') return true;
+        return false;
+    }
+    public String shortestBeautifulSubstring(String s, int k) {
+        int n=s.length();
+        int left=0;
+        int count=0;
+        int min=Integer.MAX_VALUE;
+        StringBuilder sb=new StringBuilder();
+
+        for(int right=0;right<n;right++){
+            
+            if(s.charAt(right)=='1'){
+                count++;
+            }
+            while(count==k){
+                if((min>right-left+1) || (min==(right-left+1) && checkSmall(sb.toString(),s.substring(left,right+1)))){
+                    min=right-left+1;
+                    sb.setLength(0);
+                    sb.append(s.substring(left,right+1));
+                }
+                if(s.charAt(left)=='1') count--;
+                left++;
+            }
+        }   
+        return sb.toString();
+    }
+}
+
+this is what i wrote
+
+mik bhaiyaa ki approach:
+brute approach ki apnaa n^2 lgake check krte rhoww....but isme b optimisation ki apna len min k jitni hogi and can reach to n tk heinaa
+so one loop to vo and another loop is 0 to n-len tk jaega...uski substring me check kroow jse hi shota ae and equal to bss vahi return kradooo
+
+public String shortestBeautifulSubstring(String s, int k) {
+        int n = s.length();
+        for (int len = k; len <= n; len++) {
+            String result = "";
+            for (int start = 0; start + len <= n; start++) { //trying all possible substr of len
+                String temp = s.substring(start, start + len); //[start ... start+len)
+                int ones = 0;
+                for (char ch : temp.toCharArray()) {
+                    ones += (ch == '1') ? 1 : 0;
+                }
+                // Keep it if it's beautiful and smaller than current best.
+                if (ones == k) {
+                    if (result.isEmpty() || temp.compareTo(result) < 0)
+                        result = temp;
+                }
+            }
+
+            //if we find result of len size, then it's smallest, no need to move to len++
+            if (!result.isEmpty())
+                return result;
+        }
+        return "";
+    }
+
+optimal: vahi sliding window approach lgegii bhaiii
+
+ */

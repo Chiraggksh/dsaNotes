@@ -504,3 +504,61 @@ good approach bhaii bss jse hi value bdheee apna cap lgadooo thats itt
 mik bhai ne ksee kiaa yee bhi dkhege kal:
 
  */
+
+/* lc 3720 & 3734: lexographically smallest non palindromic/palindromic permu greater than target
+
+brute: sare permutation nikaalo and check krooo ek ek krkeee
+ 
+approach: ek cheez pakki h bhaiii jsee hi tjhe breakpoitn milgya jaha se bda krna h uskee bdd tera sb sorted way me aegaaa
+          b se equal yaaa bdaa likhskte h hum....
+
+
+class Solution {
+    public String lexGreaterPermutation(String s, String target) {
+        int arr[]=new int[26];
+        int n=s.length();
+        for(int i=0;i<n;i++){
+            char ch=s.charAt(i);
+            arr[ch-'a']++;
+        }
+
+        int idx=0;
+        StringBuilder sb=new StringBuilder();
+        if(s.compareTo(target)!=0){
+            while(idx<n && arr[target.charAt(idx)-'a']>0){
+            arr[target.charAt(idx)-'a']--;
+            sb.append(target.charAt(idx));
+            idx++;
+        }
+        }
+        
+
+        if(sb.length()==n) return "";
+        int i=(target.charAt(idx)-'a')+1;
+        while(i<26){
+            if(arr[i]>0){
+                arr[i]--;
+                sb.append((char)(i+'a'));
+                break;
+            }
+            i++;
+           
+        }
+
+         if(i==26) return "";
+
+
+        for(int j=0;j<26;j++){
+            if(arr[j]>0){
+                sb.append((char)(j+'a'));
+            }
+        }
+
+        return sb.toString();
+
+    }
+}
+
+mne bhaii same approach dkhii ki jb tk same h tb tkk kroww and jse hi same khtm hojate h tbb tum bda vala character daldo and then sorted fashion me daldo as it isss
+
+ */
