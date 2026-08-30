@@ -687,7 +687,130 @@ class Solution {
 
 /* maximise confusion of an exam lc 2024
 
+simple sliding window : jb b constraint diee ho phle mne dimaag lgayaa right and left krkee dkhaa jaee kitne count are h true and false respectively....fir dkhaa k h to consecutive check krna pdega.....
+                        if consequtive hi check krre to kyunaa sliding window lgakee bs ye dkhlee ki k kb tkk validd h thats ittt hojaegaa work apnaa....
 
+class Solution {
+    public int helper(String answerKey, int k, Character ch){
+
+        int left=0;
+        int countCh=0;
+        int ans=0;
+        for(int right=0;right<answerKey.length();right++){
+            if(answerKey.charAt(right)==ch){
+                countCh++;
+            }
+            while(countCh>k){
+                if(answerKey.charAt(left)==ch){
+                    countCh-=1;
+                }
+                left++;
+            }
+
+            ans=Math.max(ans,right-left+1);
+            
+
+        }
+        return ans;
+    }
+    public int maxConsecutiveAnswers(String answerKey, int k) {
+        int trueCount=helper(answerKey,k,'T');
+        int falseCount=helper(answerKey,k,'F');
+        return Math.max(trueCount,falseCount);
+    }
+}
+
+mik bhaiyaa more appraoches:
+
+first u are asking max so u can check for recursion approach
+finding all possible pairs
+
+class Solution {
+    int n;
+
+    public int func(StringBuilder s){
+        int countT=0;
+        int maxT=-1;
+        int countF=0;
+        int maxF=-1;
+        for(int i=0;i<s.length();i++){
+            if(s.charAt(i)=='T'){
+                countT++;
+                countF=0;
+            }else{
+                countT=0;
+                countF++;
+            }
+
+            maxT=Math.max(maxT,countT);
+            maxF=Math.max(maxF,countF);
+        }
+
+        return Math.max(maxT,maxF);
+    }
+
+    public int helper(int idx, StringBuilder s, int k){
+        if(idx>=n || k<=0){
+            return func(s);
+        }
+        int a=helper(idx+1,s,k);
+        char ch=s.charAt(idx);
+        s.setCharAt(idx,ch=='T'? 'F':'T');
+        int b=helper(idx+1,s,k-1);
+        s.setCharAt(idx,ch);
+
+        return Math.max(a,b);
+    }
+
+    public int maxConsecutiveAnswers(String answerKey, int k) {
+        n=answerKey.length();
+        return helper(0,new StringBuilder(answerKey),k);
+    }
+}
+
+n*2^n
+
+fir 2 pass solution mnee likhaa hi h
+
+one pass:
+bhaii turns out mjhe t and f ke alg alg cases lgane ki zrurt b ni h huihuihui simple si btt max lena h heina, to apna jo min h usko lee and min jb tk <=k k under aara h to bss count krtaa jaa as simplea s thatt
+
+class Solution {
+    public int maxConsecutiveAnswers(String answerKey, int k) {
+        int tCount=0;
+        int fCount=0;
+        int max=0;
+        int left=0;
+        int n=answerKey.length();
+
+        for(int right=0;right<n;right++){
+            char ch=answerKey.charAt(right);
+            if(ch=='T'){
+                tCount++;
+            }else{
+                fCount++;
+            }
+
+            while(Math.min(tCount,fCount)>k){
+                char ch1=answerKey.charAt(left);
+                if(ch1=='T'){
+                    tCount--;
+                }else{
+                    fCount--;
+                }
+                left++;
+            }
+
+            max=Math.max(max,right-left+1);
+
+
+        }
+
+        return max;
+    }
+}
+
+huihui done
  */
 
 /* lc 2904: shortest and lexographically smallest beautiful string
