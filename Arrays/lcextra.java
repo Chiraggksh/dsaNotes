@@ -2421,3 +2421,82 @@ class Solution {
 
 thats itt good approach this is: so key takeaway jb bhi asisa ho ki limited size h and tjhe bss mark krna h usme idx to array ya list naa lee, mask bnalaee uskaa that would be much easier
  */
+
+/* lc 2948: make lexographically smallest array by swapping elements
+
+ek to brute approachh ezzz: arr[i] ko swap j se tbhi kroge jb arr[j] smaller hogaa....jse hi swap kiaa to dobara check krna pdega....shruu 0 se
+
+class Solution {
+    public void swap(int arr[], int i, int j){
+        int temp=arr[i];
+        arr[i]=arr[j];
+        arr[j]=temp;
+    }
+
+    public int[] lexicographicallySmallestArray(int[] nums, int limit) {
+        int n=nums.length;
+
+        for(int i=0;i<n;i++){
+            int j=i+1;
+            while(j<n){
+                if(nums[i]>nums[j] && Math.abs(nums[j]-nums[i])<=limit){
+                    swap(nums,i,j);
+                    j=i+1;
+                    continue;
+                }
+                j++;
+            }
+        }
+
+        return nums;
+    }
+}
+
+now: optimal one:
+bhaii agar hum is gndi si loop se nikalna chahe to best hum yee krrskte h ki: dhyaan se dkhh family bnale jo jo limit ke under aate h ek sath and then unko sort krle as simple as that vahi anss aane vala h
+sort krke yee ni ki sare ek sath dalde, phle dkhio vo element konsi family kaa h and then uss family me ek ek krkee iterate krtaaa bdha bdhake daltaa jaaa
+
+so how can u implement this?
+dekhh ek tu dsu vgraa lgane ki schrha h theek h but usee b better ek approach h janaab
+
+sort krlee -> then sort krke family bnale 0 ki, 1 ki map mee int, list and then sbhi elements ko ek or map me store krlee ki konsee grp me h thats itt
+
+class Solution {
+    public int[] lexicographicallySmallestArray(int[] nums, int limit) {
+        int n=nums.length;
+        int arr2[]=new int[n];
+        for(int i=0;i<n;i++){
+            arr2[i]=nums[i];
+        }
+        Arrays.sort(arr2);
+
+        HashMap<Integer,List<Integer>> map=new HashMap<>();
+        HashMap<Integer,Integer> grpMap=new HashMap<>();
+
+        map.computeIfAbsent(0,k->new ArrayList<>()).add(arr2[0]);
+        grpMap.put(arr2[0],0);
+        int idx=0;
+        
+        for(int i=1;i<n;i++){
+            if(Math.abs(arr2[i]-arr2[i-1])<=limit){
+                map.get(idx).add(arr2[i]);
+            }else{
+                idx++;
+                map.computeIfAbsent(idx,k->new ArrayList<>()).add(arr2[i]);
+            }
+            grpMap.put(arr2[i],idx);
+        }
+
+        for(int i=0;i<n;i++){
+            int grp=grpMap.get(nums[i]);
+            nums[i]=map.get(grp).remove(0);
+        }
+
+        return nums;
+
+
+    }
+}
+
+
+ */
