@@ -1,7 +1,4 @@
 
-
-import java.util.*;
-
 //Leetcode 3577 -> 
 /*
 You are given an array complexity of length n.
@@ -253,8 +250,7 @@ we can generate a recursion tree for this as well ki pehle ek element lo then aa
 First approach is ki ek boolean array bnalo jo ki visited ko naape rkhega and check krega so best we will do is agar element visited ni h toh hm visit krege and list me add krege
 and then again function call krege thats itt-> and then vahi normal base case and backtrack ka logic ki list se remove and visited unmarked kyuki aage ke cases bhi check krne hmkoo
 
-isse iski tc: 0(n!*n) and sc:0(n)
- */
+isse iski tc: 0(n!*n) 0(n) for base case as u are adding to temp ans and sc:0(n)
 
 class Permutation1 {
 
@@ -289,11 +285,9 @@ class Permutation1 {
     }
 }
 
-//alternate approach
-/*
-Alternate approach for this can be ki extra space na lge so we can use the concept of swapping elements and jse jse element swap hote rhe hmara idx++ hote rhe (see register for more clarity)
 
- */
+alternate approach:
+Alternate approach for this can be ki extra space na lge so we can use the concept of swapping elements and jse jse element swap hote rhe hmara idx++ hote rhe (see register for more clarity)
 
 class Permutations2 {
 
@@ -331,6 +325,9 @@ class Permutations2 {
         
     }
 }
+
+
+ */
 
 /* palindrome partitioning lc 131
 
