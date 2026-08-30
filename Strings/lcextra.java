@@ -512,7 +512,7 @@ brute: sare permutation nikaalo and check krooo ek ek krkeee
 approach: ek cheez pakki h bhaiii jsee hi tjhe breakpoitn milgya jaha se bda krna h uskee bdd tera sb sorted way me aegaaa
           b se equal yaaa bdaa likhskte h hum....
 
-
+this approach below wont work as mne sirf greedy lgayaa, backtrack ka logic ni lgayaaa
 class Solution {
     public String lexGreaterPermutation(String s, String target) {
         int arr[]=new int[26];
@@ -560,5 +560,238 @@ class Solution {
 }
 
 mne bhaii same approach dkhii ki jb tk same h tb tkk kroww and jse hi same khtm hojate h tbb tum bda vala character daldo and then sorted fashion me daldo as it isss
+mik bhaiya:
+character wise chloo ek ek krkee equal yaa bdaa hosktaa h, as chota character ni daalskte jb tk strictly greater ni hojataa tbhi aap smaller leskte ho if strictly greater naa horha hooo
+  
+but isme ek corner case: jis approach se m try krra thaaa
+
+1) dont rush by filling largest ek dum se + jitna lmba equal krr pare ho utna kro + else longest which is available
+
+but case yee h: backtrack krna pdegaaa when things get equal, smalll....did explore and then undo when ans ni milaaa
+m bss yahin fail krra thaaa
+
+mixture of : backtracking + greedy
+try s=dabc and target=abcd
+
+s=baba and target=bbaa isme backtrack krke b ni aapaegaa hence return ""
+
+so just add backtracking and also write iterative version for this:
+
+
+class Solution {
+    int arr[];
+    int n;
+    
+    public String helper(int idx, boolean greater, String s, String target, StringBuilder sb){
+
+        if(idx<0){
+            return "";
+        } 
+
+        if(greater){
+            for(int i=0;i<26;i++){
+                while(arr[i]>0){
+                    sb.append((char)(i+'a'));
+                    arr[i]--;
+                }
+            }
+            return sb.toString();
+        }
+
+        if(idx==n && greater==false){
+            return helper(idx-1,false,s,target,sb);
+        }
+
+        if((sb.length()-1)==idx){
+            char ch=sb.charAt(sb.length()-1);
+            sb.deleteCharAt(sb.length()-1);
+            arr[ch-'a']++;
+            int gIdx=(int)(ch-'a')+1;
+            for(int i=gIdx;i<26;i++){
+                if(arr[i]>0){
+                    sb.append((char)(i+'a'));
+                    arr[i]--;
+                    greater=true;
+                    break;
+                }
+            }
+
+            if(greater){
+                return helper(idx+1,true,s,target,sb); 
+            }else{
+                return helper(idx-1,false,s,target,sb);
+            }
+
+        }
+
+        if(arr[target.charAt(idx)-'a']>0){
+            sb.append(target.charAt(idx));
+            arr[target.charAt(idx)-'a']--;
+            return helper(idx+1,false,s,target,sb);
+        }else{
+            int gIdx=(int)(target.charAt(idx)-'a')+1;
+            for(int i=gIdx;i<26;i++){
+                if(arr[i]>0){
+                    sb.append((char)(i+'a'));
+                    arr[i]--;
+                    greater=true;
+                    break;
+                }
+            }
+
+            if(greater){
+                return helper(idx+1,true,s,target,sb); 
+            }else{
+                return helper(idx-1,false,s,target,sb);
+            }
+
+
+        }
+    }
+    public String lexGreaterPermutation(String s, String target) {
+        arr=new int[26];
+        n=s.length();
+
+        for(int i=0;i<n;i++){
+            char ch=s.charAt(i);
+            arr[ch-'a']++;
+        }
+        StringBuilder sb=new StringBuilder();
+
+        return helper(0,false,s,target,sb);
+    }
+}
+
+this worked well yee mne khuddseee likhaa huihuihui good appraoch
+
+
+now palindromic vala question: lc 3734
+
+
+class Solution {
+    int arr[];
+    int n;
+    public String helper(int idx, boolean greater, boolean isOdd, String s, String target, StringBuilder sb){
+        if(idx==-1){ return "";}
+
+        if((sb.length()-1)==idx){
+            int tempL=sb.length();
+            char ch=sb.charAt(sb.length()-1);
+            sb.deleteCharAt(sb.length()-1);
+            if(tempL==n/2+1){
+                arr[ch-'a']+=1;
+            }else{
+                arr[ch-'a']+=2;
+            }
+            int gIdx=(int)(ch-'a')+1;
+            for(int i=gIdx;i<26;i++){
+                if((arr[i]>=2) || (sb.length()==n/2 && (arr[i]==1))){
+                    sb.append((char)(i+'a'));
+                    arr[i]=Math.max(0,arr[i]-2);
+                    greater=true;
+                    break;
+                }
+            }
+
+            if(greater){
+                return helper(idx+1,true,isOdd,s,target,sb); 
+            }else{
+                return helper(idx-1,false,isOdd,s,target,sb);
+            }
+
+        }
+
+
+        if(greater){
+            int oddIdx=-1;
+            for(int i=0;i<26;i++){
+                if(arr[i]%2!=0){
+                    oddIdx=i;
+                }
+                while(arr[i]>=2){
+                    sb.append((char)(i+'a'));
+                    arr[i]=Math.max(0,arr[i]-2);
+                }
+            }
+            if(oddIdx!=-1){
+                sb.append((char)(oddIdx+'a'));
+            }
+        }
+
+        if ((!isOdd && sb.length()==n/2) || (isOdd && sb.length()==n/2+1)){
+            if(!isOdd){
+                StringBuilder tempSb=new StringBuilder(sb);
+                String newS=tempSb.reverse().toString();
+                sb.append(newS);
+            }else{
+                char ch=sb.charAt(sb.length()-1);
+                sb.deleteCharAt(sb.length()-1);
+                StringBuilder tempSb=new StringBuilder(sb);
+                String newS=tempSb.reverse().toString();
+                sb.append(ch);
+                sb.append(newS);
+            }
+            if(greater || target.compareTo(sb.toString())<0){
+                
+            return sb.toString();
+
+            }else{
+                int n=sb.length()/2;
+                for(int i=0;i<n;i++){
+                    sb.deleteCharAt(sb.length()-1);
+                }
+                return helper(idx-1,greater,isOdd,s,target,sb);
+            }
+            
+        }
+
+        
+        if((arr[target.charAt(idx)-'a']>=2) || (sb.length()==n/2 && (arr[target.charAt(idx)-'a']==1))){
+            sb.append(target.charAt(idx));
+            arr[target.charAt(idx)-'a']=Math.max(0,arr[target.charAt(idx)-'a']-2);
+            return helper(idx+1,false,isOdd,s,target,sb);
+        }else{
+            int gIdx=(int)(target.charAt(idx)-'a')+1;
+            for(int i=gIdx;i<26;i++){
+                if((arr[i]>=2) || (sb.length()==n/2 && arr[i]==1)){
+                    sb.append((char)(i+'a'));
+                    arr[i]=Math.max(0,arr[i]-2);
+                    greater=true;
+                    break;
+                }
+            }
+
+            if(greater){
+                return helper(idx+1,true,isOdd,s,target,sb); 
+            }else{
+                return helper(idx-1,false,isOdd,s,target,sb);
+            }
+
+
+        }
+    }
+    public String lexPalindromicPermutation(String s, String target) {
+        arr=new int[26];
+        n=s.length();
+        int odd=0;
+
+        for(int i=0;i<n;i++){
+            char ch=s.charAt(i);
+            arr[ch-'a']++;
+        }
+        for(int i=0;i<26;i++){
+            if(arr[i]%2!=0){
+                odd++;
+            }
+        }
+        if(odd>1) return "";
+        boolean isOdd=false;
+        if(odd==1){
+            isOdd=true;
+        }
+        StringBuilder sb=new StringBuilder();
+        return helper(0,false,isOdd,s,target,sb);
+    }
+}
 
  */
