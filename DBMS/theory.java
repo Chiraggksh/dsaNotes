@@ -259,4 +259,46 @@ hence avoid redundancyyy
 
 
 eg student attends semester er model....so now u want subjects but subject to student and semester alg alg hote h so u make it whole and then show relationship
+
+STEPS TO MAKE ER DIAGRAM:
+-> identify entity sets
+-> identify their attributes and their types
+-> entity set me kse relationship, cardinationality, degree, constraints
+
+aap requirement specification krtee ho: 
+eg banking system: banking system: branches (pkey)
+                   bank: customers
+                   customer: account, and loan
+                   customer associated with banker
+                   bank has employess
+                   account has saving acc and current acc
+                   loan originated by branch with payment schedule, loan>=1 etccc
+
+entity set bnao: branch, customer, employee, saving acc, current acc, loan, payment (weak entity) as total with loan
+                 saving and curr generalise to account (bottom up)
+
+then find their attributes
+branch: name (pk), city, assets, liabilities
+customer: cus_id (pk), name, address (composite), number (multivalues), dob, age(Derived)
+employee: id (pk), name, no, dependent name, service years, start date
+saving account: accno, balance, rate, withdrawal limit
+current acc: no, balance, per transaction charge, overdraft amount etc etc
+generalised account me acc no, balance to uprr htjaegaa so that no redundancy
+loan: loan number, amount
+weak entity payment: payment no, date, amount
+
+basically apni vahi common sense bnanii h jsee jsee dimaag boltaa jaara h
+
+now we will make relationship:
+customer and loan me? m:n and loan side se total participation
+loan originated by branch? m:1 and loan side se total participation
+loan and payment: payment side weak relationship, 1:n
+customer deposit account: m:n
+customer banker employee: n:1,
+employeee maanged by employee: n:1, managed by 1
+
+make yourself: delivery, university, insta db
+
+jb kbhi b er diagram bnana ho: always remember: entity, attribute (type), relation (type, degree,contraints), extended one
+
    */
