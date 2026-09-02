@@ -302,3 +302,141 @@ make yourself: delivery, university, insta db
 jb kbhi b er diagram bnana ho: always remember: entity, attribute (type), relation (type, degree,contraints), extended one
 
    */
+
+/* relational model:
+
+esa model jisme entity ko table form me bnadete h, attributes are cols, 
+hrr ek tuple represent one customer (set of all cols)
+
+degree of table: kitne cols
+cardinality: no of rows
+
+jo b design hota h db: 2 steps hote h er model and then relational model (conceptual schema esa bnta h)...relational model then rdbms implement krta h 
+jse sql, oracle,
+
+to relation kse define hota h? vo hota h foreign key
+
+table jo bnaii uski properties:
+1) table ka unique name hona chahie
+2) value atomic, cant be break further (single valued column)
+3) name of each attribute shd be unique
+4) tuple shd be unique also : taki redundancy naa ae
+5) sequence of attribute no significance
+6) sbhi table must follow integrity constraints: will talk later
+
+keys in table: (attributes)
+primary key: uniquely identify
+super key: any permutation/combination of attributes jo each tuple ko uniquely identify krdeee.....can be null
+candidate key: min subset jo ki uniqely bnadee, ki jo brr brr ara h usko htaa hi do, jse contact, customerid+contact, esee sari candidate.....cant be null keys hogi
+primary key: out of candidate key, that has least no of attributes and one if same
+alternate key: ck that is not pk
+foregin key: ek foreign key dusri table ki primary key hoti h, used in relation
+             jisme foreign key hoti h : usko bolte child/ referecning relation
+             pk vali: parent/ referenced relation
+             helps in cross reference
+composite key: atleast 2 attributes milake pk bnri ho
+compound key: pk formed using 2 fk
+surrogate key: maanlo 2,3 tables h sbka alg alg way of showing primary key but jb aap mergee krre ho to system khrb hota dikhrha h,
+               2 students might have same pk but u knww they are unique hence aap khudse new key bnate ho to uniquely identify them that is surrogate key
+
+ 
+INTEGRITY CONSTRAINTS:?
+CRUD operations to db me andrr integrity checks follow hote h taki database corrupt/ inconsistent naa hojaeee
+
+jse: domain constraint: create krte time name me daldia integer, roll no me string aisa kch too aap phle hi constraints daalre ho...domain column ki ki bhaii ye domain h sirf int daal skteho taki integrity bni rhee this is called domain constraint, age check, business logic
+     entity constraint: primary key can never be null, or pk hmesha honi hi chahiee
+     referential constraint: insert constraint: ki value cant be inserted in child table, if not present in parent table
+                             delete constraint: value cant be deleted if child me present h alr
+                             isko tum dlete krrskte ho when deleting, delete fromm child table tooo
+                             on delete cascade: jb aap table create krtee ho tbb define krteee ho iskooo
+                             on delete null: yesss qosan foreign key can have null value....
+
+KEY CONSTRAINTS:
+1) not null: by default null hoskti thi, but ye dalne k bdd null ni rhegii bhaijiii....we enforce column
+2) unique: ki value unique rheeee...other than primary key alsoo (jse username ko unique krnaa etc)
+3) default: kchh default value if naa daali hoo kchh
+4) check constraint: ki check krne k liee (domain constraint, limit value range)
+5) primary key constraint: uniquely identify krana each tuple ko, pk not null and unique
+6) foreign key constraint: ki keep relation bw 2 tables ...ye ek common attributeee hotaaa h cheezoo kaaa 2 table ko join krta h jooo
+
+
+converting er to relational:
+
+1) strong entity: individual tables, and individual attributes become column, same pk, foreign key assignment if any relationship
+2) weak entity: 3 attributes to hoge hi hoge, but uske corresponding strong fk b honi chahiee jisko milane k bdd ek strong primary key bnskti h eg loan no+ payment no
+3) single vale attribute: column ki trh
+4) composite attribute : bnjaeegee multiple attributes, separate attribute: eg add_state, add_street, add_house etc etc
+5) multi valued: 1 primary key......dependent col bbnalo, ye dimaag bolra hogaa but tu khud btaa agar same cheez ek bnde kee 3-4 dependent ho, ya 3-4 phone number ho....to tjhe values dobara brr brr likhni pdegiiii
+               redundancy bdh jaegiii hence think in more logical terms kya best krega?
+               sbhi multilvalued attribute ki new table bnalo: emp id_ dependent name....emp_id is foreign key isse fya ye hoga reference b hojaegaa and apnaa kaam b hojaegaa..... iski primary key hogii combination of foreign key and value
+6) derived attribute: not considered in table, ye to khud hi nikaal doge
+7) generalisation kse dikhaoge: 
+    METHOD 1: higher entry table, and niche table and all jse jse sochaa....higher me account_id primary key, and uske child ke jo attributes hogee table me vo to aeyegee hi but sath sath unki primary key bhi parent ki primary key jo h vo rhegi hence one more column
+    
+    METHOD 2: parent table kyu bnauuu, seedha primary key aa to rahi hi h child me to parent ke baki bche jo attribute h vo b htakee seedha apna child me daaldeta hu jitne b h.....dono child me primary key ki zrurt b ni pdegii....
+              problem in method 2: 1) overlapping generalisation.....bhaii agar soch savings and current dono account ho kisike to kse? aapko dono table child vali me phli btt values daalte rehna pdegaa and also values k sath sath and ek me update kri to dusre me b krni pdegi hence redundancy bdh jaegiii
+              islie method 1 applicable moreeee
+                                 2) if saving b ni h account, or current b ni h to kse daaloge? to vo b 2nd method se ni daal paogeee
+
+8) aggregation kse dikhaoge: table kaa naam dedo aggregated entity and other entity ke beech jo relation h then sare entities h jo aggregated entity me sbki primary key and manager ki primary key....yee sb bnegee attributes
+                             in sbko milake bnegii composite primary keyy us table ki
+
+9) unary relationship kse dikhaoge: simple si btt: employee table me foreign key ki trhh join hojaegiii, ek orr attribute emp_mgr_id...jo ki usi table ki primary key h
+   1 to 1: vahi new id jse partner married to married
+   m to m: alg alg separate table course (id, table)....prereq(id, course_id) student id and course id ye dono milke bnegii primary key and dono key hi hogi foreign keyyy so that can be linked
+ */
+
+/* normalisation
+
+taki redundancy naa hoee
+ek cheez hoti h functional dependency: a->b a attribute determines b.....a ki value dedii to baaki attribute ki determine something like primary key
+                                       a can be single attribute or set of attribute
+                                       a is called determinant and b is called dependent
+                                       basically mathematical dependency
+
+eg emp_id-> name emp_id-> department aisaa kchh, primary key b hoskta h A orr candidate keyy also
+
+types:
+1) trivial fd: if a-> determine b...where b is subset of A......eg emp_id,name -> emp_id
+               this is called trivial (obvious) ....more a->a, so b->b
+
+2) non trivial fd: emp_id,name --> address btaaparee h....hence this b is not subset of a so this is non trivial FD
+
+rules of FD: armstrongs axioms
+
+1) reflexive: if y is subset of x so x can determine y....eg x=(a,b,c,d,e) and y=(a,b,c) so yesss x can determine y
+2) augmentation: x->y h if....xz->yz to koi b attribute ko add krkeee b valid functional dependency hogiii
+3) transitivity: if a->b, and b-> c then a->c alsooo
+
+
+q: r(a,b,c,d,e) and a->b, a->c, cd->e, b->d, e->a 
+then tell
+bc->cd yesss valid
+ec-> ac yess valid augmentaion
+bd-> cd noooo validdd
+
+
+q: r(a,b,c,d,e) and a->b, a->c, cd->e, b->d, e->a
+can cd-> ac? yess valid transitivity....
+    cd->a and cd-> c as subset soo cd-> ac
+
+why normalisation:
+to avoid redundancy in db, to not store redundant value
+optimise krnaa taki km se kam 
+
+what happen if redundant data:
+
+) 3 anomalies introduce krtaa h : insertion : when certain data cant be added without other data, baaki values null set kregaa phle and then bdd me update krni pdegiii ...
+                                              eg student table ho orr uska dept abhi setni hua to usko null kro orr bd me daalo
+                                                         if new dept setup horaa h to, tb b ni krr paoge kyuki koi studenttt ni hogaa
+                                   deletion : if mechanical ka student ek h sirf, usko htadiaa to puri branch hi htgyii....holiaa naas ...delete krne se imp info hi delete hogyiii
+                                   updation/modification : maanlo hod change hgyeee cs dept kaa...to sari values me jake column me jake change krtee rho and all, multiple jagah changes krowww
+
+to rectify, we optimise data and the way is normalisation: db ka size bdh jata h, optimisee ni ho pata, slow hojataa h
+
+iska basic sol kya hota student table me ek table : id, name, age, brcode and other table me brcode, brname, hod name
+
+what we do: hum table ko decompose krte h into multiple table, tb tk jb tk SRP achieve na hojae: single responsibility principle
+            jb ek table ek single cheeez ko naa btadee
+
+*/
