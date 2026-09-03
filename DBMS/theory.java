@@ -439,4 +439,331 @@ iska basic sol kya hota student table me ek table : id, name, age, brcode and ot
 what we do: hum table ko decompose krte h into multiple table, tb tk jb tk SRP achieve na hojae: single responsibility principle
             jb ek table ek single cheeez ko naa btadee
 
+
+types of normal forms: dheere dheere iterative jate h 
+
+1) 1NF: atomic value hoti h, multivalued attribute ni hone chahiee, further divide ni hona chahieee
+        jseee  phone no: 88,89 h to isko 2 rows me baant do ik redundancy to aegii hi, but abhi k liee ye maano 1nf bs itna kehta h ki multivalue naa hori hoo
+
+2) 2nf: 1 nf to honi hi chahieee, bss partial dependency ni honi chaiee....
+        all non prime attributes must be fully dependent on pk
+        non prime attribute cant be dependent on part of pk
+        eg r(a,b,c,d) amd a,b are primarykey collective....so a,b prime attributes, and cd non prime attributes
+        b->c h to yee partial dependency h.....here b can easily tell c to mjhe a ki to koi b zrurt ni h 
+        dependent fully determine hona chahieeee tbhi partial dependency ni hogiii
+
+        problem kya hogi: a,b primary key h collective heinaa means one of them can be null, or both some value but dono milaake null ni hoskti h oky got itt
+        partial dependecy islie ni honi chahiee kyuki this means if b->c means agar b null hua to b c derive horaa h which is impossible hence all non prime shd be derived from collective all prime attributes, not part of them
+        
+        to iska solution kya h simple si btt h tu decompose krra h naa so bsss a,b,d krlee where ab->d and new table jisme bc where b->c isse partial dependency ni rhegii
+
+        real life eG: student project table h jisme student: sid,pid,sname,pname and pkey h sid,pid but fd di hui h ki sid-> sname and pid-> pname
+        means partial dependency h to iska sol h ki new table sid,pid,sname where sid is pk and other table pid, pname where pid is primary key...project id isliee taki linkagee dikhaa paaeee
+
+3) 3nf: 2nf hona chahieeeeee
+        no transitivity dependency shd be theree...non prime attribute shd not find a non prime attribute
+        
+        r(a,b,c) and pk is a and fd given is a->b and b->c clear cut transitivity h....
+        to eg: A B C
+               a 1 x
+               b 1 x
+               c 1 x
+               d 2 y
+               e 2 y
+               f 3 z
+               g 3 z
+
+         ab jsee maanlee ye h to jb ek krr hi rhaa h to brr brr kyuu kreee repeated dataaa hojaegaaa....iska solution kyaa hoga: 
+         r1(a,b) and r2(b,c) where a and b both primary key
+
+4) bcnf:  boyce coddd : 3nf to hogaa hi, if a->b then a must be super key....we must not derive prime attributes from any prime or non prime attribute
+          primee jo ki phle se hi prime h usko kse determinee krra hu
+
+    
+GPT LEARNINGSSS:
+
+Suppose the data is:
+
+student_id	student_name	course_id	course_name	professor_name
+1	Chirag	C101	DBMS	Amit
+2	Rahul	C101	DBMS	Amit
+3	Priya	C102	OS	Neha
+
+Notice:
+
+C101 → DBMS → Amit
+
+is repeated for every student.
+
+This causes redundancy.
+
+Normalization splits the table into logically related tables.
+
+candidate key nikaalte h phle: that can uniquely identify all other attributes: by closure method
+
+Example:
+
+R(A, B, C)
+
+A → B
+
+Can A be a key?
+
+Let's find:
+
+A⁺ = {A, B}
+
+We cannot get C.
+
+Therefore:
+
+A is NOT a key.
+
+Try:
+
+AC⁺
+
+Start:
+
+{A, C}
+
+Using:
+
+A → B
+
+we get:
+
+{A, B, C}
+
+Therefore:
+
+AC is a candidate key.
+
+
+closure method: 
+Suppose:
+
+R(A, B, C, D)
+
+FDs:
+A → B
+B → C
+AC → D
+
+Find A⁺.
+
+Start:
+
+A⁺ = {A}
+
+Using:
+
+A → B
+
+Add B:
+
+A⁺ = {A, B}
+
+Using:
+
+B → C
+
+Add C:
+
+A⁺ = {A, B, C}
+
+Now we have A and C.
+
+Using:
+
+AC → D
+
+Add D.
+
+Therefore:
+
+A⁺ = {A, B, C, D}
+
+So:
+
+A is a candidate key.
+
+1nf agyaa smjh: 
+student_id	name	phone_numbers
+1	Chirag	9999, 8888
+
+converted to;
+
+STUDENT
+id	name
+1	Chirag
+STUDENT_PHONE
+id	phone
+1	9999
+1	8888
+
+Now every cell contains one atomic value.
+
+2nf mee tb hogi jb composite key ho tmhari primary key, single key hoti h to dikkt ni ati, jb b composite ho to bss check krloo ki uska koi part to niii derive krr para naa non prime attribute, if krra h to not in 2nf
+solve kse kroge: simple si btt, jo part krra h usko alg table me primary key bnaoo and linkage k liee dkhoww bsss
+
+3nf: 2nf + transitive dependency ni honi chahie, hori h means i can further decompose the table, into multiple tables taki redundancy naa hoee 
+Example
+EMPLOYEE(
+    emp_id,
+    emp_name,
+    dept_id,
+    dept_name
+)
+
+Functional dependencies:
+
+emp_id → emp_name, dept_id
+
+dept_id → dept_name
+
+Therefore:
+
+emp_id → dept_id → dept_name
+
+dept_name indirectly depends on emp_id.
+
+This is a transitive dependency.
+
+❌ Not in 3NF.
+
+Solution
+
+Decompose:
+
+EMPLOYEE(
+    emp_id,
+    emp_name,
+    dept_id
+)
+
+and:
+
+DEPARTMENT(
+    dept_id,
+    dept_name
+)
+
+Now:
+
+emp_id → dept_id
+
+and:
+
+dept_id → dept_name
+
+are stored separately.
+
+✅ 3NF.
+
+normal rule bss ye kehta h: x-> a, x shd be super key, or a shd be primee
+
+bcnf: prime attribute cant be determined from non prime/ prime...more strictier ki bsss a shd be super key
+
+Example
+R(Student, Course, Professor)
+
+FDs:
+
+(Student, Course) → Professor
+
+Professor → Course
+
+Suppose every professor teaches exactly one course.
+
+Candidate key:
+
+(Student, Course)
+
+Now check:
+
+Professor → Course
+
+Is Professor a superkey?
+
+No.
+
+Therefore:
+
+❌ Not BCNF.
+
+Decomposition
+
+Split:
+
+PROFESSOR_COURSE(
+    Professor,
+    Course
+)
+
+and:
+
+STUDENT_PROFESSOR(
+    Student,
+    Professor
+)
+
+Now the problematic dependency:
+
+Professor → Course
+
+exists in its own relation.
+
+
+Difference Between 3NF and BCNF
+3NF	BCNF
+Allows some dependencies where determinant isn't a superkey	Doesn't allow them
+RHS can be a prime attribute	RHS being prime doesn't matter
+Less strict	More strict
+Usually dependency preserving	May not preserve all dependencies
+
+
+4nf: works on multivalued dependency....chirag ki 2 hobby h and 2 language h to name, hobby, lang me bht rows aaegii something like this 
+
+   Student	Hobby	Language
+Chirag	Singing	Java
+Chirag	Singing	Python
+Chirag	Coding	Java
+Chirag	Coding	Python
+
+unnecessary behtrr id, hobby table and id, language table
+
+5nf: decompose utna kroo ki info loss naa hori ho, join dependency ati h, if joining these can create a table without losing info then vo join dependency h
+
+interview question:
+R(A, B, C, D, E)
+
+FDs:
+
+A → B
+B → C
+AC → D
+D → E
+
+1) candidate key: a
+2) check 2nf...obv as one key candidate
+3) 3nf...no not 3nf....
+
+   decompose: r1(a,b) r2(b,c)..r3(a,c,d) r4(d,e)
+
+1NF → Atomic values
+
+2NF → No partial dependency
+
+3NF → No transitive dependency
+       (formal: determinant superkey OR RHS prime)
+
+BCNF → Every determinant must be a superkey
+
+4NF → No non-trivial multivalued dependency
+
+5NF → No unnecessary join dependency
 */
+
+/*
+ */
