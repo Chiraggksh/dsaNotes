@@ -765,5 +765,139 @@ BCNF → Every determinant must be a superkey
 5NF → No unnecessary join dependency
 */
 
-/*
+/* acid properties:
+
+transaction hota kyaaa h:
+suppose banking system h 2 account h u and your frnd....pese transfer krne h but internally bht kaam hote h multiple steps...
+read(a)
+a=a-50
+write(a)
+read(b)
+b=b+50
+write (b)
+
+means 6 operations krne pdree h this combine to form 1 transaction....all these steps in transaction shd be atomic, single task hone chahiee.....ek b dikkt ni aai to pura ni aegaa
+transaction: unit of work contains more than 1 steps ya complete hogi yaaa dikkt aai to ni hogiii rollback hojaegiii
+
+ab taki integrity rhee transaction me, transaction ki properties hoti h
+ACID:
+
+jb read krtee ho to buffer me jata h db se, write me local buffer se db me daalte ho valuee
+normally aajkl advanced jb commit op hogaa....main memory me commit call krke actual db me store hotiii h
+
+1) atomicity: ek maanke chalo, either all or nonee yaa fir rollbackkk...hence it maintains old state and previous states 
+2) consistency: integrity constraint maintain honaa chahiee, before and after ek se debit to credit b hone chahie, kahi lost ni hona chahieee
+3) isolation: sare transactions work in isolation and are not dependent on each other...system ki zimmedari ki concurrently hoee ye processses jb tk t1 ni hojati tb tk t2 start ni hoegiii bhamiyaaa
+4) durability: jse hi transaction hojati h, changes shd persist even after system fails...phle copy hota h naa db mee bdd me store hota h to recover krlee even if system fails
+
+hrr system kaa recovery mechanism hota h like in terms of log management hota rhega
+
+
+transaction state: (lifecycle)
+jb b shuru hogi: active state p aegii (read/write) if yee hgyaa to partilly commited state else failed state
+                 read dono side see.....
+                 chages are saved in main memory.....jse hi sara hojata h to commit state and permanently store hojaegaa.....if partially me dikkt to fail state againnn 
+                 commited state se to terminated state now no rollback done....sare changes store hojate h db me
+                 failed state me kahi se b aee vo rollback hoga aborted state me (vahi atomicity concept) and then terminated state me hojaegii.....
+                 transaction completed if commited or abort
+
+how to implement atomicity?: RECOVERY MECHANISM 
+
+shadow copy scheme....old db copy before update.....or ek db pointer hota h, uski copy bnali and all operations on new copy (on ram) complete bnti h
+after transaction complete, then yee write krta h db me...lkin abhi commit state p ni bolege, bolege tb jb db pointer new location p point kregaa
+jb db pointer updated to new disk location, then notify transaction committeed
+if fail hogyiii to copy delete hojatii h, thats itt
+durability b maintain rhegi jb tk db me jaa ni jaata, new copy save hogyi but db pointer update ni huaa to original copy hi rhegaa...
+
+jb hardware disk system hota h vo pura ek block ko lekee chlte h, 
+inefficient, kyuki hrr transaction db ki copy bnaegiiii
+
+isse better tarika:
+
+LOGS BASED RECOVERY:
+log likhtee jaree ho, stable storage me store kraree ho all write atomic and recover
+db vali jagh niii kyuki db udgya to log b to udjaegaaaa.....log phle likha jaega and then actual operation hoga....
+
+types: 
+
+deferred db modification: sare transaction k log likhegee taalegeeee modification, jb aap end me commit likhdogee then aap actual modification krogee
+                          phle too bss log ki modification krre the, bss likhre theee
+                          aap late likhte ho (deferred)
+                          faaydaa: if koi transaction abort hogyi commit se phle, to logs ignore hojaegee hence atomicity and durability b rhegii
+                                   if completes hojaegiii to commit krdo and then start deferred writing start krdooo if likhte huee system fail hgya to? to bhaii logs me commit likha h means changes to db me hone chahiee to redo kro
+                                   and changes krdoo simpleeee
+
+
+immediate db modificaiton: active state me likhteee jao, phle log log krtee just baad hi db me updation
+                           to aap log me old value and new value bhi likhtee ho taki system fail huaa to old value revert krsktee hooo app....
+                           failure handling: failure system abort hgya to undo operation with old value.... if completed to aap beech me fail hgya tha to redo krogee app
+
+ek orr enhancement: checkpoint...lakhs of transactions 1000 of logs hoskte h, hence u make checkpoint isse phle jitni b transaction would be commit state
+                    recover to previouss position
+
  */
+
+/* indexingg
+
+performance optimisation technique: ki ksee faster optimisee and accesss krr skte ho
+usse better tarikaa hota h indexingg kaa....
+
+index filee jahaaa roll no k pss base pointer, so that linear search ki zrurt ni hotii...something like book ka index pagee
+if 10k records and disk mee block me stored and each block 10 records so 1k blocksssss if query aai 11, 15 dedoo sorted hogiii too aap 
+ek kaam ki linear/ binary search lgaaskte ho
+
+so u use index data structure....saerch key and base pointer 
+phleeee puri area p binary search lgaarhe thee but noww hm sirf ek block p lgaareee h .....
+
+1-> bp1
+11-> bp2
+21-> bp3 aisaaa kchhh
+
+suppose u need 843 if index table ni hota to sare usme linear / binary search lgateee
+to aap index p search lgaadiaaa and miljaegaaa (choti hoti h yee searchhh as 1,11,21,31, etc) 843 miljaegaaa and then u find 841 and then u get block pointer uspe jaoge and then binary search in that block
+to its better indexing me cheeze sorted hoti h hmesha ydd rkhnaaaa
+
+disk access search kmm and faster hojaegaaa....speed up operation in search and wheree clauses
+indexing is optional but increases access speed.....secondary method h yee primary methodd ni h itnaa....and yess always sorteddd
+
+types of indexingg::
+
+1) primary indexing/ clustering indexing: un jagah p jahaa data file is sequentially ordered on basis of key.
+                     aisaa mtt smjhlena ki primary idx is primary key, its just ki jis key se data sortedd h
+
+dense indexing: agarr sbki entries rkhogee jse 1 to 1000 numbers ho to 1,2,3,4,5,6,7 sbhi kiii sari search key index file me ho
+sparse indexing: when index appears only on some of the search keys not all, jse hmne uprr kia 10-10 ke gap me....
+
+better depends on case to case
+ if ordering based on key attribute eg roll no: then data file ka roll no p sorted h to isi k base pe index file bnaadi, too sari entries dalne ki zrurt ni h kch kch leloo kyuki aap binary search lgaa skte ho
+                                                range b ptaa lggjaegiii simpleee hence sparse indexing wouldd work well hereee
+                                                entries in idx: total number of blocks
+ if koi b attribute sorted naa ho: non key meaens not primary key hence vo duplicate b hoskti h, aap sirf distinct values ki bp lgate h
+                                   as alr sorted to 1 agya to aage aage aap krr sktee ho.....eg 1-> block 1, 2-> block 1, 3-> block1, 4-> block 2
+                                   iske andrr aap clusteringg krre hooo
+                                   henceee ismee hoti h dense indexinggg
+                                   isme hrrr ek unique value=entries in idx
+
+
+
+2) multi level indexing is alsoo primary indexing type: if filee bht bdi ho, then ek type ki indexxing and then us indexing prr bhi ekk orr indexingg inner indexing....jseeee 100,200,300 ke pointer h and further 100,110,120,130 etc k bp h usme and jake block ko point krra h if more levelll
+   first indx is in ram and second indx is in hard diskk me stored
+
+# SECONDARY INDEXING:
+ un data files jo ki unsorted h....isme binary search ni lgaa paegeee
+ if ek key p sorted h to baaki k base p unsorted hojaegiii if unsorted p indexing krni ho.....secondary key tb hoti h primary p lgi hui aage or lgani h
+
+ secondary key: key or non key: farq ni pdtaa sorted ni h to kch ni ptaa kitna hoga kitna ni
+
+ hrr search key ka bp store rkhna hoga hence dense indexing.....
+ no of entries: unique values in table
+
+
+ if key me unique naa ho to ksee krogee:
+ too aap indexing kse krogee: either make linked list or make further indexing......1 stored in b1-> b19 stored like linked list to phle b1 p store hoga and then b19 p store hoga
+
+
+ secondary indexing ka fyda kya h? aap vrna itnee bdee p linear search lgateee......nowww aap indexing krogeee indexing bnai to vo to sorted h na janaab hencee hgyaaa kaam aapkaa besttt
+ vse usme linear search lgtaaa but now index se binary search lgaa skte ho
+ secondary indx ko hi non clustering indxx bolteee h
+*/
