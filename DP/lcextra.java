@@ -1635,3 +1635,179 @@ mjhe options dikhre h kii koi bhi leeskta hu paint wall....hence use tree diagra
 
 this is the code with tc: n*n
  */
+
+/* lc 115: distinct subsequences:
+
+bhaiii subsequences kaa logic tha mne b socha and logic lgaaya, mne backtraking k logic se socha and then 
+ek inner loop lgaaya check krnee k lieee
+
+memoisation approach but isme 1 tle pass ni hua:
+class Solution {
+    int n1;
+    int n2;
+    int dp[][];
+    
+
+    public int helper(String s, String t, int i1, int i2){
+        if(i2==n2){
+            return 1;
+        }
+        if(i1==n1){
+            return 0;
+        }
+        if(dp[i1][i2]!=-1) return dp[i1][i2];
+        int count=0;
+        for(int i=i1;i<n1;i++){
+            if(s.charAt(i)==t.charAt(i2)){
+                count+=helper(s,t,i+1,i2+1);
+            }
+        }
+        return dp[i1][i2]=count;
+    }
+    public int numDistinct(String s, String t) {
+        n1=s.length();
+        n2=t.length();
+        dp=new int[n1][n2];
+        for(int a[]:dp){
+            Arrays.fill(a,-1);
+        }
+        return helper(s,t,0,0);
+    }
+}
+
+tried bottom up:
+class Solution { 
+    int n1; 
+    int n2; 
+    int dp[][]; 
+     
+    public int numDistinct(String s, String t) { 
+        n1=s.length(); 
+        n2=t.length(); 
+        dp=new int[n1+1][n2+1]; 
+
+        for(int i=0;i<=n1;i++){
+            dp[i][n2]=1;
+        }
+     
+        for(int i1=n1-1;i1>=0;i1--){ 
+            for(int i2=n2-1;i2>=0;i2--){ 
+                int count=0; 
+                for(int i=i1;i<n1;i++){ 
+                    if(s.charAt(i)==t.charAt(i2)){
+                            count+=dp[i+1][i2+1]; 
+                    } 
+                } 
+                dp[i1][i2]=count; 
+            } 
+        } 
+        return dp[0][0]; 
+    } 
+} 
+
+again one test case didnt pass
+
+so now i think i need to remove inner logic...for checkinggg
+either use take or no take logicccc whenever equal
+
+class Solution {
+    int n1;
+    int n2;
+    int dp[][];
+    
+
+    public int helper(String s, String t, int i1, int i2){
+        if(i2==n2){
+            return 1;
+        }
+        if(i1==n1){
+            return 0;
+        }
+        if(dp[i1][i2]!=-1) return dp[i1][i2];
+        int count=0;
+        if(s.charAt(i1)==t.charAt(i2)){
+            count+=helper(s,t,i1+1,i2+1);
+            count+=helper(s,t,i1+1,i2);
+        }else{
+            count+=helper(s,t,i1+1,i2);
+        }
+        
+        return dp[i1][i2]=count;
+    }
+    public int numDistinct(String s, String t) {
+        n1=s.length();
+        n2=t.length();
+        if(n1<n2) return 0;
+        dp=new int[n1][n2];
+        for(int a[]:dp){
+            Arrays.fill(a,-1);
+        }
+        return helper(s,t,0,0);
+    }
+}
+ now worked well
+
+class Solution { 
+    int n1; 
+    int n2; 
+    int dp[][]; 
+     
+    public int numDistinct(String s, String t) { 
+        n1=s.length(); 
+        n2=t.length(); 
+        dp=new int[n1+1][n2+1]; 
+
+        for(int i=0;i<=n1;i++){
+            dp[i][n2]=1;
+        }
+     
+        for(int i1=n1-1;i1>=0;i1--){ 
+            for(int i2=n2-1;i2>=0;i2--){ 
+                int count=0; 
+                    if(s.charAt(i1)==t.charAt(i2)){
+                            count+=dp[i1+1][i2+1];
+                            count+=dp[i1+1][i2];
+                    }else{
+                        count+=dp[i1+1][i2];
+                    }
+                dp[i1][i2]=count; 
+            } 
+        } 
+        return dp[0][0]; 
+    } 
+} 
+
+space optimised bottom up
+class Solution { 
+    int n1; 
+    int n2;  
+     
+    public int numDistinct(String s, String t) { 
+        n1=s.length(); 
+        n2=t.length(); 
+
+        int curr[]=new int[n2+1];
+        int next[]=new int[n2+1];
+        next[n2]=1;
+
+     
+        for(int i1=n1-1;i1>=0;i1--){ 
+            for(int i2=n2-1;i2>=0;i2--){ 
+                int count=0; 
+                    if(s.charAt(i1)==t.charAt(i2)){
+                            count+=next[i2+1];
+                            count+=next[i2];
+                    }else{
+                        count+=next[i2];
+                    }
+                curr[i2]=count; 
+            } 
+            int temp[]=next;
+            next=curr;
+            curr=temp;
+            next[n2]=1;
+        } 
+        return next[0]; 
+    } 
+} 
+ */

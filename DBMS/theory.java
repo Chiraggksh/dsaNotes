@@ -872,7 +872,7 @@ better depends on case to case
  if ordering based on key attribute eg roll no: then data file ka roll no p sorted h to isi k base pe index file bnaadi, too sari entries dalne ki zrurt ni h kch kch leloo kyuki aap binary search lgaa skte ho
                                                 range b ptaa lggjaegiii simpleee hence sparse indexing wouldd work well hereee
                                                 entries in idx: total number of blocks
- if koi b attribute sorted naa ho: non key meaens not primary key hence vo duplicate b hoskti h, aap sirf distinct values ki bp lgate h
+ if non key attribute: non key meaens not primary key hence vo duplicate b hoskti h, aap sirf distinct values ki bp lgate h
                                    as alr sorted to 1 agya to aage aage aap krr sktee ho.....eg 1-> block 1, 2-> block 1, 3-> block1, 4-> block 2
                                    iske andrr aap clusteringg krre hooo
                                    henceee ismee hoti h dense indexinggg
@@ -901,3 +901,21 @@ better depends on case to case
  vse usme linear search lgtaaa but now index se binary search lgaa skte ho
  secondary indx ko hi non clustering indxx bolteee h
 */
+
+/* sql vs no sql
+
+not only sql: sql b chlta h but non tabular form structure, aisa koi structured schema ni hota, structure b krlo, unstructured (text files, email etc) semi structured teeno data store krlegaa
+basically flexible schemaa hotaa h.....scaling hojatiii h
+
+sql me vertical hoti h
+nosql me vertical + horizontal dono krloo
+
+nosql ki history: phle disk ki space high thi, space bdhaa doge to costt zyada hojaegii to km se kam data store kro, sql se normalisation lgadoo, redundancy htadoo
+but problem iss dheere dheere cost to ght gyi but now speed ki zrurt pdi, fast chahiee esee requirements bdhiiii
+so vahi aavashyakati hi aavishkaar ki janni h huihuihui
+
+so nosql data store kse krta h:
+
+data modelling in sql vs nosql--> sql me tables wise store krte h nosql me json me store krte h hobbies hoti to new table bnti but hobbies kee alg algg
+
+ */
