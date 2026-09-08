@@ -917,5 +917,110 @@ so vahi aavashyakati hi aavishkaar ki janni h huihuihui
 so nosql data store kse krta h:
 
 data modelling in sql vs nosql--> sql me tables wise store krte h nosql me json me store krte h hobbies hoti to new table bnti but hobbies kee alg algg
+                                  problem ye h choti info b chahiee hogi to b sara data lena pdegaaaa
+ 
+advantages of nosql:
+1) flexible schema, no predefined schema: no need to store null
+2) horizontal scaling jb data ko store krre ho, limit jb jati h
+   vertical scaling/scale up mtlb ram upgrade, storage upgrade, system upgrade....esi hoti h sql me more costlier
+   horizontal/scale out means additional node add,ek ek krke data store hojaegaa hence load sharee hojatiii h, it is more cost efficient
+
+   sql me horizontal scale kyu ni krr skte: ki kch idhrr krdo kch udhr krdooo
+   possible to h but practical ni h....sql is tables ka collection alg alg tables alg alg db me h, alg alg joins lgaoogee and t1,t2,t3 uthke t4 me hogaa jb join apply hogaa
+   so network ke thorugh slow, data retrieval extremely slow, join lgaoo to or slowww hojaegaa
+   bht costly hogaaa
+   horizontal scaling done with sharding/replica set: ek down to dusraa store see laa skte ho
+
+3) high availability: vahi replicated data hoga so data miljaegaa even if one server down
+4) insert read and insert operations: naa mne joins apply kia, same loc p store krna h hence jldi jldi hojaegaa
+   deletion thoda easy hota h relational me....idhr kyuki sb data mngana pdegaa hence vo slow
+   no need for joinsss
+5) caching mechanism
+6) more cloud applicationss
+
+
+when to use nosql?: jb fast pace chahiee development (na er model bnana, na schema nothing coz no redundancy problem)
+                    storage of structured, semi, unstructured data 
+                    huge vol of data
+                    req of scale out architecture
+                    micro services/ real time streaming chahiee ho jb
+
+nosql misconceptions: acid properties hoti h bhamiya monogdb me
+                      relational data hi relations support krta h: aisa ni h, diff way me store krte h usi json object mee hum store krskte h
+                                           ek hi document file can be related with key:value value is other object aisa kchhh hoskta h
+                                           orr asaan hota h nosql mee tooo
+
+types of nosql:
+1) key value: ek key ek value, multiple values ni hotii, sirf pair me store krrskte ho...value kch bhi hoskti h  eg redis
+2) wide column/ c store: ab tk hum row wise store krre the, but kch ese cases like real time jisme wide column wise store krre ho ...
+                         column wise store krnaaa h tb use krtee h,
+                         insertion slow hota h, read fast hotaa h write is slowww
+                         fyda kya h ese: analytics me faster, sql me avg krnaa easy hoga kyuki row wise kamm hi chahiee hote h eg cassandra
+
+3) document based: document object ki form me storee hota h....json ka object bna hota h....fields, values, nested objects
+                   use case: ecom, acid prop, trading etc mongodb, couch db
+4) graph based stores: jb complex relationship, nodes and edges
+                       eg facebook: friends of friends of friends
+                       kch hi jagahh useee hotaa h yeeeee
+                       direct relations taki joins kaa overhead naa rkhnaa pdeeee...complex joinss ni lgtee h
+                       fraud detection, social networks etc
+                       eg gremlin, neo4j
+
+disadvantages of nosql:
+1) data redundancy: zyada memory khaate h
+2) update and delete operations costly
+3) nosql not used in all applications....
+4) no khudke consistency constraints
+5) no acid in general
+
+
+sql vs nosql
+fixed row/col vs types documents
+history....data duplication reduce vs sclaing more
+exmaples
+primary purpose gerneal vs faster access
+schemas: fixed vs flxible
+scaling: vertical vs both
+joins: req vs not req
+data to object mapping: req object relational mapping vs no require orm, directly data structure se map hojataa h
+
+ */
+
+/* types of data bases:
+
+relational hote h....explain yourself (scalability,joins,columns, commuity support, integrity, data normal, acid, schema etc)....relational mee dikkt ye h ki scalability thodi less h
+
+object oriented data modelling: oops similar concepts hote h, classes me attributes (characteristics) and methods (behaviour)
+                                sb kch object ki form me define, encapsulate, object directly stored in disk 
+                                objects communicate via methods
+                                handles object id
+                                all info can be stored as an object and retrieved as object as well
+
+                                isme inheritance, encapsulation, object identity can be used
+
+                                used when data complex hojaee, in realtion to ap shift hoskte ho iss db p
+                                object me hi needed info store
+
+                                adv: easy, quick, no need complex joins, real world, works with oops fundamentals, 
+                                dis: no community support, no views, performance issues
+
+                                object db, gemstone
+
+nosql: explain yourself
+
+hierarchiacl databases: eg family tree, usi way me data store, eg file system
+                        parent child relation hotaa h ismee
+                        organisation me management...treelike root,
+                        disk storage structure bhi esehi stored rehta h ye b tree like to easily store hojataa h aapkaaa
+                        advantage: ease of use, 1 to many easierr, ek root delete to sare subtrees delete
+                        disadvantage: inflexible, siblings k beech me kse rkhoge, 1 to many not that, when each child multiple parent node, traverse mushkil as shuru se traverse krna pdegaaa
+
+                        egL ibm ka ims: info management systems
+
+network system: multiple parents, graph structure,complex relation handle,m:n links,mgmt tedius, no community
+                eg: ids (integrated data store etc)
+
+
+
 
  */
