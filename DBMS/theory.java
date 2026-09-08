@@ -1024,3 +1024,120 @@ network system: multiple parents, graph structure,complex relation handle,m:n li
 
 
  */
+
+/* clustering/ replica set in dbms + partition and sharding
+
+1) ek hi db h millions req aati h, but if one fails beshakh kitna vertically scale kiaa hua ho to dikkt ati h
+set of servers bnaee....ek hi data p replica bnaya so that if one fails to dusre ko usee kiaa jara h in sets of replica ko cluster bolte h
+
+iska fyda h ki redundancy....so that data can be retrieved
+server down when hacked, maintenance,
+ek layer of abstraction daal deti h: ki kaha se aara h hmara data
+
+2) load balancing: multiple req ati h ek hi server hota to sari req sequentialdkhte to load balance krrskte ho...
+to ek layer bnani pdegii load balancer hence sari cheeze availability ki trff jara h 
+
+so 3) high availability: kahi se b ho data zroor aajaegaa...
+
+CDN: geographically divide krdete h servers ko, so that info can be sent faster
+ Content Delivery Network (CDN) is a group of connected servers spread across the world that work together to deliver internet content faster
+
+ How a CDN WorksOrigin Server: The main computer where your website lives and stores its official files.Edge Servers: Smaller local computers placed in different cities and countries around the world.Caching: Edge servers save temporary copies of your website files (like images, videos, and text).Routing: When a user opens a website, the CDN finds the edge server closest to that user and sends the data from there instead of the main origin server
+
+ used for speed, less strain, security eg cloudflare etc
+
+PARTITION AND SHARDING:
+
+hm data store krte h dbms me what if large amount of data h humpe, millions of users, req
+if all in single database me store to exhaust hojaegaa, cpu ram khtm, 
+
+data bht zyada
+request bht zyadaa
+
+to managability ka issue and response time bht bdh jaegaaa
+
+hencee we distribute data: hence distributed database
+
+we use database optimisation technique:
+
+1) scale up krlo: hardware bdhalo, storage cpu bdhaalo....dikkt yee hota h ki scale up to krdiaa
+                  practically aadha ni hota, cost bdh jati h hence expensive bet
+
+2) replica set bna skte ho/ clustering: isme same db ki copy bnaa dete ho
+                         but problem iss updates master p aate h and updates propagate krte h hence delay bhi hojataaa h ismeee
+
+3) partitioning ek or tarikaa h: it is scale out tarikaaa horizontal scaling
+                    new nodes are added
+                    range based vs hash based
+                    isme b columnar/vertical partitioning jisme kch cols alg, kch cols alg
+                    orr horizontal partitioning: rows ko divide krteee ho
+
+                    idhr data is being divided
+
+advantqges: parallelsim, availability, performance, faster, managebility, reduce cost
+            apko bird eye miljataaa h cheezoo kaa
+
+hence this is called distributed db : single logical jo ki ek db me divide hojata h done by clustering, partitioning, sharding
+
+SHARDING:
+it is horizontal partitioning ko apply krne ki technique h:
+aapke pss tuple wise divide krdiaa apne...now s1 and s2 both are independent
+but here we introduce a routing layer......
+
+ye req konse shard k liee h, ek lookup dalna pdegaaa 
+
+pros:scalability, availability
+
+cons: complexity introduce with routing layer,
+      non uniformity aajati h ki 2 id mee zyadaa horii h so problem to hti hi niii
+
+      handle krnee k lie: reshard krrskte ho
+
+      not well suited for analytical queries: aap pure columns ko ek sath ni lgaa skte ho
+ */
+
+/* CAP THEOREM + master slave architecture
+
+distributed dbs me kaam ati h: consistency, availability and partition tolerance
+
+c:data across nodes consistency dikhate rehna chahiee
+a: available hona chahie even if delay
+p: system shd work, even if network fails
+
+any 2 of 3 hona chahieee
+
+ca dbs: jo single node architecture hote h such as mysql, postgresql etc
+cp dbs: relational model zyada hote h, nodes off hojate h, availability lost and consistent hojata h eg mongodb eg...banking me consistency moree important
+ap dbs: these are eventually consistent hotee h...eg cassandra...eg facebook me availability more
+
+BASE PROPERTIES: used for nosql systems
+basically available
+soft state : data can change dynamically, over time and updates keep propagating
+eventual consistency
+
+master slave architecture:
+used when scale out krre hote ho....
+
+normal architecture: load balancer layer hoti h and multiple req ko divide krke multiple servers me bhjdeta h
+                     single poit of failure hota h main db vo hi dikkt agyiii to failure hojaegaaa if one db, if multiple db ni hotee to
+
+
+solution: master slave architecture basically replica set ko hi btaraa hota h....master db does all writes operation
+          master is original db, latest, owner etc....and then its slaves replicates the dataaa
+          oplog hota h keep on getting latest changes
+
+          slaves handle only read operations
+
+how replication happens:
+1) asynchronous: time to time, alg alg time p updates dete jaegeee....t=0 p hua kch server p t=10 p and kch p t=12 p
+2) synchronous:  faster timee me hojata h kyuki isme consistency zyada matter krti h, jse hi change hota h to cater krooo...success tb tk ni jb tk replicate naa krdooo
+
+slave p update query agyi to: never allow, slave is used for read only
+                              if allow krdia, to master p propagate kroww
+
+advantages: backup hmesha hota h, even if write operations delay...read to chlre hotee h bhaijiii
+            scale out read operationss
+            latency
+            parallelism
+            
+ */
