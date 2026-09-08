@@ -1811,3 +1811,169 @@ class Solution {
     } 
 } 
  */
+
+/* lc 940: distinct subsequences 2
+
+we knww normal subsequences kse bnate h by take or no take...set me daldo yee logic ara thaa
+but hme string b store krni h memoisee krni h
+
+so how can we:
+we knw if unique ho to total bnege 2^n and if empty htaoo to 2^n-1 or basically can say n-1 se jitne mile usko * by 2
+so vahi iteratively or recurrence ki n-1 nikaalke multiplied by 2
+so basically i can make function for number of subsequences
+
+now main thing: if duplicate aaya tb kse krogee
+noww bhaii good approach if duplicates aare h to tmhee thoda logicallly sochna h .....koi b character dubaraa aara h to jb phle vo character aya tha jb usne jitne logo se poocha th
+utne duplicates hogeeee u have to search for that 
+
+
+this wont work:
+class Solution {
+    int freq[];
+    // int dp[];
+    int mod=(int)1e9+7;
+
+    public int solve(String s, int num){
+        if(num==0){
+            return 1;
+        }
+        int prev=solve(s,num-1);
+        int total=(((2*prev)%mod)+mod)%mod;
+        
+        char ch=s.charAt(num-1);
+        if(freq[ch-'a']!=-1){
+            total-=freq[ch-'a'];
+        }
+        freq[ch-'a']=prev;
+
+        return total;
+
+    }
+
+    public int distinctSubseqII(String s) {
+        freq=new int[26];   
+        int n=s.length();
+        // dp=new int[n+1];
+        Arrays.fill(freq,-1);
+        // Arrays.fill(dp,-1);
+        return solve(s,n)-1;
+    }
+}
+
+wrote this but bhaijii jse jse aage n bdhegaa teri mod negative me bhi jaegi + unnecessary overhead dera h yeee stack ka 0(n) tkk kaa
+{dp}[i] = (2 \times {dp}[i-1] - {dp}[{last\_seen\_index}(ch) - 1] + {mod}) \pmod{\text{mod}}$$
+
+kch aisa sochnaa h so normal memoised version:
+class Solution {
+    int freq[];
+    int dp[];
+    int mod=(int)1e9+7;
+
+    public int solve(String s, int num){
+        if(num==0){
+            return 1;
+        }
+        if(dp[num]!=-1){
+            return dp[num];
+        }
+        int prev=solve(s,num-1);
+        int total=(2*prev)%mod;
+        
+        char ch=s.charAt(num-1);
+        if(freq[ch-'a']!=-1){
+            int sub=solve(s,freq[ch-'a']-1);
+            total=((total-sub)+mod)%mod;
+        }
+        freq[ch-'a']=num;
+
+        return dp[num]=total;
+
+    }
+
+    public int distinctSubseqII(String s) {
+        freq=new int[26];   
+        int n=s.length();
+        dp=new int[n+1];
+        Arrays.fill(freq,-1);
+        Arrays.fill(dp,-1);
+        return solve(s,n)-1;
+    }
+}
+
+just one error: solve(s,n)-1 will return in -1 
+hence this code:
+class Solution {
+    int freq[];
+    int dp[];
+    int mod=(int)1e9+7;
+
+    public int solve(String s, int num){
+        if(num==0){
+            return 1;
+        }
+        if(dp[num]!=-1){
+            return dp[num];
+        }
+        int prev=solve(s,num-1);
+        int total=(2*prev)%mod;
+        
+        char ch=s.charAt(num-1);
+        if(freq[ch-'a']!=-1){
+            int sub=solve(s,freq[ch-'a']-1);
+            total=((total-sub)+mod)%mod;
+        }
+        freq[ch-'a']=num;
+
+        return dp[num]=total;
+
+    }
+
+    public int distinctSubseqII(String s) {
+        freq=new int[26];   
+        int n=s.length();
+        dp=new int[n+1];
+        Arrays.fill(freq,-1);
+        Arrays.fill(dp,-1);
+        return ((solve(s,n)-1)+mod)%mod;
+    }
+}
+
+now other code: iterative one
+
+import java.util.Arrays;
+
+class Solution {
+    public int distinctSubseqII(String s) {
+        int mod = (int) 1e9 + 7;
+        int n = s.length();
+        
+        // dp[i] stores count of distinct subsequences using first i characters
+        long[] dp = new long[n + 1];
+        dp[0] = 1; // Base case: empty string ""
+        
+        // Tracks the dp value right BEFORE character 'a'-'z' was last processed
+        int[] lastSeen = new int[26];
+        Arrays.fill(lastSeen, -1);
+
+        for (int i = 1; i <= n; i++) {
+            char ch = s.charAt(i - 1);
+            int idx = ch - 'a';
+
+            // Double the previous count
+            dp[i] = (2 * dp[i - 1]) % mod;
+
+            // Subtract duplicates if character was seen before
+            if (lastSeen[idx] != -1) {
+                dp[i] = (dp[i] - dp[lastSeen[idx] - 1] + mod) % mod;
+            }
+
+            // Record the current index as the last seen location for this character
+            lastSeen[idx] = i;
+        }
+
+        // Subtract 1 to exclude the empty subsequence ""
+        return (int) (dp[n] - 1 + mod) % mod;
+    }
+}
+
+ */
