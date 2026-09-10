@@ -1977,3 +1977,110 @@ class Solution {
 }
 
  */
+
+/* lc 198: house robber
+
+ezz tha i used arr[n][2] like this 
+
+class Solution {
+    int n;
+    int dp[][];
+
+    public int solve(int nums[], int idx, int prev){
+        if(idx==n){
+            return 0;
+        }
+        if(dp[idx][prev]!=-1){
+            return dp[idx][prev];
+        }
+        if(prev==1){
+            return dp[idx][prev]=solve(nums,idx+1,0);
+        }
+        int notTake=solve(nums,idx+1,0);
+        int take=nums[idx]+solve(nums,idx+1,1);
+        
+        
+        return dp[idx][prev]=Math.max(take,notTake);
+    }
+    public int rob(int[] nums) {
+        n=nums.length;
+        dp=new int[n][2];
+        for(int a[]:dp){
+            Arrays.fill(a,-1);
+        }
+        return solve(nums,0,0);
+    }
+}
+
+could be more optimised with this: 
+
+class Solution {
+public:
+    int t[101];
+    int solve(vector<int>& nums, int i, int& n) {
+        if(i >= n)
+            return 0;
+        
+        if(t[i] != -1)
+            return t[i];
+        
+        int take = nums[i] + solve(nums, i+2, n); //steals ith house and moves to i+2 (because we can't steal adjacent)
+        int skip = solve(nums, i+1, n); //skips this house, now we can move to adjacent next house
+        
+        return t[i]=max(take, skip);
+    }
+    
+    int rob(vector<int>& nums) {
+        int n = nums.size();
+        memset(t, -1, sizeof(t));
+        return solve(nums, 0, n);
+    }
+};
+
+similarly tablular approach and optimised tabular:
+
+class Solution {
+    int n;
+    int dp[];
+
+    
+    public int rob(int[] nums) {
+        n=nums.length;
+        dp=new int[n+2];
+
+        for(int i=n-1;i>=0;i--){
+            int take=nums[i]+dp[i+2];
+            int notTake=dp[i+1];
+
+            dp[i]=Math.max(take,notTake);
+        }
+
+        return dp[0];
+    }
+}
+
+more optimised space optimised:
+class Solution {
+    int n;
+   
+
+    
+    public int rob(int[] nums) {
+        n=nums.length;
+        int i2=0;
+        int i1=0;
+        int a=0;
+
+        for(int i=n-1;i>=0;i--){
+            int take=nums[i]+i2;
+            int notTake=i1;
+            a=Math.max(take,notTake);
+
+            i2=i1;
+            i1=a;
+        }
+
+        return a;
+    }
+}
+ */
