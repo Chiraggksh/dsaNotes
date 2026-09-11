@@ -2083,3 +2083,40 @@ class Solution {
     }
 }
  */
+
+/* lc 300: longest increasing subsequence
+
+class Solution {
+    int n;
+    int dp[][];
+    public int solve(int nums[], int idx, int prev){
+        if(idx>=n){
+            return 0;
+        }
+        if(prev!=-1 && dp[idx][prev]!=-1){
+            return dp[idx][prev];
+        }
+        int a=0;
+        int b=0;
+        if(prev==-1 || nums[idx]>nums[prev]){
+            a=1+solve(nums,idx+1,idx);
+        }
+        b=solve(nums,idx+1,prev);
+        if(prev!=-1){
+            dp[idx][prev]=Math.max(a,b);
+        }
+        return Math.max(a,b);
+    }
+    public int lengthOfLIS(int[] nums) {
+        n=nums.length;
+        dp=new int[n][n];
+
+        for(int a[]:dp){
+            Arrays.fill(a,-1);
+        }
+        return solve(nums,0,-1);
+    }
+}
+
+i used this approach
+ */
