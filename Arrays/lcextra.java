@@ -2500,3 +2500,81 @@ class Solution {
 
 
  */
+
+/* lc 2094+ 3484 finding 3 digits even number
+
+brute approach mjhe 3 digit number bnana h: from digits to normal brute lgaoo and n^3 code likhdooo.... 
+3 loop lgakee taki sare numbers aajae orr ek digitt brr brr naa li jaee...and check lgadena ki if odd h and >=100 h to.....
+also set me store krlenaa so that duplicates naa hoeeee
+
+class Solution {
+    public int[] findEvenNumbers(int[] digits) {
+        int n=digits.length;
+        HashSet<Integer> set=new HashSet<>();
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                for(int k=0;k<n;k++){
+                    if(i==j || i==k || k==j) continue;
+                    int ans=digits[i]*100+digits[j]*10+digits[k];
+                    if(ans>=100 && ans%2==0){
+                        set.add(ans);
+                    }
+                }
+            }
+        }
+
+        int ans[]=new int[set.size()];
+        int idx=0;
+        for(int a:set){
+            ans[idx++]=a;
+        }
+
+        Arrays.sort(ans);
+        return ans;
+    }
+}
+
+but iski tc: n^3 jari and sc: 0(n)
+
+
+but now appraoch 2: with tc: 0(1) and sc0(1)
+
+class Solution {
+    public int[] findEvenNumbers(int[] digits) {
+        int n=digits.length;
+        int freq[]=new int[10];
+        List<Integer> ans=new ArrayList<>();
+
+        for(int a:digits){
+            freq[a]++;
+        }
+
+        for(int i=1;i<=9;i++){
+            if(freq[i]==0) continue;
+            freq[i]--;
+            for(int j=0;j<=9;j++){
+                if(freq[j]==0) continue;
+                freq[j]--;
+                for(int k=0;k<=8;k=k+2){
+                    if(freq[k]==0) continue;
+                    freq[k]--;
+                    int a=i*100+j*10+k;
+                    ans.add(a);
+                    freq[k]++;
+                    
+                }
+                freq[j]++;
+            }
+            freq[i]++;
+        }
+
+        int[] resArr = new int[ans.size()];
+        for(int i=0;i<ans.size();i++) {
+            resArr[i]=ans.get(i);
+        }
+
+        return resArr;
+    }
+}
+
+ */
