@@ -2578,3 +2578,53 @@ class Solution {
 }
 
  */
+
+/* chessboard same color lc 1812+ lc 3274 : unthinkable interview
+
+1812 me i used this approach
+
+class Solution {
+    public boolean squareIsWhite(String coordinates) {
+        char ch=coordinates.charAt(0);
+        char num=coordinates.charAt(1);
+        int n=num-'0';
+
+        if(((ch-'a')%2==0 && n%2==0) || ((ch-'a')%2==1 && n%2==1)) return true;
+        return false;
+    }
+}
+
+but here is more optimised version : convert into numbers and then look for pattern...add krke dkhegaa sb clear hojaegaa bhaii u dont need to check alg agl krkeee
+
+class Solution {
+    public boolean squareIsWhite(String coordinates) {
+        int ch=coordinates.charAt(0)-'a'+1;
+        char num=coordinates.charAt(1);
+        int n=num-'0';
+        int x=ch+num;
+
+        if(x%2==1) return true; 
+        return false;
+    }
+}
+
+now lc 3274
+class Solution {
+    public boolean checkTwoChessboards(String coordinate1, String coordinate2) {
+        int char1=coordinate1.charAt(0)-'a'+1;
+        int num1=coordinate1.charAt(1)-'0';
+        int char2=coordinate2.charAt(0)-'a'+1;
+        int num2=coordinate2.charAt(1)-'0';
+        int x=char1+num1;
+        int y=char2+num2;
+
+        if((x%2==0 && y%2==0) || (x%2==1 && y%2==1)) return true;
+
+        return false;
+    }
+}
+
+easy with this pattern
+
+
+ */
