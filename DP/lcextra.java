@@ -2120,3 +2120,147 @@ class Solution {
 
 i used this approach
  */
+
+/* lc 72+ 583: edit distance: asked in unthinkable interview
+
+phle approach smjh ni aai but it is following a pattern bhaiii:
+
+class Solution {
+    int n;
+    int m;
+    int dp[][];
+
+
+    public int solve(String a, String b, int i, int j){
+        if(i>=n){
+            return m-j;
+        }
+        if(j>=m){
+           return n-i; 
+        }
+        if(dp[i][j]!=-1){
+            return dp[i][j];
+        }
+        if(a.charAt(i)==b.charAt(j)){
+            return dp[i][j]=solve(a,b,i+1,j+1);
+        }
+        int insert=1+solve(a,b,i,j+1);
+        int delete=1+solve(a,b,i+1,j);
+        int replace=1+solve(a,b,i+1,j+1);
+
+        return dp[i][j]=Math.min(insert,Math.min(delete,replace));
+    }
+    public int minDistance(String word1, String word2) {
+        n=word1.length();
+        m=word2.length();
+        dp=new int[n][m];
+        for(int a[]:dp){
+            Arrays.fill(a,-1);
+        }
+        return solve(word1, word2, 0,0);
+    }
+}
+
+thats itt
+
+more appraoches:
+
+
+
+
+lc 583:DELETE OPERATIONS FOR 2 STRINGS
+
+memoised:
+
+class Solution {
+    int n;
+    int m;
+    int dp[][];
+
+    public int solve(String a, String b, int i, int j){
+        if(i>=n){
+            return m-j;
+        }
+        if(j>=m){
+            return n-i;
+        }
+
+        if(dp[i][j]!=-1){
+            return dp[i][j];
+        }
+        if(a.charAt(i)==b.charAt(j)){
+            return dp[i][j]=solve(a,b,i+1,j+1);
+        }
+        int x=1+solve(a,b,i+1,j);
+        int y=1+solve(a,b,i,j+1);
+        return dp[i][j]=Math.min(x,y);
+    }
+    public int minDistance(String word1, String word2) {
+        n=word1.length();
+        m=word2.length();
+        dp=new int[n][m];
+        for(int a[]:dp){
+            Arrays.fill(a,-1);
+        }
+        return solve(word1,word2,0,0);
+    }
+}
+
+
+solve more hard and related problems
+ */
+
+/* unique paths 1 + 2..lc 62 + lc 63
+
+class Solution {
+
+    public int func(int m,int n,int i,int j, int dp[][]){
+        if(i>=m || j>=n) return 0;
+        if(i==m-1 && j==n-1) return 1;
+        if(dp[i][j]!=0) return dp[i][j];
+
+        return dp[i][j]=func(m,n,i,j+1,dp)+func(m,n,i+1,j,dp);
+    }
+    public int uniquePaths(int m, int n) {
+        int dp[][]=new int[m][n];
+        return func(m,n,0,0,dp);
+        
+    }
+}
+
+paths 2:
+class Solution {
+    int n;
+    int m;
+    int dp[][];
+    public int solve(int[][] grid, int i, int j){
+        
+        if(i<n && j<m && grid[i][j]==1) return 0;
+
+        if(i==n-1 && j==m-1){
+            return 1;
+        }
+        if(i>=n || j>=m){
+            return 0;
+        }
+        if(dp[i][j]!=-1){
+            return dp[i][j];
+        }
+        int a=solve(grid,i+1,j);
+        int b=solve(grid,i,j+1);
+        return dp[i][j]=a+b;
+        
+    }
+    public int uniquePathsWithObstacles(int[][] obstacleGrid) {
+        n=obstacleGrid.length;
+        m=obstacleGrid[0].length;
+        dp=new int[n][m];
+        for(int a[]:dp){
+            Arrays.fill(a,-1);
+        }
+        return solve(obstacleGrid,0,0);
+    }
+}
+
+
+ */
