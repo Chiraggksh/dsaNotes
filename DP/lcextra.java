@@ -2265,7 +2265,7 @@ class Solution {
 
  */
 
-/* lc 3414: max score of non overlapping intervals
+/* lc 3414 + 2054 : max score of non overlapping intervals
 
 bhaii dkhh atmost k rkhhskta h tu, means either u would have to apply greedy ya fir single loop me krna h to dp lgaale take and no take ki
 sooo what you do is....
@@ -2499,4 +2499,84 @@ class Solution {
 
     }
 }
+
+same variations: lc 2054
+
+done with dp easier variation:
+
+class Solution {
+    int n;
+    List<List<Integer>> intervals;
+    int bs[];
+    int dp[][];
+
+    public int binarySearch(List<List<Integer>> intervals, int si, int t){
+
+        int low=si;
+        int high=n-1;
+        int ans=n;
+
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if(intervals.get(mid).get(0)>t){
+                ans=mid;
+                high=mid-1;
+            }else{
+                low=mid+1;
+            }
+        }
+
+        return ans;
+
+    }
+
+    public int solve(int i, int k){
+        if(i>=n || k<=0){
+            return 0;
+        }
+
+        if(dp[i][k]!=-1){
+            return dp[i][k];
+        }
+
+        int skip=solve(i+1,k);
+
+        int newWt=intervals.get(i).get(2);
+        int take=newWt+solve(bs[i],k-1);
+
+        return dp[i][k]=Math.max(skip,take);
+    }
+    
+    public int maxTwoEvents(int[][] events) {
+       n=events.length;
+
+       intervals=new ArrayList<>();
+       dp=new int[n][3];
+
+       for(int a[]:dp){
+        Arrays.fill(a,-1);
+       }
+
+       for(int i=0;i<n;i++){
+          List<Integer> temp=new ArrayList<>();
+          for(int j=0;j<3;j++){
+            temp.add(events[i][j]);
+          }
+          intervals.add(temp);
+       }
+
+       Collections.sort(intervals,(a,b)-> a.get(0)-b.get(0));
+
+       bs=new int[n];
+
+       for(int i=0;i<n;i++){
+          bs[i]=binarySearch(intervals,i+1,intervals.get(i).get(1));
+       }
+
+       return solve(0,2);
+    }
+}
+
+but yee overkill h easier version would be this:
+
  */
