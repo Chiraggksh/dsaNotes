@@ -2387,4 +2387,116 @@ class Solution {
 
     }
 }
+
+//try to do its tabulation approach
+
+class Solution {
+    int bs[];
+    int n;
+    Pair dp[][];
+
+    class Pair{
+        long sum;
+        List<Integer> list;
+
+        public Pair(long sum, List<Integer> list){
+            this.sum=sum;
+            this.list=list;
+        }
+    }
+
+    public int binarySearch(List<List<Integer>> intervals, int si, int t){
+
+        int low=si;
+        int high=n-1;
+        int ans=n;
+
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if(intervals.get(mid).get(0)>t){
+                ans=mid;
+                high=mid-1;
+            }else{
+                low=mid+1;
+            }
+        }
+
+        return ans;
+
+    }
+
+    public boolean ifLexSmaller(List<Integer> a,List<Integer> b){
+        int min=Math.min(a.size(),b.size());
+        for(int i=0;i<min;i++){
+            if(a.get(i)!=b.get(i)){
+                return a.get(i)<b.get(i);
+            }
+        }
+        return a.size()<b.size();
+    }
+
+   
+    public int[] maximumWeight(List<List<Integer>> intervals) {
+        n=intervals.size();
+
+        for(int i=0;i<n;i++){
+            List<Integer> temp=intervals.get(i);
+            temp.add(i);
+        }
+
+        dp=new Pair[n+1][5];
+
+        Collections.sort(intervals,(a,b)->a.get(0)-b.get(0));
+
+        bs=new int[n];
+
+        for(int i=0;i<n;i++){
+            bs[i]=binarySearch(intervals,i+1,intervals.get(i).get(1));
+        }
+
+        for(int i=0;i<5;i++){
+            List<Integer> temp=new ArrayList<>();
+            dp[n][i]=new Pair(0,temp);
+        }
+
+        for(int i=n-1;i>=0;i--){
+            for(int k=0;k<=4;k++){
+                Pair skip=dp[i+1][k];
+                int wt=intervals.get(i).get(2);
+                int idx=intervals.get(i).get(3);
+
+                Pair take=(k-1>0)? dp[bs[i]][k-1]: new Pair(0,new ArrayList<>());
+                long newWt=wt+take.sum;
+                List<Integer> takeList=new ArrayList<>(take.list); //creating copy so that it doesnt affect pre computed lists
+                takeList.add(idx);
+                Collections.sort(takeList);
+
+                Pair result=skip;
+
+                if(skip.sum>newWt){
+                    result= skip;
+                }else if(newWt>skip.sum){
+                    result= new Pair(newWt,takeList);
+                }else{
+                    result=ifLexSmaller(skip.list,takeList)?skip: new Pair(newWt,takeList);
+                }
+
+                dp[i][k]=result;
+
+
+            }
+        }
+
+        List<Integer> temp=dp[0][4].list;
+        int ans[]=new int[temp.size()];
+        int idx=0;
+
+        for(int i=0;i<temp.size();i++){
+            ans[idx++]=temp.get(i);
+        }
+
+        return ans;
+
+    }
+}
  */
