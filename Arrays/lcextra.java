@@ -2628,3 +2628,61 @@ easy with this pattern
 
 
  */
+
+/* rectangle overlap: lc 836 chotaa h but dimaag ghumgyaa
+
+this wont workk
+class Solution {
+    public boolean isRectangleOverlap(int[] rec1, int[] rec2) {
+        int x1=rec1[0];
+        int y1=rec1[1];
+        int x2=rec1[2];
+        int y2=rec1[3];
+        int x3=rec2[0];
+        int y3=rec2[1];
+        int x4=rec2[2];
+        int y4=rec2[3];
+
+        if((((x3>x1 && x3<x2) && (y3>y1 && y3<y2)) || ((x4>x1 && x4<x2) && (y4>y1 && y4<y2)))
+        || (((x1>x3 && x1<x4) && (y1>y3 && y1<y4)) || ((x2>x3 && x2<x4) && (y2>y3 && y2<y4)))) return true;
+        
+        if((x3==x1 || x4==x2)){
+            if(y3<y2 && y4>y1) return true;
+        }
+
+        if((y3==y1 || y4==y2)){
+            if(x3<x2 && x4>x1) return true;
+        }
+
+        return false;
+
+    }
+}
+
+wrote this approach but only few test cases passes
+main appraoch: they overlap onlyy if they have common area positive good approach h yee
+               means common length and common height dono positive honi chahieee
+
+class Solution {
+    public boolean isRectangleOverlap(int[] rec1, int[] rec2) {
+        int x1=rec1[0];
+        int y1=rec1[1];
+        int x2=rec1[2];
+        int y2=rec1[3];
+        int x3=rec2[0];
+        int y3=rec2[1];
+        int x4=rec2[2];
+        int y4=rec2[3];
+
+        //common height and common weight should both be non negative
+        if((Math.min(x2,x4)-Math.max(x1,x3)>0) && (Math.min(y2,y4)-Math.max(y1,y3)>0)) return true;
+
+        return false;
+
+    }
+}
+
+and mik approach:
+x1 < x4 && x3 < x2 && y1 < y4 && y3 < y2 bss this condition lgalooo it will also work
+
+ */
