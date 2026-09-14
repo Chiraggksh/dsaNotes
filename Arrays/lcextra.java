@@ -2686,3 +2686,41 @@ and mik approach:
 x1 < x4 && x3 < x2 && y1 < y4 && y3 < y2 bss this condition lgalooo it will also work
 
  */
+
+
+/* lc 835: image overlap
+
+bhaiii brute approach see dkh and seekh...normal logic kyaa kehrha h its simpleee
+u can go left,right,top, down to aisa krr naaa sare possible values nikaal and then check by doing offset thing offset ka loop n^2 and then i,j if in bounds then i+roffset j+coloffset count krdena kitne overlaps h
+as simple as thattt
+
+approach 1 coding:
+class Solution {
+    int n;
+    public int solve(int a[][], int b[][], int ro, int co){
+        int count=0;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                if((i+ro)<0|| (i+ro)>=n || (j+co)<0 || (j+co)>=n) continue;
+                count+=a[i][j]*b[i+ro][j+co];
+            }
+        }
+        return count;
+    }
+    public int largestOverlap(int[][] img1, int[][] img2) {
+        n=img1.length;
+        int ans=0;
+
+        for(int rOffset=-n+1;rOffset<=n-1;rOffset++){
+            for(int cOffset=-n+1;cOffset<=n-1;cOffset++){
+                ans=Math.max(ans,solve(img1,img2,rOffset,cOffset));
+
+            }
+        }
+        return ans;
+    }
+}
+
+normal brute approach : check for all possible changes
+
+ */
