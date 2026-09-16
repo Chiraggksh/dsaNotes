@@ -55,6 +55,7 @@ class Solution {
     }
 }
 
+//if you are thinking ki a.b.c lele and then max nikaal lee to no bhaiiii the thing is matching will always give optimal results, yes you can do that but this approach would be best
 //memoisation codee
 class Solution {
     int n;

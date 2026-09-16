@@ -2580,3 +2580,142 @@ class Solution {
 but yee overkill h easier version would be this:
 
  */
+
+/* lc 2472: max no of non overlapping palindromic substring....one more bss palindrome ni hogaa
+
+palindrome vale me i used this approach
+class Solution {
+    int n;
+    int dp[];
+
+    public boolean isPalindrome(String s){
+        int left=0;
+        int right=s.length()-1;
+        while(left<=right){
+            if(s.charAt(left)!=s.charAt(right)){
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+    public int solve(String s, int k, int idx){
+        if(idx>=n) return 0;
+        if(dp[idx]!=-1){
+            return dp[idx];
+        }
+        int count=0;
+        for(int j=idx+(k-1);j<n;j++){
+            String s1=s.substring(idx,j+1);
+            if(isPalindrome(s1)){
+                count=Math.max(count,1+solve(s,k,j+1));
+            }
+        }
+        count=Math.max(count,solve(s,k,idx+1));
+        return dp[idx]=count;
+    }
+
+    public int maxPalindromes(String s, int k) {
+        n=s.length();
+        dp=new int[n];
+        if(k==1) return n; // new thing to add
+        Arrays.fill(dp,-1);
+        return solve(s,k,0);
+    }
+}
+
+but it gave tle because k=1 to brr brr kyu check krna simple if k==1 return n: coz u are  using palindrome function : 0(n), and then at each recursion : n^2 to overall n^3 jara h
+isi iterative code ka recursion appraoch yee hoga bhaii:
+
+mik bhaiyaa:
+
+public int solve(String s, int k, int i, int j, int[][] t) {
+        int n = s.length();
+        if (i >= n || j >= n)
+            return 0;
+
+        if (t[i][j] != -1)
+            return t[i][j];
+
+        if (isPalindrome(s, i, j)) {
+            int growWindow  = solve(s, k, i, j + 1, t);
+            int takeIt      = 1 + solve(s, k, j + 1, j + k, t);
+            int slideWindow = solve(s, k, i + 1, j + 1, t);
+
+            return t[i][j] = Math.max(growWindow, Math.max(takeIt, slideWindow));
+        }
+
+        int slideWindow = solve(s, k, i + 1, j + 1, t);
+        int growWindow  = solve(s, k, i, j + 1, t);
+
+        return t[i][j] = Math.max(slideWindow, growWindow);
+    }
+
+iski tc:n^2*n= n^3 tc....sc: 0(n)
+
+ab iss same cheeez kaa ap bottom up bhi bnaa skte ho
+
+appraoch 2: ki palindrome function me changesss krr skte h? ek blueprint lgegaaa bht simple si cheezzz h
+constant timee mee pta chl jaegaa if that string is palindrome or not
+
+2d vector leloo....and like first loop lgega length =1 to n and inner loop lgega i=0;i+l<n and then isse j nikl jaegaaa
+now u check if i==j means length 1 h to return true, if i+1==j means length 2 h to return s[i]==s[j]? if 3 case ki length bdii h inn sbseee to return s[i]==s[j] && isPalindrome[i+1][j-1]
+yee hogaaa isko krloww preprocess isse apkii tc bht kmm hojaegiiii
+
+
+class Solution {
+    int n;
+    int dp[];
+    boolean pal[][];
+
+    public int solve(String s, int k, int idx){
+        if(idx>=n) return 0;
+        if(dp[idx]!=-1){
+            return dp[idx];
+        }
+        int count=0;
+        for(int j=idx+(k-1);j<n;j++){
+            // String s1=s.substring(idx,j+1);
+            if(pal[idx][j]){
+                count=Math.max(count,1+solve(s,k,j+1));
+            }
+        }
+        count=Math.max(count,solve(s,k,idx+1));
+        return dp[idx]=count;
+    }
+
+    public int maxPalindromes(String s, int k) {
+        n=s.length();
+        if(k==1) return n;
+        dp=new int[n];
+        pal=new boolean[n][n]; //preprocessing palindromic blueprint
+        for(boolean a[]:pal){
+            Arrays.fill(a,false);
+        }
+
+        for(int l=1;l<=n;l++){
+            for(int i=0;i+l-1<n;i++){
+                int j=i+l-1;
+                if(i==j){
+                    pal[i][j]=true;
+                }else if(i+1==j){
+                    pal[i][j]=s.charAt(i)==s.charAt(j);
+                }else{
+                    pal[i][j]=(s.charAt(i)==s.charAt(j))&& pal[i+1][j-1];
+                }
+            }
+        }
+        Arrays.fill(dp,-1);
+        return solve(s,k,0);
+    }
+}
+
+this will be approach 2
+similarly bottom up can be created for this
+iski tc: 0(n^2)
+
+approach 3: simpler approach
+jo tunee bnai thi solve(n) rather than solve(i,j)
+
+ */
