@@ -883,3 +883,95 @@ public String shortestBeautifulSubstring(String s, int k) {
 optimal: vahi sliding window approach lgegii bhaiii
 
  */
+
+/* lc 1477 : find 2 non overlapping subarrays with target sum
+
+bhaiii m to dp schraa tha (will code for this as well)
+but hmnee dkhaa ki mik bhaiya ne sliding window appraoch see hi krdiaa normalll
+
+so jb bhi subarrays ki btt ho and target sum ho so think in terms of sliding windoww
+
+to logic hit huaa ki we can have a sliding i,j and then if sum> then i++....vrna j++ krte jaoo and then aage count me add krtee jaoo
+but isme overlapping vali condition kse dkhogee?:
+
+so overlap krne k liee check krloww: idx k phle min length chahiee ...so idx tk me min subarray length kitna thaa bss yee check krlooo
+jse hi target brabr hoga to chck kroww i se phle koi tha? if tha so sorteddd.....else int max
+
+kyuki sirf 2 puchi so we can if zyadaa hoti to dp lgtaaa
+
+lets tryy
+
+//dp appraoch
+
+class Solution {
+    int n;
+
+    public long solve(int arr[], int target, int idx, int k){
+        if(k<=0){
+            return 0;
+        }
+        if(idx>=n){
+            return (long)Integer.MAX_VALUE;
+        }
+        int sum=0;
+        long take=Integer.MAX_VALUE;
+        long skip=Integer.MAX_VALUE;
+        for(int i=idx;i<n;i++){
+            sum+=arr[i];
+            if(sum==target){
+                take=(i-idx+1)+solve(arr,target,i+1,k-1);
+            }
+            if(sum>target) break;
+        }
+        skip=solve(arr,target,idx+1,k);
+        return Math.min(take,skip);
+    }
+
+    public int minSumOfLengths(int[] arr, int target) {
+        n=arr.length;
+        long a=solve(arr,target,0,2);
+        if(a>=Integer.MAX_VALUE){
+            return -1;
+        }else{
+            return (int)a;
+        }
+    }
+}
+
+wrote this this can be memoised and appraoch is good to but here is this thing bhaii:
+u cant do this kyuki hrr recursion me 0(n) and 0(n*2) memoise krdegaa hence n^2 to tle dedegaa in 10^5
+
+hence think in terms of sliding window approach
+class Solution {
+    public int minSumOfLengths(int[] arr, int target) {
+        int n=arr.length;
+        int minTillIdx[]=new int[n];
+        Arrays.fill(minTillIdx,Integer.MAX_VALUE);
+
+        int sum=0;
+        int left=0;
+        int result=Integer.MAX_VALUE;
+        int min=Integer.MAX_VALUE;
+
+        for(int right=0;right<n;right++){
+            sum+=arr[right];
+            while(sum>target){
+                sum-=arr[left++];
+            }
+            if(sum==target){
+                int len=right-left+1;
+                if(left>0 && minTillIdx[left-1]!=Integer.MAX_VALUE){
+                    result=Math.min(result,len+minTillIdx[left-1]);
+                }
+                min=Math.min(min,len);
+            }
+
+            minTillIdx[right]=min;
+        }
+
+        return result==Integer.MAX_VALUE? -1:result;
+    }
+}
+
+
+ */
