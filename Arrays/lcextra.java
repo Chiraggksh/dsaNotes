@@ -2629,7 +2629,7 @@ easy with this pattern
 
  */
 
-/* rectangle overlap: lc 836 chotaa h but dimaag ghumgyaa
+/* rectangle overlap/ circle and reactangle overlap: lc 836 chotaa h but dimaag ghumgyaa, lc 1401
 
 this wont workk
 class Solution {
@@ -2685,6 +2685,55 @@ class Solution {
 and mik approach:
 x1 < x4 && x3 < x2 && y1 < y4 && y3 < y2 bss this condition lgalooo it will also work
 
+RECTANGLE AND CIRCLE OVERLAP: lc 1401
+
+bhaii simple si btt ki mene bhi same logic sochaa ki overlap rkhoow like rectangle things and just one case left
+
+class Solution {
+    public boolean checkOverlap(int radius, int xCenter, int yCenter, int x1, int y1, int x2, int y2) {
+        //earlier i was doing a mistake i was checking only xCEnter+radius but if i want like rectange overlap then i need to consider both ends
+        int xCircler=xCenter+radius;
+        int xCirclel=xCenter-radius;
+        int yCircler=yCenter+radius;
+        int yCirclel=yCenter-radius;
+        int xOverlap=Math.min(xCircler,x2)-Math.max(x1,xCirclel);
+        int yOverlap=Math.min(yCircler,y2)-Math.max(y1,yCirclel);
+
+        if(xOverlap>=0 && yOverlap>=0) return true;
+        return false;
+    }
+}
+
+but this approach will fail bhaiii: jo aap sochre ho ki xoverlap and y overlap aega like rectange but yee b to hoskta h ki aage ki circle northwest direction yaa vesi direction me itna overlap naa lee pae henceee not good approachh
+
+now other approach mik bhaiya approach
+intuition will be like this bhaiiji: aap rectangle kaa sbse closest point nikaaloge jo ki close h circle ke center kee and then if that is greater than radius to no overlap
+else overlap yee h approach
+
+class Solution {
+    public boolean checkOverlap(int radius, int xCenter, int yCenter, int x1, int y1, int x2, int y2) {
+       int nx=0;
+       int ny=0;
+
+       if(x1>xCenter){
+        nx=x1;
+       }else if(x2<xCenter){
+        nx=x2;
+       }else{ nx=xCenter;}
+
+       if(y1>yCenter){
+        ny=y1;
+       }else if(y2<yCenter){
+        ny=y2;
+       }else{
+        ny=yCenter;
+       }
+
+       int dist=(int) Math.sqrt(((nx-xCenter)*(nx-xCenter))+((ny-yCenter)*(ny-yCenter)));
+       if(dist>radius) return false;
+       return true;
+    }
+}
  */
 
 
