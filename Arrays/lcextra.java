@@ -2773,3 +2773,58 @@ class Solution {
 normal brute approach : check for all possible changes
 
  */
+
+/* lc 4054: max pulse value after one subarray rotation
+
+observation: bhaiii even length array hogii to simple si btt h value change hogii but agar odd length h to that would be equal to odd-1 --> even length
+             kyuki first value will always be sameee
+
+hence we will try even length subarrays only
+
+hmne check kiaa if we rotate left even length to jo change attaa h final-intial kaa vo if even h to -2 else 2 kaa ata h hence we made contribution array
+and then us contribution array me hmne max gain dkhaa with even length ki kiska zyadaaa ara
+
+by kadanes algo
+
+startign with 0 and 1 indxxx particularly
+
+class Solution {
+    public long maxValue(int[] nums) {
+        int n=nums.length;
+        long actualVal=0;
+        
+        for(int i=0;i<n;i++){
+            if(i%2==0){
+                actualVal+=nums[i];
+            }else{
+                actualVal+=(-1)*nums[i];
+            }
+        }
+
+        long contri[]=new long[n];
+
+        for(int i=0;i<n;i++){
+            contri[i]=(i%2==0)? -2L*nums[i]:2L*nums[i]; 
+        }
+
+        long maxValue=0;
+        long curr=0;
+
+        for(int i=0;i+1<n;i=i+2){
+            long pair=contri[i]+contri[i+1];
+            curr=Math.max(pair,curr+pair);
+            maxValue=Math.max(maxValue,curr);
+        }
+
+        curr=0;
+
+        for(int i=1;i+1<n;i=i+2){
+            long pair=contri[i]+contri[i+1];
+            curr=Math.max(pair,curr+pair);
+            maxValue=Math.max(maxValue,curr);
+        }
+
+        return actualVal+maxValue;
+    }
+}
+ */
