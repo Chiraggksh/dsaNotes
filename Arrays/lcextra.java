@@ -2828,3 +2828,125 @@ class Solution {
     }
 }
  */
+
+/* lc 3524: find x value of array 1
+
+sbseee naive approachh:
+
+hme eventually number of possible subarrays dhundne h that caters to condition ki ye condition puri hojaee so how will u
+normal si btt bhaii:
+
+find all subarrays: i=0 to n 
+                      j=i to n
+                        find product if product%k then arr[x]++; k loop ki b zrurt ni simple n^3 dkhowww
+
+but hum n^3 ni jaa sktee h not even n^2
+
+so ek n loop htaaskte h with prefixArr jo hum sum me bnatee h ya fir mik bhaiya ki trh recursion ki prev=(i,j-1) and memoise this this will also be n^2
+so amotized tc is 0(1) but vse 0(n) so vse n^3 hi jara h   
+
+now optimal approach:
+mjhe subarary konsa ara h farq ni pdtaa bss ye dkhna h ki i tk mee jitna product ka modulo k krne p 0,1,2,...k-1 tk aya thaa
+
+
+
+//T.C : O(n^3)
+//S.C : O(1)
+class Solution {
+    public int solve(int i, int j, int[] nums, int k) {
+        long product = 1;
+        for (int t = i; t <= j; t++) {
+            product = (product * nums[t]) % k;
+        }
+        return (int) product;
+    }
+
+    public long[] resultArray(int[] nums, int k) {
+        int n = nums.length;
+        long[] result = new long[k];
+
+        for (int i = 0; i < n; i++) {
+            for (int j = i; j < n; j++) {
+                int x = solve(i, j, nums, k);
+                result[x]++;
+            }
+        }
+
+        return result;
+    }
+}
+
+//T.C : O(n^3)
+//S.C : O(n^2) for memo - Causing MLE
+class Solution {
+    public int solve(int i, int j, int[] nums, int k, int[][] memo) {
+        if (memo[i][j] != -1) return memo[i][j];
+
+        if (i == j) {
+            return memo[i][j] = nums[i] % k;
+        }
+        int prev = solve(i, j - 1, nums, k, memo);
+
+        return memo[i][j] = (prev * (nums[j] % k)) % k;
+    }
+
+    public long[] resultArray(int[] nums, int k) {
+        int n = nums.length;
+        int[][] memo = new int[n][n];
+        for (int[] row : memo) {
+            Arrays.fill(row, -1);
+        }
+        long[] result = new long[k];
+
+        for (int i = 0; i < n; i++) {
+            for (int j = i; j < n; j++) {
+                int x = solve(i, j, nums, k, memo);
+                result[x]++;
+            }
+        }
+
+        return result;
+    }
+}
+
+either u can use this or prefix sum approach with n^2 but both will give tle
+
+means mjhe n ke usme dkhna thaa so i thought of somethinggg mjhe to bhamiyaaa subarray se lena dena hi ni tha mjhe to bss ye dkhna tha kitne total bn skte h
+to m hrr element prr jauga and check kruga i idx tk kitne bnre h total subarrays with rem[0],rem[1],rem[2] if k=3 h
+and then prev me store hogaa yee to jb m aage kruga i ko to rem*nums[i] mera new rem bnjaega and then usme m value dalduga ki bhaijiii ye valuee isme itni hori h
+
+and at teh end jb sare pure array ke total bnjaege ki itne rem p itne count h then we store in result thats itt bhaijii
+
+//kinda bottom up approach
+
+class Solution {
+    public long[] resultArray(int[] nums, int k) {
+        int n=nums.length;
+        long prev[]=new long[k];
+        long res[]=new long[k];
+
+        for(int i=0;i<n;i++){
+            long curr[]=new long[k];
+
+            int currRem=nums[i]%k;
+            curr[currRem]++;
+
+            for(int j=0;j<k;j++){
+                int rem=(j*(nums[i]%k))%k;
+                curr[rem]+=prev[j];
+            }
+
+            prev=curr;
+
+            for(int j=0;j<k;j++){
+            res[j]+=prev[j];
+        }
+        }
+
+        
+
+        return res;
+        
+    }
+}
+ */
