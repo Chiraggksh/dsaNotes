@@ -2719,3 +2719,188 @@ approach 3: simpler approach
 jo tunee bnai thi solve(n) rather than solve(i,j)
 
  */
+
+/*
+lc 1621: no of sets of k non overlapping line segments
+
+normal dp i wrote at first try
+
+class Solution {
+    int n;
+    int mod=(int) 1e9+7;
+    int dp[][];
+
+    public int solve(int idx, int k){
+        if(k==0) return 1;
+        if(idx>=n) return 0;
+
+        if(dp[idx][k]!=-1) return dp[idx][k];
+        int take=0;
+        int notTake=(solve(idx+1,k))%mod;
+
+        for(int i=idx+1;i<n;i++){
+            take=(take+(solve(i,k-1)%mod)%mod);
+        }
+
+        return dp[idx][k]=(take+notTake)%mod;
+    }
+
+    public int numberOfSets(int n, int k) {
+        this.n=n;
+        dp=new int[n+1][k+1];
+        for(int a[]:dp){
+            Arrays.fill(a,-1);
+        }
+        return solve(0,k);
+        
+    }
+}
+
+but isme kch mod vgra ki dikkt h andd usko sort krtee h
+
+class Solution {
+    int n;
+    int mod=(int) 1e9+7;
+    int dp[][];
+
+    public int solve(int idx, int k){
+        if(k==0) return 1;
+        if(idx>=n) return 0;
+
+        if(dp[idx][k]!=-1) return dp[idx][k];
+        long take=0;
+        long notTake=solve(idx+1,k)%mod;
+
+        for(int i=idx+1;i<n;i++){
+            take=(take+(solve(i,k-1)))%mod;
+        }
+
+        return dp[idx][k]=(int) ((take+notTake)%mod);
+    }
+
+    public int numberOfSets(int n, int k) {
+        this.n=n;
+        dp=new int[n+1][k+1];
+        for(int a[]:dp){
+            Arrays.fill(a,-1);
+        }
+        return solve(0,k)%mod;
+        
+    }
+}
+
+int ko long lelooo usse thoda farqq pdaa but isme ek test case ni ho paaya puraa uspe work kroww
+ab isi logic kaa bottom up bhi lgaaskte ho app normall
+
+class Solution {
+    int MOD = 1_000_000_007;
+    int[][] dp = new int[1001][1001];
+
+    public int numberOfSets(int n, int K) {
+
+        for (int i = 0; i <= n; i++) {
+            dp[0][i] = 1;
+        }
+
+        for (int k = 1; k <= K; k++) {
+
+            for (int i = n - 1; i >= 0; i--) {
+
+                int skip = dp[k][i + 1];
+
+                int take = 0;
+                for (int j = i + 1; j < n; j++) {
+                    take = (int) ((take + dp[k - 1][j]) % MOD);
+                }
+
+                dp[k][i] = (take + skip) % MOD;
+            }
+        }
+
+        return dp[K][0];
+    }
+}
+
+my own tabulation approach:
+class Solution {
+    int n;
+    int mod=(int) 1e9+7;
+    int dp[][];
+
+
+    public int numberOfSets(int n, int k) {
+        this.n=n;
+        dp=new int[n+1][k+1];
+
+        for(int i=0;i<=n;i++){
+            dp[i][0]=1;
+        }
+
+        for(int i=n-1;i>=0;i--){
+            for(int j=1;j<=k;j++){
+                long take=0;
+                long notTake=dp[i+1][j]%mod;
+
+                for(int l=i+1;l<n;l++){                    
+                    take=(take+dp[l][j-1])%mod;
+                }
+
+                dp[i][j]=(int) ((take+notTake)%mod);
+            }
+        }
+
+
+        return dp[0][k]%mod;
+        
+    }
+}
+
+optimised approach:
+
+aap code dkhoo bottom up
+
+3rd loop dkhooo sirf j change hora h....ki pichli row ka sum chahieee suffix sum storee krloo araam se ki i+1 nikaalo and sum laake dedee vo in 0(1)
+thats itt
+
+prev row me end se store krowww isse tc: n*k thatss it
+
+class Solution {
+    int n;
+    int mod=(int) 1e9+7;
+    int dp[][];
+
+
+    public int numberOfSets(int n, int k) {
+        this.n=n;
+        dp=new int[n+1][k+1];
+
+        for(int i=0;i<=n;i++){
+            dp[i][0]=1;
+        }
+
+        for(int j=1;j<=k;j++){
+            int prev[]=new int[n+1];
+
+            for(int i=n-1;i>=0;i--){
+                prev[i]=(prev[i+1]+dp[i][j-1])%mod;
+            }
+
+            for(int i=n-1;i>=0;i--){
+             
+                long notTake=dp[i+1][j]%mod;
+
+                long take=prev[i+1];
+                dp[i][j]=(int) ((take+notTake)%mod);
+            }
+        }
+
+
+        return dp[0][k]%mod;
+        
+    }
+}
+
+thats ittt bhaijiii
+
+
+ */
