@@ -795,3 +795,75 @@ class Solution {
 }
 
  */
+
+/* lc 1520 max num of non overlapping substrings
+
+bhaiii jb bhi ese arrays yaa kch questions aate h 
+for eg: subarrays to dp sbse last me socha krow (subsequence hota to sochte), think in sliding window...greedy...2ptr...aisa kch soch skte ho
+ 
+explanation for this question:
+bhaijii aapko substring me sare characters chahiee heinaa.....means aapko last idx of character ko store rkhna pdegaa ab apko ye b dkhna pdega ki particular substring mee koi bhi character phle naa aarkhaa ho
+coz usse vo invalid hojaegiii
+
+
+so overall u need to store start and end idx... and then aap dimaag lgaogee....u need to have updated idx for every character ki uss substring me aage to koi ni jara naa
+and updated ke sath sathh yee bhi check ki vo invalid to ni h naa ki isse substring bn hi naa pari ho.....eg "aedfadda" agar aap d se start kroge to invalid bnegi
+kyuki a phlee aa chukaa h hence u need to check that so for all character ka loop lgaogee and then krogeee uske start se end me if koi aage aata h to s[i] bdhaadogee elseee phle aata h tooo invalid me storeddd and break
+
+noww ab aapke pss true indx and valid vaala part h hi so what u do is...ab kaam asaan hojaegaa substring bnani h but isme b small chahieee beshakh equal length ki aee...max aae to orr bdhiaa
+so iterate from right to left...logic lgao ki valid hoe and uske end idx lastmin se chota hoee if aisa h to res me push back and lastmin updated
+and then isse maxx bhi miljaegaaa substring and chotii bhi
+
+kyukii bhaiii if u iterate from left to right u will find starting first and ending later but if u iterate from right to left....starting of aage vaala character phle miljaegaaa hence u can easily have logic in that
+
+now coding:
+
+
+class Solution {
+    public List<String> maxNumOfSubstrings(String s) {
+        int n=s.length();
+        int start[]=new int[26];
+        Arrays.fill(start,-1);
+        int end[]=new int[26];
+
+        for(int i=0;i<n;i++){
+            char ch=s.charAt(i);
+            if(start[ch-'a']==-1){
+                start[ch-'a']=i;
+            }
+            end[ch-'a']=i;
+        }
+
+        boolean isValid[]=new boolean[26];
+        Arrays.fill(isValid,true);
+
+        //good logic ki rather than iterating on string aap characters p loop lgake check krre ho konsa valid h and konsa ni
+        for(int i=0;i<26;i++){
+            if(start[i]==-1) continue;
+            for(int j=start[i];j<=end[i];j++){
+                char ch=s.charAt(j);
+                int idx=ch-'a';
+
+                if(start[idx]<start[i]){
+                    isValid[i]=false;
+                    break;
+                }
+                end[i]=Math.max(end[i],end[idx]);
+            }
+        }
+
+        int lastMin=Integer.MAX_VALUE;
+        List<String> res=new ArrayList<>();
+
+        for(int i=n-1;i>=0;i--){
+            char ch=s.charAt(i);
+            if(i==start[ch-'a'] && isValid[ch-'a'] && lastMin>end[ch-'a']){
+                res.add(s.substring(i,end[ch-'a']+1));
+                lastMin=i;
+            }
+        }
+
+        return res;
+    }
+}
+ */
