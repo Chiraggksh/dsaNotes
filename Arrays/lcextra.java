@@ -2950,3 +2950,136 @@ class Solution {
     }
 }
  */
+
+/* lc 1658: min operations to reduce x to zero similar: lc 1432, lc 2479
+
+i first thought to apply greedy logic but i wont give me optimum ans
+class Solution {
+    public int minOperations(int[] nums, int x) {
+        int n=nums.length;
+        int left=0;
+        int right=n-1;
+        int count=0;
+
+        while(left<=right){
+            if(x==0) return count;
+            if(nums[left]>x && nums[right]>x) return -1;
+            if(nums[left]>x){
+                x-=nums[right];
+                right--;
+                count++;
+            }
+            else if(nums[right]>x){
+                x-=nums[left];
+                left++;
+                count++;
+            }else{
+                if(nums[left]>=nums[right]){
+                    x-=nums[left++];
+                    count++;
+                }else{
+                    x-=nums[right--];
+                    count++;
+                }
+            }
+        }
+
+        return -1;
+    }
+}
+
+so dp needs to be used:
+but isme b tle aegaaa as 3 state bnegi i,j,x aisaa kchhh
+
+recursion code would be something like this :
+
+class Solution {
+
+    public int solve(int nums[], int i, int j, int x){
+        if(x==0) return 0;
+        if(x<0) return -1;
+        int a=solve(nums,i+1,j,x-nums[i]);
+        int b=solve(nums,i,j-1,x-nums[j]);
+        if(a==-1 && b==-1) return -1;
+        if(a==-1){
+            return 1+b;
+        }else if(b==-1){
+            return 1+a;
+        }
+
+        return Math.min(1+a,1+b);
+
+    }
+    public int minOperations(int[] nums, int x) {
+        return solve(nums,0,nums.length-1,x);
+    }
+}
+
+nowww better approach:
+bhaiii dusreee tarike se sochnaa pdegaa isko: if u are thinking ki left se lelu, right se lelu to msuhkil hogaa just think tjhe sum x bnaana h left and right subarray kaa vo b min length heinaa means left part would have
+sum-x and yee length subarray ki bdii hogiii so now thinkinggg ki this can be solved with sliding windoww approach
+
+lets try:
+
+class Solution {
+    public int minOperations(int[] nums, int x) {
+        long sum=0;
+        int n=nums.length;
+        for(int i=0;i<n;i++){
+            sum+=nums[i];
+        }
+
+        long needed=sum-x;
+        if(needed<0) return -1;
+        if(needed==0) return n;
+
+        int ans=-1;
+        long currSum=0;
+        int left=0;
+
+        for(int right=0;right<n;right++){
+            currSum+=nums[right];
+            while(left<=right && currSum>needed){
+                currSum-=nums[left++];
+            }
+            if(currSum==needed){
+                ans=Math.max(ans,right-left+1);
+            }
+        }
+
+        return ans==-1?-1:n-ans;
+    }
+}
+
+this is sliding window approach
+if (currSum > needed) {
+                currSum -= nums[left++];
+            }
+                could also usee thisss
+
+mik bhaiya approach:
+public int minOperations(int[] nums, int x) {
+        int n = nums.length;
+        int sum = 0;
+        HashMap<Integer, Integer> mp = new HashMap<>();
+        mp.put(0, -1);
+        for (int i = 0; i < n; i++) {
+            sum += nums[i];
+            mp.put(sum, i);
+        }
+        if (sum < x)
+            return -1;
+        int restSum = sum - x;
+        int longest = Integer.MIN_VALUE;
+        sum = 0;
+        for (int i = 0; i < n; i++) {
+            sum += nums[i];
+            if (mp.containsKey(sum - restSum)) {
+                longest = Math.max(longest, i - mp.get(sum - restSum));
+            }
+        }
+        return longest == Integer.MIN_VALUE ? -1 : n - longest;
+    }
+vahiii yrr hashmap valiii approach so both sorteddd
+
+ */

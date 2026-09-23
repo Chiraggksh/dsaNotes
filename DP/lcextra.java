@@ -2720,8 +2720,7 @@ jo tunee bnai thi solve(n) rather than solve(i,j)
 
  */
 
-/*
-lc 1621: no of sets of k non overlapping line segments
+/* lc 1621: no of sets of k non overlapping line segments
 
 normal dp i wrote at first try
 
