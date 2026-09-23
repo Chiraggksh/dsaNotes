@@ -148,5 +148,37 @@ key responsibilities:
 
 /* INTRO TO DATA LINK LAYER:
 
+div into 2 parts: MAC (media access control),logical link control (llc)
+
+MAC: defines specific access method for each lan, take care of addresssing for eg csma/cd as media access methodf
+llc: flow control, error control, all framing duties
+framing handled in both layers
+
+protocols:
+connection less protocol: frames are sent without connection, each frame is independent....no dependency may or may not be wired
+
+connection: connection esta, then communication and then connection terminate,....ordering ka dhyaan
+
+switching: ek network se dusre nodes me data phochaana 2types: circuit and packets switching....packets into datagram and virtual approach
+
+circuit switching: dedicated path bw sender and receiver, no traffic masla, constant bit delay and guarantees specific data rate
+                   lgana tough but once setup then no delays
+
+                   2 types: time division mutiplexing: kiii itni times divide krdena ki 5 minn hi milegiii
+                            frequency division multiplexing: ki itni freqq mee hi btt krrskte ho
+
+                    zyada se zyadaa sharing ni hosktii, sb isolatee hojatee h
+
+
+packet switching: hrr data into packets no reserve rassta...fixed or variablee
+                  no time or bandwidth, sb apnaa jaaree h delays km bss traffic and collision hoskta h 
+
+                  virtual: mn hi mn fixx krdoo ki virtual network
+                  datagram: koi bhi kahi se raastaaa
+
+
+media access control:
+
+
 
  */
