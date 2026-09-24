@@ -3082,4 +3082,7 @@ public int minOperations(int[] nums, int x) {
     }
 vahiii yrr hashmap valiii approach so both sorteddd
 
+
+lc 1432:  
+
  */

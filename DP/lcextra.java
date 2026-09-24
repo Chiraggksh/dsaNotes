@@ -2903,3 +2903,146 @@ thats ittt bhaijiii
 
 
  */
+
+/* lc 120- triangle
+
+i first misunderstood question and hrr list se min nikaalrha thaa but then smjha ki i and i+1 hi dkhna h tooo
+greedy approach dkhiii
+class Solution {
+
+    // public int[] getMin(List<Integer> list, int idx){
+    //     int n=list.size();
+    //     int ans[]=new int[2];
+    //     ans[0]=Integer.MAX_VALUE;
+    //     ans[1]=-1;
+    //     for(int i=idx;i<n;i++){
+    //         if(list.get(i)<ans[0]){
+    //             ans[0]=list.get(i);
+    //             ans[1]=i;
+    //         }
+    //     }
+
+    //     return ans;
+    // }
+
+    public int minimumTotal(List<List<Integer>> triangle) {
+        int n=triangle.size();
+        int idx=0;
+        int sum=triangle.get(0).get(0);
+
+        for(int i=1;i<n;i++){
+            List<Integer> temp= triangle.get(i);
+            if(idx<=temp.size()-2 && temp.get(idx)>temp.get(idx+1)){
+                sum+=temp.get(idx+1);
+                idx=idx+1;
+            }else{
+                sum+=temp.get(idx);
+            }
+        }
+
+        return sum;
+
+    }
+}
+
+but ye bhi locally hi dkhrha h not globally aisa b to hoskta h naa ki aap abhi idx to lelo min but aage jake dusraa km hora ho hence dp lgegii ismee
+as you are checking for options
+
+class Solution {
+    int n;
+    int dp[][];
+
+    public int solve(int row, int idx,List<List<Integer>> triangle){
+        if(idx>row || row>=n) return 0;
+        if(dp[row][idx]!=-1) return dp[row][idx];
+        int a=triangle.get(row).get(idx)+solve(row+1,idx,triangle);
+        int b=triangle.get(row).get(idx)+solve(row+1,idx+1,triangle);
+
+        return dp[row][idx]=Math.min(a,b);
+    }
+    public int minimumTotal(List<List<Integer>> triangle) {
+        n=triangle.size();
+        dp=new int[n][n];
+        for(int a[]:dp){
+            Arrays.fill(a,-1);
+        }
+        return solve(0,0,triangle);
+    }
+}
+
+wrote this dp logic but one critical bug in base case:
+naa man base case me ni tle islie ara tha coz negative values thi and i was fixing it with -1 but what if ans hi -1 ho
+so null rkhaa kroww thats the logicccc
+
+class Solution {
+    int n;
+    Integer dp[][];
+
+    public int solve(int row, int idx,List<List<Integer>> triangle){
+        if(idx>row || row>=n) return 0;
+        if(dp[row][idx]!=null) return dp[row][idx];
+        int a=triangle.get(row).get(idx)+solve(row+1,idx,triangle);
+        int b=triangle.get(row).get(idx)+solve(row+1,idx+1,triangle);
+
+        return dp[row][idx]=Math.min(a,b);
+    }
+    public int minimumTotal(List<List<Integer>> triangle) {
+        n=triangle.size();
+        dp=new Integer[n][n];
+        
+        return solve(0,0,triangle);
+    }
+}
+
+
+space optimised: bottom up
+class Solution {
+    int n;
+    Integer dp[][];
+
+    public int minimumTotal(List<List<Integer>> triangle) {
+        n=triangle.size();
+        int next[]=new int[n+1];
+
+        for(int i=0;i<=n;i++){
+            next[i]=0;
+        }
+
+        for(int i=n-1;i>=0;i--){
+            int curr[]=new int[n];
+            for(int j=0;j<=i;j++){
+                curr[j]=triangle.get(i).get(j)+Math.min(next[j],next[j+1]);
+            }
+            next=curr;
+        }
+        
+        return next[0];
+    }
+}
+
+u can build with top to bottom as well
+
+class Solution {
+    int n;
+
+    public int minimumTotal(List<List<Integer>> triangle) {
+        n=triangle.size();
+        int prev[]=new int[n];
+
+        prev[0]=triangle.get(0).get(0);
+
+        for(int i=1;i<n;i++){
+            int curr[]=new int[n];
+            for(int j=0;j<=i;j++){
+                curr[j]=triangle.get(i).get(j)+Math.min(prev[Math.max(0,j-1)],prev[Math.min(i-1,j)]);
+            }
+            prev=curr;
+        }
+        
+        return Arrays.stream(prev).min().getAsInt();
+    }
+}
+
+aisa kchhh
+
+ */
