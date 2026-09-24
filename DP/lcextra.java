@@ -3076,5 +3076,62 @@ class Solution {
     
     }
 }
-    
+
+
+bottom up and optimised one
+class Solution {
+    public int minFallingPathSum(int[][] matrix) {
+        int m = matrix.length;
+        int[][] t = new int[m][m];
+
+        // initialization
+        for (int col = 0; col < m; col++) {
+            t[0][col] = matrix[0][col];
+        }
+
+        for (int row = 1; row < m; row++) {
+            for (int col = 0; col < m; col++) {
+                t[row][col] = matrix[row][col] + Math.min(
+                        t[row - 1][col],
+                        Math.min(t[row - 1][Math.max(0, col - 1)], t[row - 1][Math.min(m - 1, col + 1)])
+                );
+            }
+        }
+
+        return Arrays.stream(t[m - 1]).min().orElse(0);
+    }
+}
+
+
+//Approach-3 (Bottom Up Space Optimized)
+//T.C : O(m*n)
+//S.C :  O(m*n) space
+class Solution {
+    public int minFallingPathSum(int[][] A) {
+        int n = A.length;
+        int[] prev = new int[n];
+        
+        // Initialize the first row of prev array
+        for (int col = 0; col < n; col++) {
+            prev[col] = A[0][col];
+        }
+        
+        // Iterate over the remaining rows
+        for (int row = 1; row < n; row++) {
+            int[] curr = new int[n];
+            for (int col = 0; col < n; col++) {
+                curr[col] = A[row][col] + Math.min(Math.min(prev[Math.max(0, col - 1)], prev[col]), prev[Math.min(n - 1, col + 1)]);
+            }
+            prev = curr;
+        }
+        
+        // Return the minimum element in the last row of the dp array
+        int minPathSum = Integer.MAX_VALUE;
+        for (int value : prev) {
+            minPathSum = Math.min(minPathSum, value);
+        }
+        
+        return minPathSum;
+    }
+}
  */
