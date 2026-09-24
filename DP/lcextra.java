@@ -2904,7 +2904,7 @@ thats ittt bhaijiii
 
  */
 
-/* lc 120- triangle
+/* lc 120- triangle + lc 931
 
 i first misunderstood question and hrr list se min nikaalrha thaa but then smjha ki i and i+1 hi dkhna h tooo
 greedy approach dkhiii
@@ -3045,4 +3045,36 @@ class Solution {
 
 aisa kchhh
 
+lc 931:
+class Solution {
+    int n;
+    Integer dp[][];
+
+    public int solve(int matrix[][], int row, int i){
+        if(row>=n) return 0;
+        if(dp[row][i]!=null) return dp[row][i];
+        int ans=Integer.MAX_VALUE;
+            int a=i-1>=0?solve(matrix,row+1,i-1):Integer.MAX_VALUE;
+            int b=solve(matrix,row+1,i);
+            int c=i+1<n?solve(matrix,row+1,i+1):Integer.MAX_VALUE;
+            ans=Math.min(ans,matrix[row][i]+Math.min(a,Math.min(b,c)));
+        return dp[row][i]=ans;
+    }
+    public int minFallingPathSum(int[][] matrix) {
+        n=matrix.length;
+        dp=new Integer[n][n];
+        
+        int ans=Integer.MAX_VALUE;
+        for(int i=0;i<n;i++){
+            int a=i-1>=0?solve(matrix,1,i-1):Integer.MAX_VALUE;
+            int b=solve(matrix,1,i);
+            int c=i+1<n?solve(matrix,1,i+1):Integer.MAX_VALUE;
+            ans=Math.min(ans,matrix[0][i]+Math.min(a,Math.min(b,c)));
+        }
+
+        return ans;
+    
+    }
+}
+    
  */
