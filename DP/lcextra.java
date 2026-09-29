@@ -3135,3 +3135,50 @@ class Solution {
     }
 }
  */
+
+/* lc 2267: check if there is a valid paranthesis string path:
+
+class Solution {
+    int n;
+    int m;
+    Boolean dp[][][];
+
+    public boolean solve(char grid[][], int i, int j, int open){
+        if(i>=n || j>=m) return false;
+
+        if(grid[i][j]==')'){
+            if(open<1) return dp[i][j][open]=false;
+            open=open-1;
+        }else{
+            open++;
+        }
+
+        if(dp[i][j][open]!=null){
+            return dp[i][j][open];
+        }
+
+        if(i==n-1 && j==m-1){
+            if(open==0) return dp[i][j][open]=true;
+            return dp[i][j][open]=false;
+
+        }
+
+
+
+        boolean a=solve(grid,i+1,j,open);
+        boolean b=solve(grid,i,j+1,open);
+
+        return dp[i][j][open]=a||b;
+    }
+    public boolean hasValidPath(char[][] grid) {
+        n=grid.length;
+        m=grid[0].length;
+        if(grid[0][0]==')') return false;
+        dp=new Boolean[n][m][201]; //simple m+n leloo naa thats itt hence we took 201
+        return solve(grid,0,0,0);
+    }
+}
+
+this will be its approach mjhe extra string rkhne ki zrurt ni h just do this and work sorted....kahi phle string bnao and end p jake isValid check krowww
+niiii
+ */
