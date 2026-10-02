@@ -618,3 +618,14 @@ class Solution {
     }
 }
  */
+
+/* leetcode 3629: minimum jumps to reach end via prime teleportation
+
+bhaijii jb bhi esaa jumps vali btt aee naa ki aage piche yaa kisi particular idx pe jaana h...to u shd think in terms of graph traversal
+and min chahieee to obv dijikstraa dkhogee but the catch is heree cost at every thing is 1 so simplee apply bfs.....
+
+jse hi you apply bfs....now queue lgegii and apniii level hrr ekk count and level ko check krtee rhogee and queue se nikaalte rhogeee
+now ques iss graph kse bnaoge
+
+so u must know prime number check by sieve of erastothenes methodd
+  */

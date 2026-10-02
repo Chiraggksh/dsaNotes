@@ -251,3 +251,100 @@ class Solution {
     }
 } code for thiss
  */
+
+/* primality check and sieve of erastothenes
+
+erastothenes bhiayaa maths ke hero the greek: accracy se circumference nikaaala tha earth kaa and prime num check
+
+helps in finding all prime numbers upto a limit
+
+sieve means channi....filter out krdetaa h non prime and jo bcha vo h primee
+
+basic way: what are prime and how to findd
+prime: factor having only 1 and number itself
+
+code brute: for i=2 to 24-1 if %i==0 hojata h means false thats itt not a prime number
+            tc: 0(n) and sc:0(1)
+
+better approach:  observation s dkhogee na bhaijiii to n ke factors n/2 se bdee ho hi nii sktee.....obvv btt h hence n tk loop ni n/2 tk lgaoo loop
+                  n=2 to n/2 hence tc hojaegii 0(n/2); butt fir b 0(n) hi h as constanttt
+
+optimal approach: bhaii hmne ek or approach seekhi ki jse jsee hum factors chote se bde me aree h jsee for eg 100 ke factors dkhoo to hota h 2*50, 4*25, ese ese ek bdhegaa and ek kam hoga heina....orr yee kabtk hogaa?
+                  jse hi 10*10 hojata h perfect square then ekk chota hone lgjaega and ek bdaa hone lgjaegaa hence repeat hone lgegaaa
+                  means if koi number divisible hora hoga to koi naa koi pair its obvious ki sq root tk exist to krega hi kregaaa
+                  hence just iterate tilll sqrt of n thtasss ittt pta chl jaega prime h ki niiii
+
+                  means sqroot is middle of this existing pairss and then exist krtee h pairss
+
+
+
+sieve of erastosthenes ek limit degaa jse n=30 to 30 tk jitne bhi prime numbers h saare aanee dooo
+
+to iski naive approach : for 2 to 30 if prime to result me add....orr prime ka optimal function to tc hogi n*root n
+
+bhaiijii approach yee kehti h ki filter krra h naa to utne size+1 ki array leleee so 0 to 30 ajae if n=30 hoo
+then make everynumber primeeee sbko true true marked rkhh and then 0 and 1 ko false krlee coz they can never be primee noww 2 se iterate krr and n tk sbhi un numbers p iterate krr jo ki
+primee h and unke sare multiples jo ki range me atee h unko false mark krtaa chal.......by this way tu sare prime numbers nikaal paegaa function b rkhioo prime numberss kaaa
+
+simple codeee: bool array 0 and 1 idx false and then iterate from 2 to <=n and then if(isPrime ) then andrr j loop 2 to j*i<=n and isPrime[i*j]=false
+thatss ittt
+
+isme thoda optimisationss orr krrskte ho: jse if 30 tk limit h tooo aapko pura array iterate b ni krnaa just iterate till root 30
+and usse sare multiples mark krdoww bhaijii.....it will be so easier if u seee sara kaam hojaegaaaa
+sare non primes false marked hojaegeeee bss yee ek observation h.....
+
+yee thodii orr optimisation 
+iski tc: if 2 ko pkdoge as factor to kitne strike off krdoge it would be n/2 factors false marked, then i=3 u will do n/3, i=5= n/5
+
+to overall series bnri h n(1/2+1/3+1/5+1/7...1/rootn)
+isko bolte h harmonic series over primes iska valuee bht slowly growth krtaaaa h jse logn slow loglogn very slower anddd log(logn) very slow growthhh
+
+so tc: 0(n*log(log(n)))
+
+code for this:
+
+class Solution {
+    
+    public boolean checkPrime(int n){
+        for(int i=0;i*i<=n;i++){
+            if((n%i)==0) return false;
+        }
+        
+        return true;
+    }
+    
+    public ArrayList<Integer> sieve(int n) {
+        // code here
+        boolean isPrime[]=new boolean[n+1];
+        Arrays.fill(isPrime,true);
+        ArrayList<Integer> res=new ArrayList<>();
+        
+        isPrime[0]=false;
+        isPrime[1]=false;
+        
+        for(int i=2;i*i<=n;i++){
+            if(checkPrime(i)){
+                for(int j=2;j*i<=n;j++){
+                    isPrime[i*j]=false;
+                }
+            }
+        }
+        
+        for(int i=0;i<=n;i++){
+            if(isPrime[i]==true){
+                res.add(i);
+            }
+        }
+        
+        return res;
+        
+        
+    }
+}
+
+
+isme b one more optimal thing jo tu j=2 to i*j<=n  chlraa h na bhaii: isko b km krrskta h
+start with j=i*i to j<n...j+=i and isPrime[j]=false
+
+kyuki isse phle eg 5 se check krre ho to isse phle 2,3 kaam krdegee purane vala thats ittt
+ */
