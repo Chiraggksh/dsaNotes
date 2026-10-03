@@ -166,3 +166,66 @@ class Solution {
 good approach bhaiijiii....tc kam hogyiiii
 
  */
+
+/* lc 32: longest valid parentheses
+
+bhaii simple si btt h jse hi paranthesis ki btt hogi hmaree logic mee stack kyu aata h kyuki hmee recent visited ko check krna hota h heinaaa
+then we moved to one optimal approach ki stack ki b zrurt ni just opencount++ kro and close ate hi -- kroww jse hi -ve value hojati h simply return false
+vrna apnaa validd h
+
+soo hmnee yahi logic lgaayaa isme......hm stacks se bhi krrskte h but for now normal iterative way sochte h ki ekk iteration mee simply ksee krrskte h
+left to right traverse kroo and open++ close++ 2 variables rkhloww......nowww jse hi close>open hojataa h tooo invalid hojaegiii so tu sari values 0,0 krteee rehhh
+
+now here is this thing: (() yeee dkhee too open zyadaa h hece ans 2 hona chahiee but left to right traverse krega to count hi ni hoga.....hence u came up with approach ki right to left bhi krlee ek iteration and bss logic changee so that esee cases ko bhi checkkk krr paee tuu....
+
+class Solution {
+    public int longestValidParentheses(String s) {
+        int n=s.length();
+        int open=0;
+        int close=0;
+        int res=0;
+
+        for(int i=0;i<n;i++){
+            char ch=s.charAt(i);
+            if(ch=='('){
+                open++;
+            }else{ close++;}
+
+            if(open==close){
+                res=Math.max(res,open+close);
+            }
+
+            if(close>open){
+                close=0;
+                open=0;
+            }
+            
+        }
+
+        open=0;
+        close=0;
+
+        for(int i=n-1;i>=0;i--){
+            char ch=s.charAt(i);
+            if(ch=='('){
+                open++;
+            }else{ close++;}
+
+            if(open==close){
+                res=Math.max(res,open+close);
+            }
+
+            if(open>close){
+                open=0;
+                close=0;
+            }
+            
+
+        }
+
+        return res;
+    }
+}
+
+this is code
+ */
