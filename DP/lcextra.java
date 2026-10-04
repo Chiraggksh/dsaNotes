@@ -3182,3 +3182,243 @@ class Solution {
 this will be its approach mjhe extra string rkhne ki zrurt ni h just do this and work sorted....kahi phle string bnao and end p jake isValid check krowww
 niiii
  */
+
+/* lc 678 : valid paranthesis string: also in greedy section
+
+class Solution {
+    public boolean checkValidString(String s) {
+        int open=0;
+        int close=0;
+        int star=0;
+
+        for(int i=0;i<s.length();i++){
+            if(s.charAt(i)=='('){
+                open++;
+            }else if(s.charAt(i)==')'){
+                if(open>0){
+                    open--;
+                    continue;
+                }else if(star>0){
+                    star--;
+                    continue;
+                }
+                return false;
+            }else{
+                star=star+1;
+            }
+
+         
+        }
+
+        if((open==star) || ((open==0) && (star>0))) return true;
+        return false;
+    }
+}
+
+i thought of this approach: but bhaii bht restrictive conditions lgaii h mnee this may or may not work islie hmee kch new concepts dkhnee hoge:
+
+aree mere sherrr options h naa * ki ),(, or * yee diaa hua h options h to recursion try zroor maarooo
+things will be sorteddd ismee
+
+hence memo:
+
+class Solution {
+    String s;
+    int n;
+    Boolean dp[][];
+
+    public boolean solve(int idx, int open){
+        if(idx==n){
+            return open==0;
+        }
+
+        if(dp[idx][open]!=null) return dp[idx][open];
+        boolean isValid=false;
+
+        if(s.charAt(idx)=='*'){
+            isValid|=solve(idx+1,open+1);
+            if(open>0){
+                isValid|=solve(idx+1,open-1);
+            }
+            isValid|=solve(idx+1,open);
+        }else{
+            if(s.charAt(idx)=='('){
+                isValid|=solve(idx+1,open+1);
+            }else if(open>0){
+                isValid|=solve(idx+1,open-1);
+            }
+        }
+
+        return dp[idx][open]=isValid==true;
+    }
+
+    public boolean checkValidString(String s) {
+        this.s=s;
+        n=s.length();
+        dp=new Boolean[n][n];
+
+        return solve(0,0);
+    }
+}
+
+tabulation:
+class Solution {
+    String s;
+    int n;
+    boolean dp[][];
+
+    public boolean checkValidString(String s) {
+        this.s=s;
+        n=s.length();
+        dp=new boolean[n+1][n+1];
+
+       
+        dp[n][0]=true;
+        
+        
+
+        for(int idx=n-1;idx>=0;idx--){
+            for(int open=0;open<n;open++){
+                boolean isValid=false;
+
+                if(s.charAt(idx)=='*'){
+                    isValid|=dp[idx+1][open+1];
+                    if(open>0){
+                        isValid|=dp[idx+1][open-1];
+                    }
+                    isValid|=dp[idx+1][open];
+                }else{
+                    if(s.charAt(idx)=='('){
+                        isValid|=dp[idx+1][open+1];
+                    }else if(open>0){
+                        isValid|=dp[idx+1][open-1];
+                    }
+                }
+
+                dp[idx][open]=(isValid==true);
+            }
+        }
+
+        return dp[0][0];
+    }
+}
+
+now another approach:
+stack islie ni scha tha phle kyuki options the but stack se bhi hosktaa h
+pure el k bdd bhi post processing krni pdegiii
+
+agar st empty h to truee, if ni h to dkhoo ki ( kee bd koi starr aayaa h, stack me integer store krlowww, star ko map me ya stack mee krloo so that idx check krr paoo....stack top p dkhlogee ki bda koi h bhi yaa ni
+so dono stack integer form mee...if empty then truee, else false
+
+class Solution {
+    public boolean checkValidString(String s) {
+        Stack<Integer> open=new Stack<>();
+        Stack<Integer> star=new Stack<>();
+        int n=s.length();
+
+        for(int i=0;i<n;i++){
+            if(s.charAt(i)=='('){
+                open.add(i);
+            }else if(s.charAt(i)=='*'){
+                star.add(i);
+            }else{
+                if(!open.isEmpty()){
+                    open.pop();
+                }else if(!star.isEmpty()){
+                    star.pop();
+                }else{
+                    return false;
+                }
+            }
+        }
+
+        while(!open.isEmpty()){
+            if(star.isEmpty() || star.peek()<open.peek()) return false;
+            star.pop();
+            open.pop();
+        }
+
+        return true;
+    }
+}
+
+appraoch 4:
+left to right open count check, right to left close count check
+open count * me leke chlegee.....
+*(())(* isme l to r hoga open count=3 if isme negative ajataa to kbhi balance nii ho paataa
+to r to l meee hogaa close count + * == 1 to huaa negative? means open count bhi extra ni h and upar vale me close bhi extra ni h so simpleeee
+ezzz
+
+means no invalid caseee orr jo baki extras * h voo simple "" count hogeee
+hence truee thats itt thats the approach 
+
+ye appraoch dhyaan me islie aaai ki valid paranthesis aae to stack to chal thekee maanlia jaegaa but l to r validate krloo orr r to l validate krloww
+usse b hojataaa h kaafi brr......
+
+class Solution {
+    public boolean checkValidString(String s) {
+        int open = 0;
+        int close = 0;
+        int n = s.length();
+        
+        // Left to Right - Check Open Brackets
+        for (int i = 0; i < n; i++) {
+            if (s.charAt(i) == '(' || s.charAt(i) == '*') {
+                open++;
+            } else {
+                open--;
+            }
+                
+            if (open < 0) {
+                return false;
+            }
+        }
+
+        // Right to Left - Check Close Brackets
+        for (int i = n - 1; i >= 0; i--) {
+            if (s.charAt(i) == ')' || s.charAt(i) == '*') {
+                close++;
+            } else {
+                close--;
+            }
+            
+            if (close < 0) {
+                return false;
+            }
+        }
+        
+        return true;
+    }
+}
+
+appraoch 5:
+ab ek btt orr bta dp approach essentially krr kyaa rhi h : if ( aara h too open++ krri h, ) to open -- orr koi option ni but if * ara h to -- and ++ and same postiion heinaaa
+mjhe bss yee check krna h ki koi range jo bnri h usme beech me 0 ara h yaa ni? iff aara h to possible h vrna niii
+
+class ValidParanthesis {
+    public boolean checkValidString(String s) {
+        int min=0;
+        int max=0;
+
+        for(int i=0;i<s.length();i++){
+            if(s.charAt(i)=='('){
+                min=min+1;
+                max=max+1;
+            }else if(s.charAt(i)==')'){
+                min=min-1;
+                max=max-1;
+            }else{
+                min=min-1;
+                max=max+1;
+            }
+
+            if(min<0){min=0;}
+            if(max<0){return false;}
+        }
+        return min==0;
+    }
+}
+
+thats ittt bss yehi approach lgaani h paaiji, max -ve hua means extra ) aaya h yee check krna h bss and interval me 0 check kroge isse better app apnaa min -ve hone hi mtt do
+seedha -ve hote hi 0 krdooo
+ */
