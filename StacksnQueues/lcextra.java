@@ -229,3 +229,69 @@ class Solution {
 
 this is code
  */
+
+/* lc 856: score of parantheses
+
+ek cheez bhaii pakki h ismee koi bhi mjhe bracket solve krna h to uske andrr nested me jitni bhi values h vo resolved honi chahiee henaa.....means mjhe sbse chtoe valeee p jaana h
+now () kse check krogeee jse hi ) aata h and if i-1 ( h to +1 hogaa henaa....+1 kismee hoga last score mee so stack ke end valee mee....
+
+now yee to theekeee ()()() yee ese casess smbhaal legaaa and ( aate hi score daaldo new and score=0 krdoo smjhgyaa but thing is what is ) ke i-1 mee ( naa aae fir kyaa krogee....means nested h
+soooo score*2+last stack valaa jo ki 0 hogaa if nesteddd
+
+class Solution {
+    public int scoreOfParentheses(String s) {
+        int score=0;
+        Stack<Integer> st=new Stack<>();
+
+        for(int i=0;i<s.length();i++){
+            char ch=s.charAt(i);
+
+            if(ch=='('){
+                st.push(score);
+                score=0;
+            }else{
+                if(s.charAt(i-1)=='('){
+                    score=st.peek()+1;
+                }else{
+                    score=score*2+st.peek();
+                }
+                st.pop();
+            }
+        }
+
+        return score;
+    }
+}
+
+so here it has tc: 0(n) and sc: 0(n)
+
+optimised reducing sc to 0(1)?
+hrr ek single unit ki depth calculate krr and sortedd +,+ krtaa jaa
+
+
+class Solution {
+    public int scoreOfParentheses(String s) {
+        int score=0;
+        int depth=0;
+        int n=s.length();
+
+        for(int i=0;i<n;i++){
+            char ch=s.charAt(i);
+
+            if(ch=='('){
+                depth=depth+1;
+                
+            }else{
+              depth-=1;
+              if(s.charAt(i-1)=='('){   
+                score+=(1<<depth);
+              }
+            }
+        }
+
+        return score;
+    }
+}
+
+and yess bhaii this will work in "(()(()))" this case as well kyuki distribute b hojaegaaa teraaa concept so good approach
+ */
