@@ -1255,3 +1255,102 @@ class Solution {
 
 good qosan
  */
+
+
+
+/* lc 2333: minimum sum of sq difference
+
+bhaiii main cheez observe krii yee dkhaa ki tjhe kaam to bss difference see lena dena h hena....diff kam hona chahiee hence ek diff array lelee and then k1,k2
+kyaa tjhe need h? zaahir si btt h tjhee bss k1 and k2 seee difference hi kam krna h so do k1+k2, extra track rkhne ki zrurt ni eventually difference utna hi gir jaegaa chahee bdhaoo yaa ghtaao simpleee
+
+ab btt aati h k ko distribute ksee kre: hence take elements and apnaa heap me max heap se largest ko process and push tb tk jb tk k khtm naa hojaee hence this will be eaxxx and optimal
+jb zero hojaeee tooo numberss saree tooo rukjana, negative mtt jaane denaa
+
+code for this : will give (tle)
+
+class Solution {
+
+    public long sq(long n){
+        return n*n;
+    }
+    public long minSumSquareDiff(int[] nums1, int[] nums2, int k1, int k2) {
+        PriorityQueue<Integer> pq=new PriorityQueue<>((a,b)->b-a);
+        int n=nums1.length;
+
+        for(int i=0;i<n;i++){
+            pq.add(Math.abs(nums1[i]-nums2[i]));
+        }
+
+        long k=k1+k2;
+        long ans=0;
+
+        while(k>0 && pq.peek()!=0){
+            int a=pq.poll();
+            a=a-1;
+            k--;
+            pq.add(a);
+        }
+
+        for(Integer a:pq){
+            ans+=sq(a);
+        }
+
+        return ans;
+
+
+    }
+}
+
+will result in tle: while loop k=10^9 jaraa h and thenn tle degaa
+
+optimal appraoch
+means hmee bhaii maxheap seee kch orr solution dhundnaa h then we came across one thing ki max heap chahiee kyuu kyuki if we do 7,7,7,6,5, etcc orr ek 7 ko 6 bnaree h
+to baaki 7 bch jaegee henaa.....meanss kchh yee dkhnaa h kitne h total 7 so num and count check krnaa so we could have map
+and max chahiee to treemap but logn jaegaa hence we used vector....
+
+count sort se freqq bnaii and then normal apnaa basic logic ki jo min h k and num me see vo countOps bnjaeegee and sort hojaegaa work
+
+code: 
+
+class Solution {
+
+    public long sq(long n){
+        return n*n;
+    }
+
+    public long minSumSquareDiff(int[] nums1, int[] nums2, int k1, int k2) {
+        int arr[]=new int[100001];
+        int n=nums1.length;
+        int max=Integer.MIN_VALUE;
+
+        for(int i=0;i<n;i++){
+            int diff=Math.abs(nums1[i]-nums2[i]);
+            arr[diff]++;
+            max=Math.max(max,diff);
+        }
+
+        long k=k1+k2;
+        long ans=0;
+
+        for(int i=max;i>0;i--){
+            int ops=Math.min((int)k,arr[i]);
+            arr[i]-=ops;
+            arr[i-1]+=ops;
+            k-=ops;
+
+            if(k<=0) break;
+            
+        }
+
+        for(int i=0;i<=max;i++){
+            ans+=sq(i)*arr[i];
+        }
+
+        return ans;
+
+    }
+}
+
+sc:0(n) and tc:0(n+maxDiff)
+
+ */
