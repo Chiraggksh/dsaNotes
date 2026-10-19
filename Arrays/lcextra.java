@@ -3086,3 +3086,65 @@ vahiii yrr hashmap valiii approach so both sorteddd
 lc 1432:  
 
  */
+
+/* lc 3551 min swaps to sort by digit sum
+
+bhaiii isme tu direct to swap krega ni u need a reference so first sort the array new array bnaa and then linearly iterate krr....and logic ki u need ki iss jagah kya hota swap plus krdenaa and bss atleast ek to sahi position p hogaa hi vo krlenaa uskee bddd keep checking by changing in hashmap
+
+class Solution {
+    public int digitSum(int n){
+        int sum=0;
+        while(n!=0){
+            sum+=n%10;
+            n=n/10;
+        }
+        return sum;
+    }
+
+    public int minSwaps(int[] nums) {
+        int n=nums.length;
+        Integer arr[]=new Integer[n];
+
+        for(int i=0;i<n;i++){ //making new array for checking
+            arr[i]=nums[i];
+        }
+
+        HashMap<Integer,Integer> map=new HashMap<>();
+
+        for(int i=0;i<nums.length;i++){
+            map.put(nums[i],i);
+        }
+
+        Arrays.sort(arr,(a,b)->{
+            int x=digitSum(a);
+            int y=digitSum(b);
+            if(x==y){
+                return a-b;
+            }else{
+                return x-y;
+            }
+        });
+
+        int swap=0;
+
+        for(int i=0;i<n;i++){
+            if(arr[i]!=nums[i]){
+                int expected=arr[i];
+                int actual=nums[i];
+
+                int idx=map.get(arr[i]);
+                map.put(arr[i],i);
+                map.put(nums[i],idx);
+
+                nums[idx]=actual;
+                nums[i]=expected;
+
+                swap++;
+            }
+        }
+
+        return swap;
+
+    }
+}
+*/
