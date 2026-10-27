@@ -629,3 +629,39 @@ now ques iss graph kse bnaoge
 
 so u must know prime number check by sieve of erastothenes methodd
   */
+
+
+/* lc 3963: create grid with exactly one path
+
+simple h bhaii normal apnaa full boundary traverse kroww top me left to right and then top to bottom,,,,
+
+class Solution {
+    public String[] createGrid(int m, int n) {
+      StringBuilder sb=new StringBuilder();
+      StringBuilder sb1=new StringBuilder();
+      String[] ans=new String[m];
+      int idx=0;
+
+      for(int i=0;i<n;i++){
+        sb.append('.');
+        if(i!=n-1) sb1.append('#');
+      } 
+      sb1.append('.');
+      String a=sb.toString();
+      String b=sb1.toString();
+
+      ans[idx++]=a;
+    
+
+      for(int i=1;i<m;i++){
+        ans[idx++]=b;
+      }
+
+      return ans;
+
+
+    }
+}
+
+create both strings phle hi as u have to add same strings: less tc
+*/
